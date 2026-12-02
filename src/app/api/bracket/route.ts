@@ -67,7 +67,7 @@ export async function POST(request: Request) {
   const { seeds, open } = getBracketContext(sheetData);
   if (!open) {
     return NextResponse.json(
-      { error: 'The Bracket Challenge is locked — entries closed after the first playoff game.' },
+      { error: 'The Bracket Challenge is locked. Entries closed after the first playoff game.' },
       { status: 403 }
     );
   }

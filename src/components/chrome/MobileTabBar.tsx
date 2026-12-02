@@ -29,7 +29,7 @@ function iconProps(active: boolean): React.SVGProps<SVGSVGElement> {
     stroke: 'currentColor',
     strokeWidth: ICON_STROKE,
     'aria-hidden': true,
-    style: active ? { color: 'var(--tbl-accent)' } : { color: 'var(--tbl-ink)' },
+    style: active ? { color: 'var(--tbl-yel)' } : { color: 'var(--tbl-ink-soft)' },
   };
 }
 
@@ -39,7 +39,7 @@ const TABS: TabDef[] = [
     href: '/',
     match: (p) => p === '/',
     icon: (a) => (
-      <svg {...iconProps(a)} fill={a ? 'var(--tbl-accent)' : 'none'}>
+      <svg {...iconProps(a)} fill={a ? 'var(--tbl-yel)' : 'none'}>
         <path d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2V11z" />
       </svg>
     ),
@@ -55,6 +55,18 @@ const TABS: TabDef[] = [
       <svg {...iconProps(a)}>
         <circle cx="12" cy="7" r="3.5" />
         <path d="M5 21c0-4 3-7 7-7s7 3 7 7" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Compare',
+    href: '/compare',
+    match: (p) => p.startsWith('/compare'),
+    icon: (a) => (
+      <svg {...iconProps(a)}>
+        <circle cx="7" cy="8" r="3" />
+        <circle cx="17" cy="8" r="3" />
+        <path d="M2 20c0-3 2-5.5 5-5.5s5 2.5 5 5.5M12 20c0-3 2-5.5 5-5.5s5 2.5 5 5.5" />
       </svg>
     ),
   },
@@ -88,16 +100,6 @@ const TABS: TabDef[] = [
       <svg {...iconProps(a)}>
         <rect x="3" y="5" width="18" height="16" rx="1" />
         <path d="M3 9h18M8 3v4M16 3v4" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Bracket',
-    href: '/bracket',
-    match: (p) => p.startsWith('/bracket') || p.startsWith('/leaderboard'),
-    icon: (a) => (
-      <svg {...iconProps(a)}>
-        <path d="M4 5h5v14H4M9 8h4M9 16h4M13 12h4M17 6h3v12h-3" />
       </svg>
     ),
   },

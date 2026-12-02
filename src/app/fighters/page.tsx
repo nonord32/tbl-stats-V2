@@ -5,7 +5,7 @@ import { DataUnavailable } from '@/components/DataUnavailable';
 import { FightersClient } from './FightersClient';
 
 export const metadata: Metadata = {
-  title: 'Fighter Stats',
+  title: 'Fighter stats',
   description:
     'TBL fighter rankings by WAR, NPPR, Net Points, Win%, Record, and Rounds. Filter by weight class, team, or gender.',
   openGraph: {
@@ -25,7 +25,7 @@ export default async function FightersPage() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'TBL Stats',     item: BASE },
-      { '@type': 'ListItem', position: 2, name: 'Fighter Stats', item: `${BASE}/fighters` },
+      { '@type': 'ListItem', position: 2, name: 'Fighter stats', item: `${BASE}/fighters` },
     ],
   };
   return (
@@ -35,11 +35,11 @@ export default async function FightersPage() {
         <main>
           <div className="page container" style={{ maxWidth: 560 }}>
             <div className="page-header">
-              <h1>Fighter Stats</h1>
+              <h1>Fighter stats</h1>
             </div>
             <DataUnavailable
               title="Fighter stats are temporarily unavailable"
-              description="The fighter data couldn’t be loaded from the source. Try again in a minute."
+              description="The fighter data couldn&apos;t be loaded from the source. Try again in a minute."
             />
           </div>
         </main>

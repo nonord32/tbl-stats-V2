@@ -101,7 +101,7 @@ export function ShareButton({ url, imageUrl, title, text, fileName }: Props) {
         background: copied
           ? 'var(--tbl-accent-bright)'
           : 'rgba(244,237,224,0.08)',
-        color: copied ? 'var(--tbl-ink)' : 'var(--tbl-bg)',
+        color: copied ? 'var(--tbl-on-accent)' : 'var(--tbl-on-band)',
         cursor: 'pointer',
         padding: 0,
         transition: 'background 120ms ease',

@@ -268,7 +268,7 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
       <div
         style={{
           padding: '36px 32px 26px',
-          borderBottom: '3px double var(--tbl-ink)',
+          borderBottom: '3px double var(--tbl-rule)',
           display: 'grid',
           gridTemplateColumns: '1fr auto',
           alignItems: 'flex-end',
@@ -311,8 +311,8 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
 
         <div
           style={{
-            background: 'var(--tbl-ink)',
-            color: 'var(--tbl-bg)',
+            background: 'var(--tbl-band)',
+            color: 'var(--tbl-on-band)',
             padding: '12px 18px',
             display: 'flex',
             gap: 22,
@@ -361,9 +361,9 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
               ? `Viewing @${ownerName}'s locked bracket`
               : open
               ? complete
-                ? 'Bracket complete — you can still edit until it locks'
+                ? 'Bracket complete. You can still edit it until it locks.'
                 : 'Pick every matchup, a champion, and the tiebreaker before it locks'
-              : 'Entries are locked — grading live results'}
+              : 'Entries are locked. Grading live results.'}
           </span>
           <span
             style={{
@@ -446,9 +446,9 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
           {/* Predicted champion */}
           <div
             style={{
-              border: '1.5px solid var(--tbl-ink)',
-              background: championTeam ? 'var(--tbl-ink)' : 'var(--tbl-paper)',
-              color: championTeam ? 'var(--tbl-bg)' : 'var(--tbl-ink)',
+              border: '1.5px solid var(--tbl-rule)',
+              background: championTeam ? 'var(--tbl-band)' : 'var(--tbl-paper)',
+              color: championTeam ? 'var(--tbl-on-band)' : 'var(--tbl-ink)',
               padding: '18px 20px',
               display: 'flex',
               alignItems: 'center',
@@ -490,7 +490,7 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
           {/* Tiebreaker */}
           <div
             style={{
-              border: '1.5px solid var(--tbl-ink)',
+              border: '1.5px solid var(--tbl-rule)',
               background: 'var(--tbl-paper)',
               padding: '14px 20px',
               display: 'flex',
@@ -525,7 +525,7 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
                 style={{
                   width: 88,
                   padding: '10px 12px',
-                  border: '1.5px solid var(--tbl-ink)',
+                  border: '1.5px solid var(--tbl-rule)',
                   background: 'var(--tbl-bg)',
                   fontFamily: 'var(--tbl-font-mono)',
                   fontSize: 22,
@@ -648,7 +648,7 @@ function PickMatch({
       {locked && actualWinner && (
         <div
           style={{
-            borderTop: '1px solid var(--tbl-ink)',
+            borderTop: '1px solid var(--tbl-rule)',
             padding: '4px 10px',
             fontFamily: 'var(--tbl-font-mono)',
             fontSize: 9,

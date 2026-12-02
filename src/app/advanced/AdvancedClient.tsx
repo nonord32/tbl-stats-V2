@@ -25,15 +25,15 @@ const VIEW_ORDER: View[] = ['rounds', 'fighters', 'matches'];
 const BLURBS: Record<View, React.ReactNode> = {
   rounds: (
     <>
-      The rounds where the most was on the line. Every round of the season, ranked by how much was
-      riding on it before the bell — 1.00 is an ordinary round, and 6.63 is as big as it gets: a
-      tied match with one round to go.
+      The rounds that swung a match the most. Each number is how far one round moved a team&apos;s
+      chance of winning the match, so 40% means a team went from, say, 30% to 70% in a single round.
     </>
   ),
   fighters: (
     <>
-      Every fighter, ranked by whichever stat you pick. Some of these split by phase and some are
-      whole-season only — the filters change to match.
+      Every fighter, ranked by WAR, WPA or strength of schedule. WAR is the wins a fighter added
+      over an easy-to-replace fighter. WPA is how much their rounds moved their team&apos;s chance
+      of winning.
     </>
   ),
   matches: (
@@ -48,14 +48,14 @@ export function AdvancedClient(props: Props) {
   // useSearchParams needs a Suspense boundary for the page to stay statically
   // prerendered; without it Next bails the whole route to dynamic rendering.
   return (
-    <Suspense fallback={<AdvancedShell {...props} view="rounds" stat="wpa" />}>
+    <Suspense fallback={<AdvancedShell {...props} view="rounds" stat="war" />}>
       <AdvancedFromUrl {...props} />
     </Suspense>
   );
 }
 
 const VIEWS: View[] = ['rounds', 'fighters', 'matches'];
-const STATS: StatSet[] = ['wpa', 'leverage', 'ratings', 'schedule', 'war'];
+const STATS: StatSet[] = ['war', 'wpa', 'schedule'];
 
 function AdvancedFromUrl(props: Props) {
   const params = useSearchParams();
@@ -65,7 +65,7 @@ function AdvancedFromUrl(props: Props) {
     <AdvancedShell
       {...props}
       view={VIEWS.includes(v as View) ? (v as View) : 'rounds'}
-      stat={STATS.includes(s as StatSet) ? (s as StatSet) : 'wpa'}
+      stat={STATS.includes(s as StatSet) ? (s as StatSet) : 'war'}
     />
   );
 }
@@ -94,9 +94,9 @@ function AdvancedShell({
   return (
     <>
       <div style={{ padding: '22px 32px 0' }}>
-        <div className="tbl-eyebrow">Advanced · Model {meta.modelVersion}</div>
+        <div className="tbl-eyebrow">Advanced</div>
         <h1 className="tbl-display" style={{ fontSize: 54, lineHeight: 0.95, margin: '4px 0 0' }}>
-          Advanced Stats
+          Advanced stats
         </h1>
 
         <div style={{ display: 'inline-flex', margin: '18px 0 0' }} role="tablist">

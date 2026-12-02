@@ -36,7 +36,7 @@ export async function generateMetadata({
   // getAllData is React-cached, so this shares the fetch with the page render.
   const data = await getAllData();
   const team = data.teams.find((t) => t.slug === params.slug);
-  if (!team) return { title: 'Team Not Found' };
+  if (!team) return { title: 'Team not found' };
   // "Standing" = the team's 1-based rank in the resolved league standings.
   const ordered = sortStandings(data.teams, data.teamMatches);
   const rank = ordered.findIndex((t) => t.slug === params.slug) + 1;
@@ -93,7 +93,7 @@ function NextMatchInline({ entry, teamName }: NextMatchInlineProps) {
     <div
       style={{
         background: 'var(--tbl-paper)',
-        border: '1.5px solid var(--tbl-ink)',
+        border: '1.5px solid var(--tbl-rule)',
         padding: '10px 14px',
         display: 'flex',
         gap: 14,
@@ -176,7 +176,7 @@ export default async function TeamPage({
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'TBL Stats', item: BASE },
-          { '@type': 'ListItem', position: 2, name: 'Team Standings', item: `${BASE}/teams` },
+          { '@type': 'ListItem', position: 2, name: 'Team standings', item: `${BASE}/teams` },
           { '@type': 'ListItem', position: 3, name: team.team, item: `${BASE}/teams/${team.slug}` },
         ],
       },
@@ -209,14 +209,14 @@ export default async function TeamPage({
       <div
         className="gz-team-hero"
         style={{
-          background: 'var(--tbl-ink)',
-          color: 'var(--tbl-bg)',
+          background: 'var(--tbl-band)',
+          color: 'var(--tbl-on-band)',
           padding: '40px 40px 36px',
           display: 'grid',
           gridTemplateColumns: 'auto 1fr auto',
           alignItems: 'center',
           gap: 32,
-          borderBottom: '3px double var(--tbl-ink)',
+          borderBottom: '3px double var(--tbl-rule)',
         }}
       >
         {teamLogoPath && (
@@ -316,7 +316,7 @@ export default async function TeamPage({
                   fontSize: 36,
                   lineHeight: 1,
                   marginTop: 2,
-                  color: s.accent ? 'var(--tbl-accent-bright)' : 'var(--tbl-bg)',
+                  color: s.accent ? 'var(--tbl-accent-bright)' : 'var(--tbl-on-band)',
                 }}
               >
                 {s.v}
@@ -335,7 +335,7 @@ export default async function TeamPage({
           className="gz-team-body__left"
           style={{
             padding: '26px 32px',
-            borderRight: '1px solid rgba(20,17,11,0.2)',
+            borderRight: '1px solid rgba(255, 255, 255,0.2)',
           }}
         >
           <SectionRule left="Roster · 2026 Season" right="Click any column to sort" />
@@ -363,7 +363,7 @@ export default async function TeamPage({
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
-                  border: '1px solid rgba(20,17,11,0.18)',
+                  border: '1px solid rgba(255, 255, 255,0.18)',
                   marginBottom: 20,
                 }}
               >
@@ -389,7 +389,7 @@ export default async function TeamPage({
                 ].map((c, i) => (
                   <div
                     key={c.l}
-                    style={{ padding: '12px 14px', borderLeft: i > 0 ? '1px solid rgba(20,17,11,0.18)' : 'none' }}
+                    style={{ padding: '12px 14px', borderLeft: i > 0 ? '1px solid rgba(255, 255, 255,0.18)' : 'none' }}
                   >
                     <div
                       style={{
@@ -446,7 +446,7 @@ export default async function TeamPage({
         }}
       >
         <Link href="/teams" style={{ color: 'var(--tbl-ink-soft)', textDecoration: 'none' }}>
-          ← Back to Team Standings
+          ← Back to Team standings
         </Link>
       </div>
     </>

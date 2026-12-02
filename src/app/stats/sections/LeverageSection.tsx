@@ -85,19 +85,19 @@ export async function LeverageSection() {
   ];
 
   return (
-    <StatSection id="leverage" title="Stakes &amp; Timing" standfirst="How much was riding on a round before it started, and whether a fighter delivered in the ones that mattered.">
+    <StatSection id="leverage" title="Stakes and timing" standfirst="How much was riding on a round before it started, and whether a fighter delivered in the big ones.">
 
       <div style={{ maxWidth: 720 }}>
-        <Block title="What Stakes Faced Measures">
+        <Block title="What Stakes Faced measures">
           <p style={prose}>
-            Not every round matters equally. Stakes Faced — Leverage Index, in the technical
-            literature — is how much win probability is on the table <em>before</em> a round starts — how big a swing the round is capable of
-            producing, no matter who ends up winning it.
+            Some rounds count for far more than others. Stakes Faced (called Leverage Index in
+            the technical literature) is how much win probability is on the table <em>before</em> a
+            round starts: how big a swing the round can produce, whoever ends up winning it.
           </p>
           <p style={prose}>
-            <strong>1.00 is an average TBL round.</strong> 2.00 means twice the normal stakes.
+            1.00 is an average TBL round. 2.00 means twice the normal stakes.
             0.10 means the round is nearly meaningless. The most important situation possible
-            in TBL is a tied match with one round to go, at <strong>6.63</strong> — more than
+            in TBL is a tied match with one round to go, at 6.63, more than
             six times an average round.
           </p>
           <p style={prose}>
@@ -113,7 +113,7 @@ export async function LeverageSection() {
           </p>
         </Block>
 
-        <Block title="The Scale">
+        <Block title="The scale">
           <div style={{ overflowX: 'auto', margin: '4px 0 14px' }}>
             <table style={{ borderCollapse: 'collapse', minWidth: 360 }}>
               <thead>
@@ -143,11 +143,11 @@ export async function LeverageSection() {
           <p style={prose}>
             Leverage climbs as rounds run out while the score stays close, and collapses toward
             zero once a lead is out of reach. Up 15 with 4 rounds left, the match is over in all
-            but name — LI 0.00.
+            but name: LI 0.00.
           </p>
         </Block>
 
-        <Block title="The Money Round Finding">
+        <Block title="Money rounds count the least">
           <p style={prose}>
             TBL matches run in three phases{equalPhases ? ' of equal length' : ''}. Sort every
             round by phase and something counterintuitive falls out:
@@ -187,24 +187,24 @@ export async function LeverageSection() {
               </div>
               {moneyPhase && (
                 <p style={prose}>
-                  Money rounds have the <em>lowest</em> average importance of any phase — and by
+                  Money rounds have the <em>lowest</em> average importance of any phase, and by
                   far the highest ceiling. The median Money round has an LI of just{' '}
-                  <strong>{moneyPhase.median.toFixed(2)}</strong>, meaning the match is usually
+                  {moneyPhase.median.toFixed(2)}, meaning the match is usually
                   already settled by the time it arrives. But every one of the most important
                   rounds in TBL history is a Money round.
                 </p>
               )}
               <p style={prose}>
-                <strong>
+                
                   Money rounds aren&apos;t consistently big. They&apos;re either nothing or
                   everything.
-                </strong>
+                
               </p>
               <p style={prose}>
                 Zoom out and the same pattern holds leaguewide:{' '}
-                <strong>{pctBelow.toFixed(0)}% of all TBL rounds have an LI below 0.10</strong> —
-                roughly one round in {Math.max(2, Math.round(100 / Math.max(pctBelow, 1)))} is
-                competitively meaningless — while {pctDouble.toFixed(1)}% carry more than double
+                {pctBelow.toFixed(0)}% of all TBL rounds have an LI below 0.10. Roughly one round
+                in {Math.max(2, Math.round(100 / Math.max(pctBelow, 1)))} decides nothing, while{' '}
+                {pctDouble.toFixed(1)}% carry more than double
                 average importance.
               </p>
             </>
@@ -213,11 +213,11 @@ export async function LeverageSection() {
           )}
         </Block>
 
-        <Block title="What Timing Measures">
+        <Block title="What Timing measures">
           <p style={prose}>
-            Did a fighter&apos;s results come in the moments that mattered? Timing — Clutch, in the
-            technical literature — is the part of a fighter&apos;s WPA that came from{' '}
-            <em>when</em> their results landed rather than what those results were. It is measured
+            Did a fighter&apos;s results come in the big moments? Timing (Clutch, in the
+            technical literature) is the part of a fighter&apos;s WPA that came from{' '}
+            <em>when</em> their results landed, as opposed to what those results were. It is measured
             in wins, the same unit as WPA itself, and it is simply the gap between the two
             numbers below.
           </p>
@@ -227,16 +227,15 @@ export async function LeverageSection() {
             that counted.
           </p>
           <p style={prose}>
-            Take <strong>Money Powell</strong>: 19 rounds, 12 of them won — but Stakes Faced of
+            Take Money Powell: 19 rounds, 12 of them won, but Stakes Faced of
             0.41×, the lowest of any qualified fighter. His WPA is just +0.04 wins. The
             same results in ordinary rounds would have been worth +0.59. Timing:{' '}
-            <strong>−0.55 wins</strong>. He won plenty of rounds, but almost none of them
-            mattered.
+            −0.55 wins. He won plenty of rounds, but almost none of them swung a match.
           </p>
           <p style={prose}>
-            Now take <strong>Erika Sanchez</strong>. Her WPA of +1.54 wins is well clear of
-            the +1.09 the same results would have been worth in ordinary rounds — Timing of{' '}
-            <strong>+0.45 wins</strong>. Same league, opposite story.
+            Now take Erika Sanchez. Her WPA of +1.54 wins is well clear of
+            the +1.09 the same results would have been worth in ordinary rounds: Timing of{' '}
+            +0.45 wins. Same league, opposite story.
           </p>
           <p style={proseSmall}>
             Both are on the{' '}
@@ -247,15 +246,15 @@ export async function LeverageSection() {
           </p>
         </Block>
 
-        <Block title="What These Stats Do Not Do">
+        <Block title="What these stats can't tell you">
           <ul style={{ ...prose, paddingLeft: 22 }}>
             <li style={{ marginBottom: 8 }}>
-              <strong>LI is descriptive, not evaluative.</strong> A high average leverage means
+              LI describes usage. A high average leverage means
               a fighter was <em>used</em> in big spots. It says nothing about whether they were
               good in them.
             </li>
             <li style={{ marginBottom: 8 }}>
-              <strong>Clutch over one season is noisy.</strong> In every sport that computes it,
+              Clutch over one season is noisy. In every sport that computes it,
               clutch performance has proven hard to sustain year over year. Treat it as a
               description of what happened, not a prediction of what comes next.
             </li>
@@ -267,8 +266,8 @@ export async function LeverageSection() {
 
       <TechDetails>
           <p style={proseSmall}>
-            <strong>Leverage Index.</strong> Before a round, the state is a score differential{' '}
-            <code>d</code> and rounds remaining <code>r</code> — where <code>r</code> INCLUDES
+            Leverage Index. Before a round, the state is a score differential{' '}
+            <code>d</code> and rounds remaining <code>r</code>, where <code>r</code> includes
             the round about to be fought. Take every possible round outcome, weight each by how
             often it occurs, and average the absolute win-probability change:
             <br />
@@ -281,20 +280,20 @@ export async function LeverageSection() {
             <Link href="/stats#wpa" style={{ color: 'var(--tbl-accent)' }}>
               How WPA Works
             </Link>
-            ) — it is not redefined here.
+            ); it is not redefined here.
           </p>
           <p style={proseSmall}>
-            <strong>The normalizer is frozen.</strong> {WPA_MODEL.liNormalizer} is the mean
+            The normalizer is frozen. {WPA_MODEL.liNormalizer} is the mean
             rawLI across all 1,314 competitive rounds of 2026. It is deliberately never
             recomputed per season: if it were, an LI of 1.20 in 2026 and 1.20 in 2027 would mean
             different things and the stat would stop being comparable across years. LI is exactly
-            symmetric — <code>LI(d, r) = LI(−d, r)</code> — because both teams face identical
+            symmetric (<code>LI(d, r) = LI(−d, r)</code>) because both teams face identical
             stakes; the shipped table is asserted against that on every regeneration.
           </p>
           <p style={proseSmall}>
-            <strong>Clutch = WPA − cnWPA.</strong> Context-neutral WPA depends only on the
-            round&apos;s point margin, derived as <code>(WP(v, 23) − 0.5) × {WPA_MODEL.cnScale}</code>{' '}
-            — a tied match at the opening bell as the reference state, rescaled to exactly
+            Clutch = WPA − cnWPA. Context-neutral WPA depends only on the
+            round&apos;s point margin, derived as <code>(WP(v, 23) − 0.5) × {WPA_MODEL.cnScale}</code>
+           , a tied match at the opening bell as the reference state, rescaled to exactly
             average leverage. Symmetric by construction: winning by 2 is worth exactly the
             negative of losing by 2.
           </p>
@@ -330,10 +329,10 @@ export async function LeverageSection() {
             </table>
           </div>
           <p style={proseSmall}>
-            <strong>Edge cases.</strong> Scheduled rounds vary by match (24 for most 2026
+            Edge cases. Scheduled rounds vary by match (24 for most 2026
             matches; matches 7 and 48 were 21), and <code>r</code> is measured against that
-            match&apos;s own count. <strong>Disqualification rounds are excluded from
-            fighter-level LI and Clutch</strong> — they already produce zero WPA, so counting
+            match&apos;s own count. Disqualification rounds are excluded from
+            fighter-level LI and Clutch. They already produce zero WPA, so counting
             their leverage in the denominator would distort both stats; the round still carries
             an LI for display on the match page. This affects 8 rounds, so a fighter&apos;s LI
             round count can be lower than their WPA round count. Match 14&apos;s post-match

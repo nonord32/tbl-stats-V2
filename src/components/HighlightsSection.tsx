@@ -102,7 +102,7 @@ function InstagramModal({ postId, label, onClose }: { postId: string; label: str
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderBottom: '1px solid #eee' }}>
-          <span style={{ fontWeight: 700, fontSize: 14, fontFamily: 'IBM Plex Mono, monospace' }}>{label || 'Instagram'}</span>
+          <span style={{ fontWeight: 700, fontSize: 14, fontFamily: 'var(--tbl-font-mono)' }}>{label || 'Instagram'}</span>
           <button onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#666', lineHeight: 1, padding: 4 }}>×</button>
         </div>
         <iframe

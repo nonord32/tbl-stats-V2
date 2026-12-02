@@ -11,13 +11,13 @@ import { marked } from 'marked';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'TBL Stats API for Developers: Free Team Boxing League Data',
+  title: 'TBL Stats API for developers: free Team Boxing League data',
   description:
     'A free, public JSON API for Team Boxing League stats: standings, fighters, matches, schedule, playoffs, awards and advanced stats. No key needed.',
   alternates: { canonical: 'https://www.tblstats.com/developers' },
   openGraph: {
     url: 'https://www.tblstats.com/developers',
-    title: 'TBL Stats API | Free Team Boxing League Data',
+    title: 'TBL Stats API | Free Team Boxing League data',
     description: 'Free, public, read-only JSON for every Team Boxing League stat.',
   },
 };

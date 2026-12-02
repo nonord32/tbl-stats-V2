@@ -7,7 +7,7 @@ import { DataUnavailable } from '@/components/DataUnavailable';
 import { TeamsClient } from './TeamsClient';
 
 export const metadata: Metadata = {
-  title: 'Team Standings',
+  title: 'Team standings',
   description:
     'TBL team standings: records, Points For, Points Against, point differential, and streaks.',
   openGraph: {
@@ -38,7 +38,7 @@ export default async function TeamsPage() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'TBL Stats',      item: BASE },
-      { '@type': 'ListItem', position: 2, name: 'Team Standings', item: `${BASE}/teams` },
+      { '@type': 'ListItem', position: 2, name: 'Team standings', item: `${BASE}/teams` },
     ],
   };
   return (
@@ -48,11 +48,11 @@ export default async function TeamsPage() {
         <main>
           <div className="page container" style={{ maxWidth: 560 }}>
             <div className="page-header">
-              <h1>Team Standings</h1>
+              <h1>Team standings</h1>
             </div>
             <DataUnavailable
               title="Standings are temporarily unavailable"
-              description="Team data couldn’t be loaded from the source. Try again in a minute."
+              description="Team data couldn&apos;t be loaded from the source. Try again in a minute."
             />
           </div>
         </main>

@@ -1,8 +1,7 @@
 'use client';
 // src/app/advanced/RoundsView.tsx
-// The biggest rounds of the season, ranked by Leverage Index — how much win
-// probability a round was capable of swinging before it was fought. A computed
-// ranking, not an asserted one. Lifted from the old /moments page.
+// The biggest rounds of the season, ranked by how far each one actually moved
+// a team's chance of winning the match (the round's WPA swing).
 
 import Link from 'next/link';
 import { SectionRule } from '@/components/chrome/SectionRule';
@@ -23,7 +22,7 @@ function TeamTag({ city, logo }: { city: string; logo: string | null }) {
 export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
   return (
     <div style={{ padding: '20px 32px 40px' }}>
-      <SectionRule left={`Top ${rounds.length} Rounds`} right="Biggest first" />
+      <SectionRule left={`Top ${rounds.length} rounds`} right="Biggest swing first" />
 
       {rounds.length === 0 ? (
         <p style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 12, color: 'var(--tbl-ink-soft)' }}>
@@ -37,7 +36,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
               className="moments-row"
               style={{
                 background: 'var(--tbl-paper)',
-                border: '1.5px solid var(--tbl-ink)',
+                border: '1.5px solid var(--tbl-rule)',
                 padding: '12px 14px',
                 display: 'grid',
                 gridTemplateColumns: 'auto auto 1fr auto',
@@ -50,7 +49,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                 style={{
                   fontSize: 26,
                   lineHeight: 1,
-                  color: 'rgba(20,17,11,0.28)',
+                  color: 'rgba(255, 255, 255,0.28)',
                   minWidth: 34,
                   textAlign: 'right',
                 }}
@@ -63,7 +62,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                   className="tbl-display"
                   style={{ fontSize: 30, lineHeight: 1, color: 'var(--tbl-accent)' }}
                 >
-                  {r.li.toFixed(2)}
+                  {Math.round(r.swing * 100)}%
                 </div>
                 <div
                   style={{
@@ -75,7 +74,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                     marginTop: 2,
                   }}
                 >
-                  AT STAKE
+                  SWING
                 </div>
               </div>
 
@@ -139,7 +138,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                 {r.isDq ? (
                   <>
                     <div className="tbl-display" style={{ fontSize: 18, color: 'var(--tbl-ink-mute)' }}>
-                      {r.swing.toFixed(3)}
+                      {r.score1.toFixed(0)}-{r.score2.toFixed(0)}
                     </div>
                     <div
                       style={{
@@ -152,13 +151,13 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                         marginTop: 2,
                       }}
                     >
-                      DQ · uncredited
+                      DQ · credited to nobody
                     </div>
                   </>
                 ) : (
                   <>
                     <div className="tbl-display" style={{ fontSize: 18, color: 'var(--tbl-ink)' }}>
-                      {r.score1.toFixed(0)}–{r.score2.toFixed(0)}
+                      {r.score1.toFixed(0)}-{r.score2.toFixed(0)}
                     </div>
                     <div
                       style={{
@@ -171,7 +170,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                         marginTop: 2,
                       }}
                     >
-                      Swung {r.swing.toFixed(3)}
+                      Round score
                     </div>
                   </>
                 )}

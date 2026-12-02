@@ -13,9 +13,9 @@ import { getFullTeamName } from '@/lib/teams';
 import { SectionRule } from '@/components/chrome/SectionRule';
 
 const PHASE_LABELS: Record<Phase, string> = {
-  regular: 'Regular Season',
+  regular: 'Regular season',
   playoffs: 'Playoffs',
-  all: 'Full Season',
+  all: 'Full season',
 };
 
 function MatchCard({ match }: { match: TeamMatch }) {
@@ -45,7 +45,7 @@ function MatchCard({ match }: { match: TeamMatch }) {
       href={`/matches/${match.matchIndex}`}
       style={{
         background: 'var(--tbl-paper)',
-        border: '1.5px solid var(--tbl-ink)',
+        border: '1.5px solid var(--tbl-rule)',
         padding: '10px 14px',
         display: 'grid',
         gridTemplateColumns: 'auto auto 1fr auto',

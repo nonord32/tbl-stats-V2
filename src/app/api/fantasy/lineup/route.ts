@@ -45,10 +45,10 @@ export async function POST(request: Request) {
     .maybeSingle();
 
   if (existing.error || !existing.data) {
-    return NextResponse.json({ error: 'No fantasy week found — load /fantasy/team first' }, { status: 404 });
+    return NextResponse.json({ error: 'No fantasy week found, load /fantasy/team first' }, { status: 404 });
   }
   if (existing.data.resolved_at) {
-    return NextResponse.json({ error: 'Week already resolved — lineup is final' }, { status: 403 });
+    return NextResponse.json({ error: 'Week already resolved, lineup is final' }, { status: 403 });
   }
 
   // Roster ownership check — every starter must be on the user's roster.
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
         if (ts !== undefined && ts <= now) {
           const f = fightersBySlug.get(oldSlug);
           return NextResponse.json(
-            { error: `${f?.name ?? oldSlug} has already kicked off — can't bench` },
+            { error: `${f?.name ?? oldSlug} has already kicked off, can't bench` },
             { status: 403 }
           );
         }
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
       if (tsNew !== undefined && tsNew <= now) {
         const f = fightersBySlug.get(newSlug);
         return NextResponse.json(
-          { error: `${f?.name ?? newSlug} has already kicked off — can't add` },
+          { error: `${f?.name ?? newSlug} has already kicked off, can't add` },
           { status: 403 }
         );
       }

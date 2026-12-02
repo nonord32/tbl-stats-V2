@@ -11,14 +11,16 @@ import {
   normalizeAwardName,
 } from '@/lib/awards';
 import type { AwardEntry } from '@/types';
+import { getChampions } from '@/lib/broadcast';
+import { PageHeader } from '@/components/chrome/PageHeader';
 
 export const metadata: Metadata = {
-  title: 'Awards',
+  title: 'Champions and awards',
   description:
-    'Team Boxing League season awards (MVP and more), with every past winner across TBL history.',
+    'Every Team Boxing League champion and season award winner (MVP, Rookie of the Year, Most Entertaining, Fight of the Year) across TBL history.',
   openGraph: {
     url: 'https://www.tblstats.com/awards',
-    title: 'TBL Awards: Season MVPs & Champions',
+    title: 'TBL champions and season awards',
     description:
       'TBL season awards and historical winners, including MVP and category honors.',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
@@ -59,7 +61,7 @@ function AwardSection({
     <section style={{ marginBottom: 32 }}>
       <div
         style={{
-          borderTop: '1.5px solid var(--tbl-ink)',
+          borderTop: '1.5px solid var(--tbl-rule)',
           display: 'flex',
           alignItems: 'baseline',
           justifyContent: 'space-between',
@@ -109,8 +111,8 @@ function AwardSection({
                 alignItems: 'center',
                 gap: 16,
                 padding: '14px 12px',
-                background: isLatest ? 'rgba(20,17,11,0.04)' : 'transparent',
-                borderBottom: '1px dotted rgba(20,17,11,0.18)',
+                background: isLatest ? 'rgba(255, 255, 255,0.04)' : 'transparent',
+                borderBottom: '1px dotted rgba(255, 255, 255,0.18)',
               }}
             >
               {/* Season year */}
@@ -291,6 +293,19 @@ export default async function AwardsPage() {
     byAward.get(key)!.push(a);
   }
 
+  const champions = getChampions(data);
+  const BANNER_AWARDS: [RegExp, string][] = [
+    [/most valuable|^mvp$|season mvp/i, 'MVP'],
+    [/rookie/i, 'Rookie'],
+    [/entertaining/i, 'Entertaining'],
+    [/fight of the year/i, 'Fight of the Year'],
+  ];
+  const bannerRows = (year: number) =>
+    BANNER_AWARDS.map(([re, label]) => {
+      const a = awards.find((x) => x.season === year && re.test(x.award));
+      return a ? { label, winner: a.winner.trim() } : null;
+    }).filter((x): x is { label: string; winner: string } => x !== null);
+
   const awardGroups = [...byAward.entries()].sort(([a], [b]) => {
     const oa = awardOrderIndex(a);
     const ob = awardOrderIndex(b);
@@ -324,17 +339,59 @@ export default async function AwardsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="page">
-        <div className="container">
-          <div className="page-header">
-            <h1>Awards</h1>
-            <div className="subtitle">TBL Hall of Champions</div>
-          </div>
-          <p className="page-intro">
-            Season honors awarded at the end of each TBL year. More categories
-            coming as the league adds them.
-          </p>
+      <div className="bc-page">
+        <PageHeader
+          variant="plain"
+          eyebrow="Hall of champions"
+          title="Champions and awards"
+          subtitle="Every MegaBrawl champion and every season award, from Season 1 to now."
+        />
 
+        {champions.length > 0 && (
+          <section className="bc-banners" aria-label="MegaBrawl champions">
+            {champions.map((c) => {
+              const rows = bannerRows(c.year);
+              return (
+                <div
+                  key={c.year}
+                  className="bc-banner"
+                  style={{ background: `linear-gradient(170deg, ${c.color}, #050c22 95%)` }}
+                >
+                  <small>
+                    Season {c.season}, {c.year}
+                  </small>
+                  <div className="bc-banner__team">
+                    {c.slug ? <Link href={`/teams/${c.slug}`}>{c.team}</Link> : c.team}
+                  </div>
+                  <div className="bc-banner__final">{c.final} champions</div>
+                  <dl>
+                    {rows.length > 0 ? (
+                      rows.map((r) => (
+                        <div key={r.label}>
+                          <dt>{r.label}</dt>
+                          <dd>
+                            {fighterSlugs.has(toSlug(r.winner)) ? (
+                              <Link href={`/fighters/${toSlug(r.winner)}`}>{r.winner}</Link>
+                            ) : (
+                              r.winner
+                            )}
+                          </dd>
+                        </div>
+                      ))
+                    ) : (
+                      <div>
+                        <dt>Awards</dt>
+                        <dd>To be announced</dd>
+                      </div>
+                    )}
+                  </dl>
+                </div>
+              );
+            })}
+          </section>
+        )}
+
+        <h2 className="bc-h2" style={{ marginBottom: 0 }}>Every award by category</h2>
           {awardGroups.length === 0 ? (
             <DataUnavailable
               title="Awards are temporarily unavailable"
@@ -350,7 +407,6 @@ export default async function AwardsPage() {
               />
             ))
           )}
-        </div>
       </div>
     </>
   );

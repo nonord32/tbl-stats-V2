@@ -36,10 +36,10 @@ export function StickyMasthead() {
       aria-hidden={!shown}
     >
       {/* While hidden, tabIndex -1 keeps this copy of the nav out of the tab order. */}
-      <Link href="/" tabIndex={shown ? undefined : -1} className="tbl-sticky-mast__brand" aria-label="TBL Stats — home">
+      <Link href="/" tabIndex={shown ? undefined : -1} className="tbl-sticky-mast__brand" aria-label="TBL Stats home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/tbl-logo.png" alt="" className="tbl-sticky-mast__logo" />
-        <span className="tbl-sticky-mast__wordmark">TBL Stats</span>
+        <span className="tbl-sticky-mast__wordmark">TBL<em>STATS</em></span>
       </Link>
       <nav className="tbl-sticky-mast__links" aria-label="Primary (compact)">
         {NAV_LINKS.map((l) => (

@@ -47,7 +47,7 @@ export function FightHistory({
     playoffBouts.length > 0
       ? [
           { label: 'Postseason', accent: true, bouts: playoffBouts },
-          { label: 'Regular Season', accent: false, bouts: regularBouts },
+          { label: 'Regular season', accent: false, bouts: regularBouts },
         ].filter((g) => g.bouts.length > 0)
       : [{ label: null, accent: false, bouts: history }];
   const summaryText = (bouts: FightHistoryEntry[]): string => {
@@ -156,7 +156,7 @@ export function FightHistory({
     const oppLogo = getTeamLogoPathByName(h.opponentTeam);
     const winBg = h.result === 'W' ? 'var(--tbl-green)' : 'var(--tbl-red)';
     return (
-      <tr key={boutKey(h)} style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)' }}>
+      <tr key={boutKey(h)} style={{ borderBottom: '1px dotted rgba(255, 255, 255,0.3)' }}>
         <td style={{ padding: '10px 6px', color: 'var(--tbl-ink-soft)' }}>
           {h.date}
           {watchLink(h) && <div style={{ fontSize: 10, marginTop: 2 }}>{watchLink(h)}</div>}
@@ -285,7 +285,7 @@ export function FightHistory({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: 200 }}>
               <SectionRule
-                left="Fight History · 2026 Season"
+                left="Fight history · 2026 season"
                 right={`${history.length} ${history.length === 1 ? 'bout' : 'bouts'} shown`}
               />
             </div>
@@ -316,7 +316,7 @@ export function FightHistory({
                           flexWrap: 'wrap',
                           margin: '14px 0 6px',
                           paddingBottom: 4,
-                          borderBottom: '1.5px solid var(--tbl-ink)',
+                          borderBottom: '1.5px solid var(--tbl-rule)',
                           fontFamily: 'var(--tbl-font-mono)',
                           fontSize: 10,
                           letterSpacing: '0.16em',
@@ -346,7 +346,7 @@ export function FightHistory({
                   }}
                 >
                   <thead>
-                    <tr style={{ borderBottom: '1.5px solid var(--tbl-ink)' }}>
+                    <tr style={{ borderBottom: '1.5px solid var(--tbl-rule)' }}>
                       {([
                         ['Date', 'left'],
                         ['Week', 'left'],
@@ -384,7 +384,7 @@ export function FightHistory({
                               colSpan={7 + (hasWpa ? 1 : 0) + (hasLi ? 1 : 0)}
                               style={{
                                 padding: '16px 6px 6px',
-                                borderBottom: '1.5px solid var(--tbl-ink)',
+                                borderBottom: '1.5px solid var(--tbl-rule)',
                                 fontFamily: 'var(--tbl-font-mono)',
                                 fontSize: 10,
                                 letterSpacing: '0.16em',
