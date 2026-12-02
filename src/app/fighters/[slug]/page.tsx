@@ -10,6 +10,7 @@ import { getFighterRating } from '@/lib/ratings';
 import { playoffRoundLabelsByMatch } from '@/lib/playoffs';
 import { getFullTeamName } from '@/lib/teams';
 import { FightHistory } from './FightHistory';
+import { getMatchVideo, roundVideoUrl } from '@/lib/videos';
 import { FighterHero } from './FighterHero';
 
 export const revalidate = 300;
@@ -145,6 +146,14 @@ export default async function FighterPage({
     }
   }
 
+  // Watch link per bout: the full-match video, jumping to the round when its
+  // start time is known. Same key as wpaByRound (FightHistory's wpaKey).
+  const videoByBout: Record<string, string> = {};
+  for (const h of history) {
+    const v = getMatchVideo(h.matchIndex);
+    if (v) videoByBout[`${h.matchIndex}:${h.roundId}`] = roundVideoUrl(v, h.roundId);
+  }
+
   // Last 10 results, oldest → newest, for the hero's form strip. `history` is
   // newest-first.
   const form = [...history].slice(0, 10).reverse().map((h) => h.result);
@@ -211,6 +220,7 @@ export default async function FighterPage({
         roundLabels={roundLabels}
         wpaByRound={wpaByRound}
         liByRound={liByRound}
+        videoByBout={videoByBout}
         wpaBestKey={bestKey}
         wpaWorstKey={worstKey}
       />

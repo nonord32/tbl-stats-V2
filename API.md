@@ -20,7 +20,7 @@ machine-readable OpenAPI description lives at
 | [`GET /standings`](#get-standings) | Every team with W-L-D record, ordered by rank |
 | [`GET /leaders`](#get-leaders) | Top fighters in each main stat category |
 | [`GET /results/latest`](#get-resultslatest) | Every match from the most recent fight date, round by round |
-| [`GET /matches/{id}`](#get-matchesid) | One match: box score, round by round, win probability, comeback, highlights |
+| [`GET /matches/{id}`](#get-matchesid) | One match: box score, round by round, win probability, comeback, highlights, full match video |
 | [`GET /schedule`](#get-schedule) | The season schedule: upcoming fights and completed results with final scores |
 | [`GET /teams/{slug}`](#get-teamsslug) | One team: standing, roster, match log, next match, comeback totals, highlights |
 | [`GET /fighters/{id}`](#get-fightersid) | One fighter's profile, fight history, a stat line per season, and career totals |
@@ -551,6 +551,8 @@ plus:
 | `playoff_round` | `Quarterfinals`, `Semifinals` or `MegaBrawl` for playoff matches, else `null` |
 | `comeback` | `null`, or the comeback story: `winner`, `lowest_win_prob`, `low_round`, `deficit_at_low`, `final_margin` and the three `key_rounds` (fighter, opponent, `wpa`, `method`) |
 | `highlights` | Highlight links for this match (`label`, `url`, `type` such as `youtube` or `instagram`) |
+| `video` | The full match on TBL's official YouTube channel: `youtube_id`, `url`, `title`, `duration_seconds`. `null` when there is no video. |
+| `rounds[].video_url` | YouTube link for this round. It jumps to the round's start once round times are mapped; until then it opens the full match. `null` when there is no video. |
 
 Win-probability values are `null` for rounds left out of the model (for
 example a disqualification).
@@ -571,7 +573,8 @@ example a disqualification).
       { "round": 1, "round_phase": "Launch", "winner": "team2", "team1_win_prob_after": 0.418, "team1_wpa": -0.082, "leverage": 1.319, "is_peak_leverage": false }
     ],
     "comeback": { "winner": "team1", "lowest_win_prob": 0.12, "low_round": 12, "deficit_at_low": -5, "final_margin": 4, "key_rounds": [] },
-    "highlights": []
+    "highlights": [],
+    "video": { "youtube_id": "G9eiW7GN0_c", "url": "https://www.youtube.com/watch?v=G9eiW7GN0_c", "title": "MEGABRAWL: MIA Assassins vs PHI Smoke | August 30th | THE BIGGEST BOXING EVENT IN HISTORY", "duration_seconds": 10115 }
   },
   "meta": { "phase": "all", "sheet_last_updated": "2026-11-09T19:50:53.000Z", "generated_at": "2026-11-09T21:00:00.000Z" }
 }

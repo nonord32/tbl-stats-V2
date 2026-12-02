@@ -8,6 +8,7 @@
 // always identical to what tblstats.com shows. Nothing in here changes any
 // existing page.
 
+import { getMatchVideo, roundVideoUrl } from '@/lib/videos';
 import type {
   FighterStat,
   FightHistory,
@@ -667,10 +668,13 @@ export function buildMatch(
   const wpaByRound = new Map((wpa?.rounds ?? []).map((r) => [r.roundId ?? -r.round, r] as const));
   const peakRound = wpa && wpa.rounds.length > 0 ? wpa.rounds.reduce((best, r) => (r.li > best.li ? r : best)).round : null;
 
+  const video = getMatchVideo(matchIndex, data.season ?? CURRENT_SEASON_ID);
   const rounds = base.rounds.map((r) => {
     const w = wpaByRound.get(r.round_id ?? -r.round);
     return {
       ...r,
+      // Link to this round on YouTube: its start when mapped, else the full match.
+      video_url: video ? roundVideoUrl(video, r.round_id) : null,
       // Team 1's win probability after the round, and the swing it caused
       // (team 1 perspective, -1..1). null when the round is excluded (e.g. DQ).
       team1_win_prob_after: w && !w.isDq ? round4(w.wpAfter) : null,
@@ -710,6 +714,10 @@ export function buildMatch(
       playoff_round: extras.playoffRound ?? null,
       comeback,
       highlights,
+      // Full-match video on TBL's official YouTube channel, or null.
+      video: video
+        ? { youtube_id: video.youtubeId, url: video.url, title: video.title, duration_seconds: video.durationSeconds }
+        : null,
     },
     meta: meta(data, 'all'),
   };

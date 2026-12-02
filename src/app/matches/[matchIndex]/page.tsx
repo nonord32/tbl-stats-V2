@@ -12,6 +12,7 @@ import { getFullTeamName, getTeamLogoPathByName } from '@/lib/teams';
 import { SectionRule } from '@/components/chrome/SectionRule';
 import { HighlightsSection } from '@/components/HighlightsSection';
 import { ShareButton } from '@/components/ShareButton';
+import { getMatchVideo } from '@/lib/videos';
 
 export const revalidate = 300;
 
@@ -83,6 +84,8 @@ export default async function MatchPage({
   if (!result) notFound();
 
   const { match, scheduleEntry, highlights } = result!;
+  // Full-match video on TBL's YouTube channel (src/data/match-videos-*.json).
+  const video = getMatchVideo(mi);
 
   // Win Probability Added for this match (team-1 perspective, same orientation
   // as `match`). Keyed by roundId for the per-round column.
@@ -271,6 +274,32 @@ export default async function MatchPage({
         >
           {heroStatus || longDate}
         </div>
+        {video && (
+          <div style={{ textAlign: 'center', marginTop: 12 }}>
+            <a
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Watch the full match on YouTube: ${video.title}`}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                fontFamily: 'var(--tbl-font-mono)',
+                fontSize: 11,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                fontWeight: 700,
+                color: 'var(--tbl-bg)',
+                border: '1px solid rgba(244,237,224,0.45)',
+                padding: '6px 14px',
+                textDecoration: 'none',
+              }}
+            >
+              <span aria-hidden="true">▶</span> Watch full match
+            </a>
+          </div>
+        )}
         {comeback?.isComeback && (
           <div style={{ textAlign: 'center', marginTop: 10 }}>
             <span
