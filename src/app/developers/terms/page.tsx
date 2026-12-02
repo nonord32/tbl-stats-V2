@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 export const metadata: Metadata = {
   title: 'TBL Stats API Terms of Use',
   description: 'The simple rules for using the free TBL Stats API.',
-  alternates: { canonical: 'https://tblstats.com/developers/terms' },
+  alternates: { canonical: 'https://www.tblstats.com/developers/terms' },
 };
 
 export default function ApiTermsPage() {
@@ -31,7 +31,7 @@ export default function ApiTermsPage() {
         <p>
           Wherever you show TBL data, show a visible credit that links to tblstats.com, for example:{' '}
           <em>
-            Data: <a href="https://tblstats.com">TBL Stats</a> / Team Boxing League
+            Data: <a href="https://www.tblstats.com">TBL Stats</a> / Team Boxing League
           </em>
           .
         </p>

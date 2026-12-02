@@ -68,7 +68,7 @@ export function ordinal(n: number): string {
 // absolute URL. Mirror the base-URL resolution the match card already uses.
 export function ogAssetUrl(path: string): string {
   const base =
-    process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_URL || 'https://tblstats.com';
+    process.env.NEXT_PUBLIC_SITE_URL || process.env.VERCEL_URL || 'https://www.tblstats.com';
   const baseUrl = base.startsWith('http') ? base : `https://${base}`;
   return `${baseUrl}${path.startsWith('/') ? path : `/${path}`}`;
 }

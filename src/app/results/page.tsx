@@ -4,13 +4,14 @@ import { getAllData, extractUniqueMatches, toSlug } from '@/lib/data';
 import { getFullTeamName } from '@/lib/teams';
 import { DataUnavailable } from '@/components/DataUnavailable';
 import { ResultsClient } from './ResultsClient';
+import { tblLeagueLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Match Results',
   description:
     'All Team Boxing League match results. Team scores, winners, and round-by-round box scores for every TBL event.',
   openGraph: {
-    url: 'https://tblstats.com/results',
+    url: 'https://www.tblstats.com/results',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
 };
@@ -21,7 +22,7 @@ export default async function ResultsPage() {
   const data = await getAllData();
   const matches = extractUniqueMatches(data.teamMatches);
 
-  const BASE = 'https://tblstats.com';
+  const BASE = 'https://www.tblstats.com';
 
   const toIso = (d: string) => {
     try { return new Date(d).toISOString().split('T')[0]; } catch { return d; }
@@ -57,11 +58,7 @@ export default async function ResultsPage() {
             name: 'Team Boxing League',
             address: { '@type': 'PostalAddress', addressCountry: 'US' },
           },
-          organizer: {
-            '@type': 'SportsOrganization',
-            name: 'Team Boxing League',
-            url: 'https://teamboxingleague.com',
-          },
+          organizer: tblLeagueLd(),
           competitor: [
             { '@type': 'SportsTeam', name: t1 },
             { '@type': 'SportsTeam', name: t2 },

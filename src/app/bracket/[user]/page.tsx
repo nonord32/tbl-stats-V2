@@ -22,8 +22,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const username = decodeURIComponent(params.user);
   return {
-    title: `${username}'s Bracket — TBL Playoff Predictions`,
-    description: `${username}'s Team Boxing League playoff bracket — quarterfinal, semifinal, and championship picks, plus their spot on the bracket leaderboard.`,
+    title: `${username}'s Bracket: TBL Playoff Predictions`,
+    description: `${username}'s Team Boxing League playoff bracket: quarterfinal, semifinal, and championship picks, plus their spot on the bracket leaderboard.`,
     // Personal spectator pages shouldn't clutter the search index.
     robots: { index: false, follow: true },
   };

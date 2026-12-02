@@ -13,6 +13,7 @@ import { SectionRule } from '@/components/chrome/SectionRule';
 import { HighlightsSection } from '@/components/HighlightsSection';
 import { ShareButton } from '@/components/ShareButton';
 import { getMatchVideo } from '@/lib/videos';
+import { tblLeagueLd } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -36,10 +37,11 @@ export async function generateMetadata({
       ? ` ${t2} take it.`
       : ' The teams battle to a draw.';
   return {
-    title: `${t1} vs ${t2} — TBL Results & Full Card`,
+    title: `${t1} vs ${t2}: TBL Results & Full Card`,
     description: `${t1} ${match.score1.toFixed(1)} – ${match.score2.toFixed(1)} ${t2}.${winnerClause} Full round-by-round box score and fight card from the 2026 Team Boxing League season.`,
+    alternates: { canonical: `https://www.tblstats.com/matches/${mi}` },
     openGraph: {
-      url: `https://tblstats.com/matches/${mi}`,
+      url: `https://www.tblstats.com/matches/${mi}`,
       title: `${t1} vs ${t2} | TBL Stats`,
       description: `${t1} ${match.score1.toFixed(1)} – ${match.score2.toFixed(1)} ${t2}`,
     },
@@ -189,7 +191,7 @@ export default async function MatchPage({
     .filter(Boolean)
     .join(' · ');
 
-  const BASE = 'https://tblstats.com';
+  const BASE = 'https://www.tblstats.com';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -217,11 +219,7 @@ export default async function MatchPage({
         url: `${BASE}/matches/${mi}`,
         image: `${BASE}/og-image.png`,
         description: `${team1Full} ${totalA.toFixed(1)} – ${totalB.toFixed(1)} ${team2Full}${team1Won ? `. ${team1Full} wins.` : team2Won ? `. ${team2Full} wins.` : ' · Draw.'}`,
-        organizer: {
-          '@type': 'SportsOrganization',
-          name: 'Team Boxing League',
-          url: 'https://teamboxingleague.com',
-        },
+        organizer: tblLeagueLd(),
         competitor: [
           { '@type': 'SportsTeam', name: team1Full },
           { '@type': 'SportsTeam', name: team2Full },

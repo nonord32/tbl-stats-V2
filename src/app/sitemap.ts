@@ -4,7 +4,7 @@ import { getAllData, extractUniqueMatches } from '@/lib/data';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await getAllData();
-  const base = 'https://tblstats.com';
+  const base = 'https://www.tblstats.com';
 
   const fighterUrls = data.fighters.map((f) => ({
     url: `${base}/fighters/${f.slug}`,

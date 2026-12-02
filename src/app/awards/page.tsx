@@ -15,10 +15,10 @@ import type { AwardEntry } from '@/types';
 export const metadata: Metadata = {
   title: 'Awards',
   description:
-    'Team Boxing League season awards — MVP and more — with every past winner across TBL history.',
+    'Team Boxing League season awards (MVP and more), with every past winner across TBL history.',
   openGraph: {
-    url: 'https://tblstats.com/awards',
-    title: 'TBL Awards — Season MVPs & Champions',
+    url: 'https://www.tblstats.com/awards',
+    title: 'TBL Awards: Season MVPs & Champions',
     description:
       'TBL season awards and historical winners, including MVP and category honors.',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-const BASE = 'https://tblstats.com';
+const BASE = 'https://www.tblstats.com';
 
 function splitTeams(raw: string): string[] {
   return raw

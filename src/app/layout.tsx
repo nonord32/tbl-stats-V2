@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tblstats.com'),
+  metadataBase: new URL('https://www.tblstats.com'),
   title: {
     default: 'Team Boxing League | Rankings, Leaders, & Results',
     template: '%s | TBL Stats',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'TBL Stats',
     type: 'website',
-    url: 'https://tblstats.com',
+    url: 'https://www.tblstats.com',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'TBL Stats' }],
   },
   twitter: {

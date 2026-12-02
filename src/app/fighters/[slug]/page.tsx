@@ -12,6 +12,7 @@ import { getFullTeamName } from '@/lib/teams';
 import { FightHistory } from './FightHistory';
 import { getMatchVideo, roundVideoUrl } from '@/lib/videos';
 import { FighterHero } from './FighterHero';
+import { tblLeagueLd } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -33,11 +34,12 @@ export async function generateMetadata({
   // a plain phrasing if the fighter isn't ranked (warRank === 0).
   const warStanding = warRank > 0 ? `ranks #${warRank} in WAR` : 'competes';
   return {
-    title: `${fighter.name} — TBL Record, Stats & Fight History`,
-    description: `${fighter.name} of ${metaTeamName} is ${fighter.record} with ${netPts} net points and ${warStanding} across the Team Boxing League. Full fight history, career averages, and round-by-round stats — ${fighter.weightClass} · ${fighter.gender}.`,
+    title: `${fighter.name}: TBL Record, Stats & Fight History`,
+    description: `${fighter.name} of ${metaTeamName} is ${fighter.record} with ${netPts} net points and ${warStanding} across the Team Boxing League. Full fight history, career averages, and round-by-round stats. ${fighter.weightClass} · ${fighter.gender}.`,
+    alternates: { canonical: `https://www.tblstats.com/fighters/${fighter.slug}` },
     openGraph: {
       // og:image / twitter:image are supplied by the sibling opengraph-image.tsx.
-      url: `https://tblstats.com/fighters/${params.slug}`,
+      url: `https://www.tblstats.com/fighters/${fighter.slug}`,
       title: `${fighter.name} | TBL Stats`,
       description: `${fighter.record} · ${netPts} net pts · ${metaTeamName}`,
     },
@@ -164,7 +166,11 @@ export default async function FighterPage({
     .replace(/[^a-z0-9-]/g, '');
   const fullTeamName = getFullTeamName(teamSlug);
 
-  const BASE = 'https://tblstats.com';
+  const BASE = 'https://www.tblstats.com';
+  // Stable Fighter ID from the Data tab (never the name), and schema.org gender.
+  const fighterId = (await getAllData()).fighterIds?.[fighter.slug] ?? null;
+  const g = (fighter.gender || '').toLowerCase();
+  const gender = g.startsWith('f') || g.startsWith('w') ? 'Female' : g.startsWith('m') ? 'Male' : null;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -178,19 +184,21 @@ export default async function FighterPage({
       },
       {
         '@type': 'Person',
+        '@id': `${BASE}/fighters/${fighter.slug}#person`,
         name: fighter.name,
         sport: 'Boxing',
         url: `${BASE}/fighters/${fighter.slug}`,
+        ...(fighterId
+          ? { identifier: { '@type': 'PropertyValue', propertyID: 'TBL Fighter ID', value: fighterId } }
+          : {}),
+        ...(gender ? { gender } : {}),
         memberOf: {
           '@type': 'SportsTeam',
+          '@id': `${BASE}/teams/${teamSlug}#team`,
           name: fullTeamName,
           sport: 'Boxing',
           url: `${BASE}/teams/${teamSlug}`,
-          memberOf: {
-            '@type': 'SportsOrganization',
-            name: 'Team Boxing League',
-            url: 'https://teamboxingleague.com',
-          },
+          memberOf: tblLeagueLd(),
         },
         ...(fighter.instagram ? { sameAs: [fighter.instagram] } : {}),
       },

@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   description:
     'TBL team standings: records, Points For, Points Against, point differential, and streaks.',
   openGraph: {
-    url: 'https://tblstats.com/teams',
+    url: 'https://www.tblstats.com/teams',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
 };
 
 export const revalidate = 300;
 
-const BASE = 'https://tblstats.com';
+const BASE = 'https://www.tblstats.com';
 
 export default async function TeamsPage() {
   const data = await getAllData();
