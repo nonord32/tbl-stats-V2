@@ -779,6 +779,7 @@ function findFighterSlug(data: ParsedSheetData, id: string): string | null {
 }
 
 function fightJson(data: ParsedSheetData, h: FightHistory) {
+  const video = getMatchVideo(h.matchIndex, data.season ?? CURRENT_SEASON_ID);
   return {
     date: isoDate(h.date),
     match_id: h.matchIndex,
@@ -789,6 +790,9 @@ function fightJson(data: ParsedSheetData, h: FightHistory) {
     season_phase: h.phase,
     week: h.week ?? null,
     weight_class: h.weightClass || null,
+    // The team this fighter fought for in this bout (fighters can move teams
+    // mid-season). null on old rows with no team recorded.
+    team: h.team ? teamRef(h.team) : null,
     opponent: { ...fighterRef(data, h.opponent), team: teamRef(h.opponentTeam) },
     result: h.result,
     method: h.resultMethod || null,
@@ -796,6 +800,9 @@ function fightJson(data: ParsedSheetData, h: FightHistory) {
     points_allowed: round3(h.pointsAgainst),
     net_points: round3(h.netPts),
     match_url: `${SITE}/matches/${h.matchIndex}`,
+    // This bout on TBL's YouTube: jumps to the round once round times are
+    // mapped, else opens the full match. null when there is no video.
+    video_url: video ? roundVideoUrl(video, h.roundId) : null,
   };
 }
 

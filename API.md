@@ -766,6 +766,14 @@ If the fighter has no bouts in the chosen phase, `stats` is all zeros and
 in it). Without it, the current season; a fighter who only fought in earlier
 seasons gets their most recent season instead, so saved links keep working.
 
+**`fights[]`** lists every bout in the season, newest first. Besides the
+opponent, result and points, each bout has:
+
+| Field | Meaning |
+|---|---|
+| `team` | The team the fighter fought for in that bout (fighters can move teams mid-season). `null` if the sheet has no team on that row. |
+| `video_url` | This bout on TBL's official YouTube channel. It jumps to the round's start once round times are mapped; until then it opens the full match. `null` when there is no video. |
+
 **`seasons` and `career`** (the back of a baseball card):
 
 | Field | Meaning |
@@ -822,6 +830,7 @@ correct even if a fighter's name is spelled differently later.
         "season_phase": "regular",
         "week": 3,
         "weight_class": "Lightweight",
+        "team": { "slug": "miami-assassins", "name": "Miami Assassins", "short_name": "Miami Assassins", "city": "Miami", "color": "#98002e", "logo_url": "https://www.tblstats.com/logos/miami.png" },
         "opponent": {
           "id": "7",
           "id_is_stable": true,
@@ -834,6 +843,7 @@ correct even if a fighter's name is spelled differently later.
         "points_allowed": 4,
         "net_points": 3,
         "match_url": "https://www.tblstats.com/matches/19",
+        "video_url": "https://www.youtube.com/watch?v=Elta-mzgc4k",
         "season": "2026"
       }
     ],
