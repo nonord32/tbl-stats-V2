@@ -33,20 +33,20 @@ export async function generateMetadata({
   const netPts = `${fighter.netPts >= 0 ? '+' : ''}${fighter.netPts.toFixed(0)}`;
   // "Standing" for a fighter is their rank on the WAR leaderboard; fall back to
   // a plain phrasing if the fighter isn't ranked (warRank === 0).
-  const warStanding = warRank > 0 ? `ranks #${warRank} in WAR` : 'competes';
+  const warStanding = warRank > 0 ? `#${warRank} in WAR` : 'unranked in WAR';
   return {
-    title: `${fighter.name}: TBL Record, Stats & Fight History`,
-    description: `${fighter.name} of ${metaTeamName} is ${fighter.record} with ${netPts} net points and ${warStanding} across the Team Boxing League. Full fight history, career averages, and round-by-round stats. ${fighter.weightClass} · ${fighter.gender}.`,
+    title: `${fighter.name}: Team Boxing League Record & Stats`,
+    description: `${fighter.name}'s Team Boxing League stats with the ${metaTeamName}: ${fighter.record} in bouts, ${netPts} net points, ${warStanding}. Full fight history, career averages and round-by-round results.${fighter.weightClass ? ` ${fighter.weightClass}.` : ''}`,
     alternates: { canonical: `https://www.tblstats.com/fighters/${fighter.slug}` },
     openGraph: {
       // og:image / twitter:image are supplied by the sibling opengraph-image.tsx.
       url: `https://www.tblstats.com/fighters/${fighter.slug}`,
-      title: `${fighter.name} | TBL Stats`,
+      title: `${fighter.name} | Team Boxing League Stats`,
       description: `${fighter.record} · ${netPts} net pts · ${metaTeamName}`,
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${fighter.name} | TBL Stats`,
+      title: `${fighter.name} | Team Boxing League Stats`,
       description: `${fighter.record} · ${netPts} net pts · ${metaTeamName}`,
     },
   };

@@ -7,7 +7,7 @@ import { ResultsClient } from './ResultsClient';
 import { tblLeagueLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Match results',
+  title: 'Team Boxing League results',
   description:
     'All Team Boxing League match results. Team scores, winners, and round-by-round box scores for every TBL event.',
   openGraph: {

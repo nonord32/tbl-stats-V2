@@ -15,7 +15,7 @@ import type { TeamMatch } from '@/types';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Playoff bracket',
+  title: 'Team Boxing League playoff bracket',
   description:
     'The TBL playoff bracket: MegaBrawl IV. Live single-elimination results as winners advance to the final.',
 };

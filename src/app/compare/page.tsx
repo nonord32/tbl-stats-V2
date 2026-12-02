@@ -18,7 +18,7 @@ import type { FighterStat, FightHistory } from '@/types';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Compare fighters',
+  title: 'Compare Team Boxing League fighters',
   description:
     'Put any two Team Boxing League fighters side by side: total net points, WAR, record, net points per round and every time they met.',
   alternates: { canonical: '/compare' },
