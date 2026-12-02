@@ -125,6 +125,7 @@ Both are versioned per season via `*-2026.json` model files, so past figures sta
 
 - **What it is:** free, public, read-only JSON. teamboxingleague.com (Shopify) is the main user, but CORS is open (`*`) so any site can call it.
 - **Public docs:** `/developers` renders `API.md` at build time, `/developers/terms` holds the terms of use, `/api/v1/openapi.json` is the OpenAPI 3.1 description. Keep the spec in step when adding an endpoint or parameter.
+- **MCP server:** `POST /api/mcp`, stateless JSON-RPC, read-only. Logic in `src/lib/mcp/core.ts` (no runtime imports, tested by `scripts/mcp.test.mjs`); every tool calls `/api/v1` on the same deployment, so it never disagrees with the API. Add a tool there when adding an endpoint people will ask about.
 - **Files:** routes in `src/app/api/v1/`, response shapes in `src/lib/api/v1.ts`, CORS, caching and JSON errors in `src/lib/api/http.ts`.
 - **Contract:** documented in `API.md`, and it's versioned.
   - Team slugs are the Shopify page handles (`SHOPIFY_TEAM_HANDLES`), not site slugs.

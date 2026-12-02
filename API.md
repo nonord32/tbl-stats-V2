@@ -976,6 +976,38 @@ qualifier for `most_clutch` and ratings), `comeback_threshold`,
 
 ---
 
+<a id="mcp-server"></a>
+## Use it from AI assistants (MCP server)
+
+TBL Stats also runs a read-only **MCP server**, so AI assistants such as Claude
+and ChatGPT can look up live TBL stats instead of guessing (or confusing TBL
+with The Basketball League).
+
+**Server URL:** `https://www.tblstats.com/api/mcp` (Streamable HTTP, no login)
+
+To add it in Claude: Settings → Connectors → Add custom connector, and paste
+the URL. Other MCP clients take the same URL as a remote server.
+
+| Tool | What it does |
+|---|---|
+| `search_fighters` | Find fighters by part of a name, a team or a weight class; returns Fighter IDs |
+| `get_fighter` | One fighter's profile, every bout, season lines and career totals |
+| `compare_fighters` | Side-by-side stats for 2 to 4 fighters |
+| `get_standings` | Team standings in rank order |
+| `get_team` | One team by name or city: standing, roster, match log, next match |
+| `get_match` | One match, round by round |
+| `get_schedule` | The season schedule with results |
+| `get_latest_results` | Every match from the most recent fight date |
+| `get_leaders` | Top fighters per stat category (`season: "career"` for all-time) |
+| `get_playoffs` | The playoff bracket |
+| `get_awards` | Every season's awards and champions |
+| `list_seasons` | Every season, newest first |
+
+Every tool takes an optional `season`. The tools call this API, so answers
+always match it, and the same [terms of use](https://www.tblstats.com/developers/terms) apply.
+
+---
+
 ## Using it from the Shopify theme
 
 A minimal example for a section or snippet (`.liquid`) that shows standings:
