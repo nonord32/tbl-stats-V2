@@ -8,7 +8,7 @@ export const SITE_URL = 'https://www.tblstats.com';
 /** TBL's Wikidata item (e.g. 'Q123456'). Set it once the item exists; it is
  *  then added to every page's league data so search engines can tie
  *  "TBL" to this league rather than another one. */
-export const TBL_WIKIDATA_ID: string | null = null;
+export const TBL_WIKIDATA_ID: string | null = 'Q142361547';
 
 const TBL_SOCIALS = [
   'https://x.com/tblboxing',
