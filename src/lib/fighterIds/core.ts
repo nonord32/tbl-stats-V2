@@ -54,9 +54,30 @@ export interface FighterIdentities {
   aliasSlugs: Record<string, string>;
 }
 
+/**
+ * Names a fighter used to have on the sheet, by Fighter ID. When a name is
+ * corrected on the sheet the old spelling disappears from the Data tab, so
+ * without this list its old links (/fighters/<old-slug>, /api/v1/fighters/<old-slug>)
+ * would 404. Add an entry whenever an official name changes.
+ */
+export const FORMER_NAMES: Readonly<Record<string, readonly string[]>> = {
+  // 2026-12-02: spellings corrected to match BoxRec (Noah).
+  "21": ["Florencia Parajes Britos"],
+  "42": ["Dislan Rivaux Gainza"],
+  "77": ["Travorus Vigne"],
+  "106": ["Keandrae Leatherwood"],
+  "121": ["Jannat Rafeq"],
+  "132": ["Abimola Osundairo"],
+  "138": ["Jack Sambiakuu"],
+  "224": ["Lionel Omar Colon Santana"],
+  "230": ["Jeremey Hill"],
+  "261": ["Henri Cedeno"],
+};
+
 export function resolveFighterIdentities(
   rows: readonly IdRow[],
   slugify: Slugify,
+  formerNames: Readonly<Record<string, readonly string[]>> = FORMER_NAMES,
 ): FighterIdentities {
   // 1. Count the names typed with each ID, in first-seen order.
   const namesById = new Map<string, Map<string, number>>();
@@ -97,6 +118,16 @@ export function resolveFighterIdentities(
     for (const name of counts.keys()) {
       const s = slugify(name);
       if (s !== official && !slugOwner.has(s)) aliasSlugs[s] = official;
+    }
+  }
+  // Old names that are no longer on the sheet keep their links working.
+  for (const [rawId, names] of Object.entries(formerNames)) {
+    const id = normalizeId(rawId);
+    if (!nameById.has(id)) continue;
+    const official = slugify(nameById.get(id)!);
+    for (const name of names) {
+      const s = slugify(name);
+      if (s && s !== official && !slugOwner.has(s) && !(s in aliasSlugs)) aliasSlugs[s] = official;
     }
   }
 

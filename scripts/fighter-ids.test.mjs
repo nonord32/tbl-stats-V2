@@ -40,6 +40,15 @@ test('one ID with two spellings becomes one fighter under the most common name',
   assert.deepEqual(ident.aliasSlugs, { 'jordon-reyes': 'jordan-reyes' });
 });
 
+test('former names still resolve to the fighter after a rename', () => {
+  const ident = resolveFighterIdentities(
+    [row('Travorus Barnes', '77'), row('Sam Lee', '1')],
+    slug,
+    { '77': ['Travorus Vigne'], '1': ['Sam Lee'], '999': ['Nobody Here'] },
+  );
+  assert.deepEqual(ident.aliasSlugs, { 'travorus-vigne': 'travorus-barnes' });
+});
+
 test('two people with the same name but different IDs stay apart', () => {
   const ident = resolveFighterIdentities([row('Sam Lee', '1'), row('Sam Lee', '2')], slug);
   const a = ident.nameFor('Sam Lee', '1');
