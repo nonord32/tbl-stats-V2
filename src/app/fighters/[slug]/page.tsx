@@ -36,9 +36,10 @@ export async function generateMetadata({
   return {
     title: `${fighter.name}: TBL Record, Stats & Fight History`,
     description: `${fighter.name} of ${metaTeamName} is ${fighter.record} with ${netPts} net points and ${warStanding} across the Team Boxing League. Full fight history, career averages, and round-by-round stats. ${fighter.weightClass} · ${fighter.gender}.`,
+    alternates: { canonical: `https://www.tblstats.com/fighters/${fighter.slug}` },
     openGraph: {
       // og:image / twitter:image are supplied by the sibling opengraph-image.tsx.
-      url: `https://www.tblstats.com/fighters/${params.slug}`,
+      url: `https://www.tblstats.com/fighters/${fighter.slug}`,
       title: `${fighter.name} | TBL Stats`,
       description: `${fighter.record} · ${netPts} net pts · ${metaTeamName}`,
     },

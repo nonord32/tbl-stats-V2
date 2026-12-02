@@ -44,11 +44,12 @@ export async function generateMetadata({
   const standing =
     rank > 0 ? `sit ${ordinal(rank)} in the TBL standings` : 'compete in the TBL';
   return {
-    title: `${team.team}: TBL Roster, Standings & Team Stats`,
-    description: `${team.team} ${standing} at ${team.record} with ${netPts} net points (${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA). Full roster, results, and round-by-round team stats from the 2026 Team Boxing League season.`,
+    title: `${getFullTeamName(team.slug) || team.team}: TBL Roster, Standings & Team Stats`,
+    description: `${getFullTeamName(team.slug) || team.team} ${standing} at ${team.record} with ${netPts} net points (${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA). Full roster, results, and round-by-round team stats from the 2026 Team Boxing League season.`,
+    alternates: { canonical: `https://www.tblstats.com/teams/${team.slug}` },
     openGraph: {
       // og:image / twitter:image are supplied by the sibling opengraph-image.tsx.
-      url: `https://www.tblstats.com/teams/${params.slug}`,
+      url: `https://www.tblstats.com/teams/${team.slug}`,
       title: `${team.team} | TBL Stats`,
       description: `${team.record} · ${netPts} net pts · ${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA`,
     },

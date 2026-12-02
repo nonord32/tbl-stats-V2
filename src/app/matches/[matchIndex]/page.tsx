@@ -39,6 +39,7 @@ export async function generateMetadata({
   return {
     title: `${t1} vs ${t2}: TBL Results & Full Card`,
     description: `${t1} ${match.score1.toFixed(1)} – ${match.score2.toFixed(1)} ${t2}.${winnerClause} Full round-by-round box score and fight card from the 2026 Team Boxing League season.`,
+    alternates: { canonical: `https://www.tblstats.com/matches/${mi}` },
     openGraph: {
       url: `https://www.tblstats.com/matches/${mi}`,
       title: `${t1} vs ${t2} | TBL Stats`,
