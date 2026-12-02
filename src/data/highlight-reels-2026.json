@@ -1,0 +1,15 @@
+{
+  "_note": "Highlight reel cut lists, keyed by Fighter ID (never by name). Each clip points at a round (match_id + round_id from the Data tab) and a start/end in that match's full stream (src/data/match-videos-2026.json), in seconds. Times come from the stream's auto captions (commentary), so they can be off by a few seconds; check by eye. Clips play inside YouTube's own embedded player; nothing is downloaded.",
+  "fighters": {
+    "27": {
+      "status": "pilot",
+      "clips": [
+        { "match_id": 1, "round_id": 14, "start": 5325, "end": 5365, "caption": "TBL debut. Right hand, uppercut, and the first win." },
+        { "match_id": 1, "round_id": 18, "start": 6748, "end": 6810, "caption": "Money round, Philly chasing. One right hand ends it." },
+        { "match_id": 21, "round_id": 492, "start": 4900, "end": 4950, "caption": "Pressure, body work, and Pettus stays down." },
+        { "match_id": 45, "round_id": 1068, "start": 5258, "end": 5290, "caption": "Week 15. Still in control." },
+        { "match_id": 45, "round_id": 1073, "start": 7085, "end": 7115, "caption": "Ten straight to close the regular season." }
+      ]
+    }
+  }
+}
