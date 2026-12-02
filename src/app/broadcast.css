@@ -427,3 +427,22 @@ table th { color: var(--tbl-ink-soft); }
 .bc-tape__table th { white-space: normal; }
 .bc-tape__table .bc-tape__mid { width: 30%; }
 @media (max-width: 640px) { .bc-tape__table .bc-tape__mid { width: 34%; } }
+
+/* ─── Championship banners (/awards) ──────────────────────────────────────── */
+.bc-banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.bc-banner {
+  clip-path: polygon(0 0, 100% 0, 100% 91%, 50% 100%, 0 91%);
+  padding: 20px 18px 56px;
+  border-top: 6px solid var(--tbl-gold);
+  min-height: 330px;
+}
+.bc-banner small { font: 700 13px var(--tbl-font-body); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.bc-banner__team { font: italic 800 38px/0.95 var(--tbl-font-serif); text-transform: uppercase; margin: 6px 0 4px; }
+.bc-banner__team a { color: #fff; }
+.bc-banner__team a:hover { color: var(--tbl-yel); text-decoration: none; }
+.bc-banner__final { font: 600 14px var(--tbl-font-body); color: var(--tbl-gold); margin-bottom: 14px; }
+.bc-banner dl { margin: 0; display: grid; gap: 6px; font-size: 14px; background: rgba(0, 0, 0, 0.28); padding: 10px 12px; }
+.bc-banner dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+.bc-banner dt { opacity: 0.75; }
+.bc-banner dd { margin: 0; font-weight: 700; }
+.bc-banner dd a { color: #fff; }
