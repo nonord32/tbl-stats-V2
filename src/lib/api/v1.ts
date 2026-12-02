@@ -250,6 +250,18 @@ function fighterSummary(data: ParsedSheetData, f: FighterStat) {
     ...fighterIdOf(data, f.slug),
     name: f.name,
     team: teamRef(f.team),
+    // Every team the fighter fought for (fighters are sometimes moved between
+    // teams), most rounds first, with their record for each. `team` above is
+    // the one they fought for most.
+    teams: (f.teams ?? []).map((t) => ({
+      ...teamRef(t.team),
+      rounds: t.rounds,
+      wins: t.wins,
+      losses: t.losses,
+      draws: t.draws,
+      record: `${t.wins}-${t.losses}-${t.draws}`,
+      net_points: round3(t.netPts),
+    })),
     weight_class: f.weightClass || null,
     gender: f.gender || null,
     profile_url: `${SITE}/fighters/${f.slug}`,
@@ -719,7 +731,11 @@ export function buildTeam(
   const key = teamKeyOf(team.team);
 
   const roster = fightersForPhase(data, phase)
-    .filter((f) => (key ? teamKeyOf(f.team) === key : f.team === team.team))
+    // Anyone who fought at least one round for this team.
+    .filter((f) => {
+      const isThisTeam = (t: string) => (key ? teamKeyOf(t) === key : t === team.team);
+      return isThisTeam(f.team) || (f.teams ?? []).some((t) => isThisTeam(t.team));
+    })
     .sort((a, b) => b.netPts - a.netPts || a.name.localeCompare(b.name))
     .map((f) => ({ ...fighterSummary(data, f), stats: fighterStats(f) }));
 
@@ -748,6 +764,9 @@ function findFighterSlug(data: ParsedSheetData, id: string): string | null {
   //    added, and keeps working afterwards so links saved earlier never break.
   const f = data.fighters.find((x) => x.slug === wanted);
   if (f) return f.slug;
+  // 3. Another spelling of the name that was seen with a Fighter ID.
+  const official = data.fighterAliases?.[wanted];
+  if (official && data.fighters.some((x) => x.slug === official)) return official;
   return null;
 }
 

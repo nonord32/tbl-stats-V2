@@ -6,6 +6,12 @@ import Papa from 'papaparse';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { buildFighters } from './warStats';
 import {
+  checkFighterIds,
+  resolveFighterIdentities,
+  type FighterIdReport,
+  type IdRow,
+} from './fighterIds/core';
+import {
   SEASONS,
   currentSeason,
   getSeason,
@@ -335,6 +341,8 @@ function parseMatchData(rows: string[][]): {
   fighterHistory: Record<string, FightHistory[]>;
   fighterIdentity: Record<string, FighterIdentity>;
   fighterIds: Record<string, string>;
+  fighterAliases: Record<string, string>;
+  fighterIdReport: FighterIdReport | null;
 } {
   // Scan for the header row — the sheet may have a title/notes row before headers.
   const headerRowIndex = Math.max(0, findHeaderRow(rows, [
@@ -373,18 +381,32 @@ function parseMatchData(rows: string[][]): {
   // pick(r, 'Team') returns nothing. Detect by content instead.
   const detectedTeamKey = detectTeamColumn(objects);
 
-  // Stable fighter IDs, keyed by name slug. Read from a "Fighter ID" column on
-  // the Data tab (planned for column B) — matched by header, never by position.
-  // Used only by the public /api/v1 endpoints; empty until the column exists.
-  const fighterIds: Record<string, string> = {};
-  objects.forEach((row) => {
-    const name = pick(row, 'Fighter Name', 'FighterName', 'Fighter').trim();
-    const id = pick(row, 'Fighter ID').trim();
-    if (!name || !id) return;
-    if (name.toUpperCase() === 'N/A' || id.toUpperCase() === 'N/A') return;
-    const slug = toSlug(name);
-    if (!fighterIds[slug]) fighterIds[slug] = id;
-  });
+  // Fighter identity comes from the "Fighter ID" column (matched by header,
+  // never by position). A row with an ID is shown under that ID's official
+  // name, so spellings and typos can't split or merge fighters; only rows
+  // with no ID still fall back to the typed name. See src/lib/fighterIds/core.ts.
+  const idRows: IdRow[] = objects.map((row, i) => ({
+    row: headerRowIndex + 2 + i,
+    name: pick(row, 'Fighter Name', 'FighterName', 'Fighter'),
+    id: pick(row, 'Fighter ID', 'FighterID'),
+    matchId: pick(row, 'Match ID', 'MatchID', 'Match Id').trim(),
+    roundId: pick(row, 'Round ID', 'RoundID').trim(),
+    opponentName: pick(row, 'Opponent Name', 'Opponent'),
+  }));
+  const identities = resolveFighterIdentities(idRows, toSlug);
+  const fighterIds: Record<string, string> = { ...identities.idBySlug };
+  const fighterAliases: Record<string, string> = { ...identities.aliasSlugs };
+  let fighterIdReport: FighterIdReport | null = null;
+  try {
+    fighterIdReport = checkFighterIds(idRows, toSlug);
+  } catch (err) {
+    console.error('[parseMatchData] checkFighterIds threw:', err);
+  }
+  const fighterNameOf = (row: Record<string, string>): string =>
+    identities.nameFor(
+      pick(row, 'Fighter Name', 'FighterName', 'Fighter'),
+      pick(row, 'Fighter ID', 'FighterID'),
+    );
   const teamOf = (r: Record<string, string>) => {
     const direct = pick(r, 'Team', "Fighter's Team", 'Fighter Team').trim();
     if (direct) return direct;
@@ -439,8 +461,8 @@ function parseMatchData(rows: string[][]): {
       if (!f1Row || !f2Row) return;
       const roundId = safeInt(roundIdStr);
 
-      const fighter1 = pick(f1Row, 'Fighter Name', 'FighterName', 'Fighter').trim();
-      const fighter2 = pick(f2Row, 'Fighter Name', 'FighterName', 'Fighter').trim();
+      const fighter1 = fighterNameOf(f1Row);
+      const fighter2 = fighterNameOf(f2Row);
       const phase = pick(f1Row, 'Round Phase', 'Phase').trim();
       const roundNum = safeInt(
         pick(f1Row, 'Round Num', 'Round #', 'Round Number', 'Rnd', 'Round', 'Bout', 'Bout #')
@@ -495,6 +517,7 @@ function parseMatchData(rows: string[][]): {
 
       const addHistory = (
         fighter: string,
+        ownTeam: string,
         opponent: string,
         oppTeam: string,
         result: 'W' | 'L' | 'D',
@@ -507,6 +530,7 @@ function parseMatchData(rows: string[][]): {
         if (!fighterHistory[slug]) fighterHistory[slug] = [];
         fighterHistory[slug].push({
           date,
+          team: ownTeam,
           opponent,
           opponentTeam: oppTeam,
           weightClass,
@@ -531,8 +555,8 @@ function parseMatchData(rows: string[][]): {
       if (!isDq) {
         // Points Earned is each fighter's own score in the bout; the opponent's
         // is the points-against side.
-        addHistory(fighter1, fighter2, team2, r1, netPts1, pts1, pts2);
-        addHistory(fighter2, fighter1, team1, r2, netPts2, pts2, pts1);
+        addHistory(fighter1, team1, fighter2, team2, r1, netPts1, pts1, pts2);
+        addHistory(fighter2, team2, fighter1, team1, r2, netPts2, pts2, pts1);
       }
     });
 
@@ -624,7 +648,7 @@ function parseMatchData(rows: string[][]): {
     fighterIdentity[slug].playoffTeam = mostFrequent(t.playoffs);
   });
 
-  return { teamMatches, fighterHistory, fighterIdentity, fighterIds };
+  return { teamMatches, fighterHistory, fighterIdentity, fighterIds, fighterAliases, fighterIdReport };
 }
 
 // ─── Streak Calculators ────────────────────────────────────────────────────────
@@ -894,14 +918,26 @@ const loadSeasonData = cache(async (seasonId: string): Promise<ParsedSheetData> 
   let fighterHistory: Record<string, FightHistory[]> = {};
   let fighterIdentity: Record<string, FighterIdentity> = {};
   let fighterIds: Record<string, string> = {};
+  let fighterAliases: Record<string, string> = {};
+  let fighterIdReport: FighterIdReport | null = null;
   try {
     const parsed = parseMatchData(matchRawRows);
     teamMatches = parsed.teamMatches;
     fighterHistory = parsed.fighterHistory;
     fighterIdentity = parsed.fighterIdentity;
     fighterIds = parsed.fighterIds;
+    fighterAliases = parsed.fighterAliases;
+    fighterIdReport = parsed.fighterIdReport;
   } catch (err) {
     console.error('[getAllData] parseMatchData threw:', err);
+  }
+
+  // The Fighter Stats tab and Supabase key Instagram/bio/photo by name slug.
+  // If that tab spells a fighter differently from their official (ID) name,
+  // carry the value over to the official slug.
+  for (const [alias, official] of Object.entries(fighterAliases)) {
+    if (socials.has(alias) && !socials.has(official)) socials.set(official, socials.get(alias)!);
+    if (fighterProfiles[alias] && !fighterProfiles[official]) fighterProfiles[official] = fighterProfiles[alias];
   }
 
   // When the stats data (the Data tab — the source of every stat) was last
@@ -987,6 +1023,8 @@ const loadSeasonData = cache(async (seasonId: string): Promise<ParsedSheetData> 
     teamMatches,
     fighterHistory,
     fighterIds,
+    fighterAliases,
+    fighterIdReport,
     fighterProfiles,
     schedule,
     highlights,
@@ -1047,11 +1085,12 @@ export async function getTeamBySlug(slug: string) {
   const streak = team.streak || calcTeamStreak(matches);
 
   // Roster: fighters whose team matches (handles abbreviated names like "Las Vegas" vs "Las Vegas Hustle")
+  // Anyone who fought at least one round for this team (fighters are sometimes
+  // moved between teams), matched with prefix rules because team names vary
+  // between tabs ("Las Vegas" vs "Las Vegas Hustle").
+  const sameTeam = (t: string) => t === team.team || team.team.startsWith(t) || t.startsWith(team.team);
   const roster = data.fighters.filter(
-    (f) =>
-      f.team === team.team ||
-      team.team.startsWith(f.team) ||
-      f.team.startsWith(team.team)
+    (f) => sameTeam(f.team) || (f.teams ?? []).some((s) => sameTeam(s.team)),
   );
 
   // Next upcoming match from schedule

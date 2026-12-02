@@ -116,14 +116,19 @@ They live in `OFFICIAL_SHORT_NAMES` in `src/lib/api/v1.ts`.
 ### Fighter IDs
 
 Fighters are identified by the stable **Fighter ID** from the **Data** tab of
-the league Google Sheet: the column headed exactly `Fighter ID` (planned for
-column B). IDs never change when a fighter's name is corrected.
+the league Google Sheet: the column headed exactly `Fighter ID` (column B).
+IDs are plain numbers (`"21"`) and never change when a fighter's name is
+corrected. Every 2026 fighter has one.
 
-Until that column is filled in, each fighter gets a **temporary** ID based on
-their name, marked `"id_is_stable": false`. That name ID **keeps working** with
+The ID decides who a fighter is, not the typed name: rows with the same ID are
+one fighter even if the name is spelled differently on some rows, and two
+fighters with the same name but different IDs stay separate.
+
+A fighter without an ID on the sheet gets a **temporary** ID based on their
+name, marked `"id_is_stable": false`. That name ID **keeps working** with
 `/fighters/{id}` even after the fighter gets a real ID, so links built from it
-don't break. Prefer the real ID when there is one: a name ID changes if the
-fighter's name is corrected on the sheet.
+don't break. Other spellings seen with the same ID work too. Prefer the real
+ID when there is one.
 
 ### Fighter bio and photo
 
@@ -139,8 +144,29 @@ header name:
 Every fighter object carries the ID:
 
 ```json
-{ "id": "TBL019", "id_is_stable": true, "name": "Jordan Reyes" }
+{ "id": "19", "id_is_stable": true, "name": "Jordan Reyes" }
 ```
+
+### Fighters on more than one team
+
+Fighters are sometimes moved between teams during a season. Full fighter
+objects (in `/fighters`, `/fighters/{id}` and team rosters) carry a `teams`
+array: every team the fighter fought for in the chosen phase, most rounds
+first, with their record for that team. `team` is the one they fought for most.
+
+```json
+"teams": [
+  { "slug": "las-vegas-hustle-1", "name": "Las Vegas Hustle", "rounds": 13, "wins": 8, "losses": 5, "draws": 0, "record": "8-5-0", "net_points": 2 },
+  { "slug": "nyc-attitude-1", "name": "NYC Attitude", "rounds": 2, "wins": 0, "losses": 2, "draws": 0, "record": "0-2-0", "net_points": -3 }
+]
+```
+
+(Team objects inside `teams` also carry `short_name`, `city`, `color` and
+`logo_url`, like every team object.)
+
+A team roster lists everyone who fought at least one round for that team.
+Each entry's `stats` are the fighter's totals across all their teams; use the
+matching entry in `teams` for their record with this team.
 
 ### Response envelope
 
@@ -358,7 +384,7 @@ left out rather than failing the request.
           "rank": 1,
           "value": 6,
           "fighter": {
-            "id": "TBL016",
+            "id": "16",
             "id_is_stable": true,
             "name": "Marcus Hale",
             "team": {
@@ -380,7 +406,7 @@ left out rather than failing the request.
           "rank": 2,
           "value": 5,
           "fighter": {
-            "id": "TBL001",
+            "id": "1",
             "id_is_stable": true,
             "name": "Dre Collins",
             "team": {
@@ -467,8 +493,8 @@ added, this endpoint's default will be revisited.
             "round_phase": "Launch",
             "weight_class": "Lightweight",
             "method": "KO / TKO",
-            "team1_fighter": { "id": "TBL019", "id_is_stable": true, "name": "Jordan Reyes", "score": 7 },
-            "team2_fighter": { "id": "TBL007", "id_is_stable": true, "name": "Cole Barnes", "score": 4 },
+            "team1_fighter": { "id": "19", "id_is_stable": true, "name": "Jordan Reyes", "score": 7 },
+            "team2_fighter": { "id": "7", "id_is_stable": true, "name": "Cole Barnes", "score": 4 },
             "winner": "team1"
           },
           {
@@ -477,8 +503,8 @@ added, this endpoint's default will be revisited.
             "round_phase": "Middle",
             "weight_class": "Welterweight",
             "method": "Decision",
-            "team1_fighter": { "id": "TBL020", "id_is_stable": true, "name": "Luis Ortega", "score": 8 },
-            "team2_fighter": { "id": "TBL008", "id_is_stable": true, "name": "Ty Morgan", "score": 10 },
+            "team1_fighter": { "id": "20", "id_is_stable": true, "name": "Luis Ortega", "score": 8 },
+            "team2_fighter": { "id": "8", "id_is_stable": true, "name": "Ty Morgan", "score": 10 },
             "winner": "team2"
           },
           {
@@ -487,8 +513,8 @@ added, this endpoint's default will be revisited.
             "round_phase": "Money",
             "weight_class": "Middleweight",
             "method": "KO / TKO",
-            "team1_fighter": { "id": "TBL021", "id_is_stable": true, "name": "Andre Price", "score": 11 },
-            "team2_fighter": { "id": "TBL009", "id_is_stable": true, "name": "Sam Whitfield", "score": 8 },
+            "team1_fighter": { "id": "21", "id_is_stable": true, "name": "Andre Price", "score": 11 },
+            "team2_fighter": { "id": "9", "id_is_stable": true, "name": "Sam Whitfield", "score": 8 },
             "winner": "team1"
           }
         ]
@@ -664,7 +690,7 @@ It also includes:
     },
     "roster": [
       {
-        "id": "TBL016",
+        "id": "16",
         "id_is_stable": true,
         "name": "Marcus Hale",
         "team": { "slug": "la-elite", "name": "Los Angeles Elite", "short_name": "LA Elite", "city": "Los Angeles", "color": "#552583", "logo_url": "https://tblstats.com/logos/los-angeles.png" },
@@ -743,12 +769,12 @@ The same fighter is matched across seasons by Fighter ID, falling back to the
 name when a season has no ID for them. Filling in Fighter IDs keeps careers
 correct even if a fighter's name is spelled differently later.
 
-**Example:** `GET /api/v1/fighters/TBL019`
+**Example:** `GET /api/v1/fighters/19`
 
 ```json
 {
   "data": {
-    "id": "TBL019",
+    "id": "19",
     "id_is_stable": true,
     "name": "Jordan Reyes",
     "team": { "slug": "miami-assassins", "name": "Miami Assassins", "short_name": "Miami Assassins", "city": "Miami", "color": "#98002e", "logo_url": "https://tblstats.com/logos/miami.png" },
@@ -788,7 +814,7 @@ correct even if a fighter's name is spelled differently later.
         "week": 3,
         "weight_class": "Lightweight",
         "opponent": {
-          "id": "TBL007",
+          "id": "7",
           "id_is_stable": true,
           "name": "Cole Barnes",
           "team": { "slug": "dallas-enforcers", "name": "Dallas Enforcers", "short_name": "Dallas Enforcers", "city": "Dallas", "color": "#003594", "logo_url": "https://tblstats.com/logos/dallas.png" }

@@ -9,27 +9,47 @@ import Link from 'next/link';
 import { DataTable, type Column } from '@/components/ui';
 import type { FighterStat } from '@/types';
 
-const COLUMNS: Column<FighterStat>[] = [
+// Team names vary between tabs ("Las Vegas" vs "Las Vegas Hustle").
+const sameTeam = (a: string, b: string) => a === b || a.startsWith(b) || b.startsWith(a);
+
+// Fighters are sometimes moved between teams. Under the name, list the other
+// teams this fighter fought for, with their record there.
+function otherTeams(f: FighterStat, currentTeam: string): string {
+  return (f.teams ?? [])
+    .filter((t) => !sameTeam(t.team, currentTeam))
+    .map((t) => `${t.team} ${t.wins}-${t.losses}${t.draws ? `-${t.draws}` : ''}`)
+    .join(', ');
+}
+
+const columnsFor = (currentTeam: string): Column<FighterStat>[] => [
   {
     key: 'name',
     label: 'Fighter',
     align: 'left',
     sortable: true,
     value: (f) => f.name,
-    render: (f) => (
-      <Link
-        href={`/fighters/${f.slug}`}
-        style={{
-          color: 'var(--tbl-accent)',
-          textDecoration: 'none',
-          fontFamily: 'var(--tbl-font-serif)',
-          fontSize: 14,
-          fontWeight: 700,
-        }}
-      >
-        {f.name}
-      </Link>
-    ),
+    render: (f) => {
+      const others = otherTeams(f, currentTeam);
+      return (
+        <span style={{ display: 'inline-flex', flexDirection: 'column' }}>
+          <Link
+            href={`/fighters/${f.slug}`}
+            style={{
+              color: 'var(--tbl-accent)',
+              textDecoration: 'none',
+              fontFamily: 'var(--tbl-font-serif)',
+              fontSize: 14,
+              fontWeight: 700,
+            }}
+          >
+            {f.name}
+          </Link>
+          {others ? (
+            <span style={{ fontSize: 11, color: 'var(--tbl-ink-soft)' }}>Also fought for {others}</span>
+          ) : null}
+        </span>
+      );
+    },
   },
   {
     key: 'weightClass',
@@ -78,11 +98,11 @@ const COLUMNS: Column<FighterStat>[] = [
   },
 ];
 
-export function RosterTable({ fighters }: { fighters: FighterStat[] }) {
+export function RosterTable({ fighters, teamName }: { fighters: FighterStat[]; teamName: string }) {
   return (
     <DataTable
       rows={fighters}
-      columns={COLUMNS}
+      columns={columnsFor(teamName)}
       rowKey={(f) => f.slug}
       density="compact"
       defaultSort={{ key: 'netPts', dir: 'desc' }}
