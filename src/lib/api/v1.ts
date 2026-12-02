@@ -761,7 +761,7 @@ export function buildTeam(
 }
 
 // ─── /fighters/[id] ────────────────────────────────────────────────────────────
-function findFighterSlug(data: ParsedSheetData, id: string): string | null {
+export function findFighterSlug(data: ParsedSheetData, id: string): string | null {
   const wanted = id.trim().toLowerCase();
   if (!wanted) return null;
   // 1. Stable ID from the sheet.

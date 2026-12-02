@@ -384,3 +384,46 @@ table th { color: var(--tbl-ink-soft); }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ─── Compare page ────────────────────────────────────────────────────────── */
+.bc-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; }
+.bc-picker__field { display: grid; gap: 6px; min-width: 0; }
+.bc-picker__field span { font: 700 12px var(--tbl-font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tbl-ink-soft); }
+.bc-picker__field select {
+  width: 100%;
+  background: var(--tbl-navy-2);
+  color: #fff;
+  border: 1px solid var(--tbl-rule);
+  padding: 11px 12px;
+  font: 600 16px var(--tbl-font-body);
+  border-radius: 0;
+}
+.bc-picker__swap {
+  background: var(--tbl-yel);
+  color: #0a1d4a;
+  border: 0;
+  padding: 12px 16px;
+  font: italic 800 17px var(--tbl-font-serif);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bc-scope { display: flex; gap: 0; width: max-content; border: 1px solid var(--tbl-rule); }
+.bc-scope a { padding: 7px 14px; font: 700 14px var(--tbl-font-body); color: var(--tbl-ink-soft); }
+.bc-scope a.is-on { background: var(--tbl-yel); color: #0a1d4a; }
+.bc-scope a:hover { text-decoration: none; }
+.bc-tape { background: #081433; border: 1px solid rgba(255, 255, 255, 0.1); padding: 18px 20px; }
+.bc-tape__table th:last-child { text-align: right; }
+.bc-tape__v { font: italic 800 24px var(--tbl-font-serif) !important; width: 40%; white-space: normal !important; }
+.bc-tape__v.is-win { color: var(--tbl-yel); }
+.bc-tape__lb { text-align: center !important; font: 600 14px var(--tbl-font-body) !important; color: var(--tbl-ink-soft); }
+.bc-muted { color: var(--tbl-ink-soft); margin: 0; }
+@media (max-width: 640px) {
+  .bc-picker { grid-template-columns: 1fr; }
+  .bc-picker__swap { justify-self: start; }
+  .bc-tape { padding: 14px 12px; }
+  .bc-tape__v { font-size: 19px !important; }
+}
+.bc-tape__table { table-layout: fixed; }
+.bc-tape__table th { white-space: normal; }
+.bc-tape__table .bc-tape__mid { width: 30%; }
+@media (max-width: 640px) { .bc-tape__table .bc-tape__mid { width: 34%; } }
