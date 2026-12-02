@@ -65,16 +65,11 @@ export function WpaSection() {
             <Link href="/advanced?view=fighters" style={{ color: 'var(--tbl-accent)' }}>
               advanced leaderboard
             </Link>
-            , on every fighter profile, and round by round on every match page. Two stats
-            build directly on this model:{' '}
-            <Link href="/stats#leverage" style={{ color: 'var(--tbl-accent)' }}>
-              Leverage Index and Clutch
-            </Link>{' '}
-            and{' '}
+            , on every fighter profile, and round by round on every match page.{' '}
             <Link href="/stats#comebacks" style={{ color: 'var(--tbl-accent)' }}>
-              Comebacks and Blown Leads
-            </Link>
-            .
+              Comebacks
+            </Link>{' '}
+            are built on the same model.
           </p>
         </Block>
 

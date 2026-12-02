@@ -10,9 +10,9 @@ import type { MatchResult, BoxScoreRound, HighlightEntry } from '@/types';
 import type { Phase } from '@/lib/phaseStats';
 
 const PHASE_LABELS: Record<Phase, string> = {
-  regular: 'Regular Season',
+  regular: 'Regular season',
   playoffs: 'Playoffs',
-  all: 'Full Season',
+  all: 'Full season',
 };
 
 interface Props {

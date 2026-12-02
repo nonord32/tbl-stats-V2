@@ -12,9 +12,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SectionRule } from '@/components/chrome/SectionRule';
 import { WpaSection } from './sections/WpaSection';
-import { LeverageSection } from './sections/LeverageSection';
 import { ComebacksSection } from './sections/ComebacksSection';
-import { RatingsSection } from './sections/RatingsSection';
 import { WarSection } from './sections/WarSection';
 import { GlossarySection, TERMS } from './sections/GlossarySection';
 
@@ -26,7 +24,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: 'How the stats work: every TBL stat explained',
   description:
-    'Plain-English definitions of every stat on TBL Stats, then how each one actually works: Win probability added, Stakes and Timing, Comebacks, Adjusted NPPR, Strength of Schedule and WAR.',
+    'Plain-English definitions of every stat on TBL Stats, then how WAR, win probability added and comebacks work.',
   openGraph: {
     url: 'https://www.tblstats.com/stats',
     title: 'How the stats work | TBL Stats',
@@ -35,11 +33,9 @@ export const metadata: Metadata = {
 };
 
 const JUMP: { id: string; label: string }[] = [
-  { id: 'wpa', label: 'Win probability' },
-  { id: 'leverage', label: 'Stakes and timing' },
-  { id: 'comebacks', label: 'Comebacks' },
-  { id: 'ratings', label: 'Adjusted ratings' },
   { id: 'war', label: 'WAR' },
+  { id: 'wpa', label: 'Win probability' },
+  { id: 'comebacks', label: 'Comebacks' },
   { id: 'glossary', label: 'Full glossary' },
 ];
 
@@ -52,7 +48,7 @@ export default function StatsPage() {
     <div style={{ padding: '22px 32px 48px' }}>
       <div className="tbl-eyebrow">Reference</div>
       <h1 className="tbl-display" style={{ fontSize: 54, lineHeight: 0.95, margin: '4px 0 0' }}>
-        How the Stats Work
+        How the stats work
       </h1>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '16px 0 0' }}>
@@ -80,7 +76,7 @@ export default function StatsPage() {
       <div style={{ maxWidth: 720 }}>
         {/* ── The bit most people came for ── */}
         <section style={{ marginTop: 30 }}>
-          <SectionRule left="Quick Definitions" right="Start here" />
+          <SectionRule left="Quick definitions" right="Start here" />
           <p
             style={{
               fontFamily: 'var(--tbl-font-body)',
@@ -139,11 +135,9 @@ export default function StatsPage() {
 
       {/* ── Then the real explanations, one section per stat ── */}
       <div style={{ maxWidth: 720 }}>
-        <WpaSection />
-        <LeverageSection />
-        <ComebacksSection />
-        <RatingsSection />
         <WarSection />
+        <WpaSection />
+        <ComebacksSection />
         <GlossarySection />
       </div>
     </div>

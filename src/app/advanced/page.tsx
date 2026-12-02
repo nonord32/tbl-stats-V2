@@ -32,14 +32,14 @@ const TOP_ROUNDS = 50;
 const FEATURED_MATCHES = 5;
 
 export const metadata: Metadata = {
-  title: 'Advanced stats: biggest rounds, fighter ratings and comebacks',
+  title: 'Advanced stats: biggest rounds, fighter rankings and comebacks',
   description:
-    'The biggest rounds of the TBL season by what was at stake, a sortable fighter leaderboard across every advanced stat, and every comeback win ranked by how close the winner came to losing.',
+    'The rounds that swung TBL matches the most, fighters ranked by WAR and WPA, and every comeback win ranked by how close the winner came to losing.',
   openGraph: {
     url: 'https://www.tblstats.com/advanced',
     title: 'Advanced stats | TBL Stats',
     description:
-      'The rounds where the most was on the line, the fighters who swung the season, and the biggest comebacks.',
+      'The rounds that swung matches the most, the fighters who moved the season, and the biggest comebacks.',
   },
 };
 
@@ -51,10 +51,10 @@ export default async function AdvancedPage() {
     getComebackData(),
   ]);
 
-  // ── Rounds: every round leaguewide, ranked by what was at stake ──
+  // ── Rounds: every round leaguewide, ranked by how far it swung the match ──
   const roundLabels = playoffRoundLabelsByMatch(getBracketContext(data).bracket);
   const everyRound = [...season.byMatch.values()].flatMap((m) => m.rounds.map((r) => ({ m, r })));
-  everyRound.sort((a, b) => b.r.li - a.r.li);
+  everyRound.sort((a, b) => Math.abs(b.r.teamWpa) - Math.abs(a.r.teamWpa));
 
   const rounds: RoundItem[] = everyRound.slice(0, TOP_ROUNDS).map(({ m, r }) => ({
     key: `${m.matchIndex}-${r.round}`,

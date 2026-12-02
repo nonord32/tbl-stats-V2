@@ -33,9 +33,9 @@ type SortKey =
   | 'koPct';
 
 const PHASE_LABELS: Record<Phase, string> = {
-  regular: 'Regular Season',
+  regular: 'Regular season',
   playoffs: 'Playoffs',
-  all: 'Full Season',
+  all: 'Full season',
 };
 
 interface Props {

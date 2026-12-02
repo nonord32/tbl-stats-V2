@@ -285,7 +285,7 @@ export function FightHistory({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: 200 }}>
               <SectionRule
-                left="Fight History · 2026 Season"
+                left="Fight history · 2026 season"
                 right={`${history.length} ${history.length === 1 ? 'bout' : 'bouts'} shown`}
               />
             </div>

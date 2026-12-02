@@ -16,9 +16,9 @@ import { getTeamLogoPathByName, getFullTeamName, getTeamColorByName } from '@/li
 type Phase = 'regular' | 'playoffs' | 'all';
 
 const PHASE_LABELS: Record<Phase, string> = {
-  regular: 'Regular Season',
+  regular: 'Regular season',
   playoffs: 'Playoffs',
-  all: 'Full Season',
+  all: 'Full season',
 };
 
 // Toggle order: Regular Season first (default), then Playoffs, then Full Season.
@@ -126,6 +126,8 @@ export interface WpaScopes {
 // rounds. The labels say so whenever the reader is looking at a phase view.
 export interface RatingScope {
   sos: number | null;
+  /** plain-language schedule label shown to fans */
+  tier?: 'Tough' | 'Average' | 'Easy' | null;
   anppr: number;
   delta: number;
   bootSd: number;
@@ -194,53 +196,21 @@ export function FighterHero({
     { l: 'Double KDs', v: String(active.doubleKnockdowns) },
     { l: 'KO / TKO', v: String(active.koTko) },
   ];
-  // Ratings ignore the phase toggle. That is marked once, on the group heading
-  // ("Schedule · full season"), rather than on each label.
-  const adjusted: StatCell[] = [
-    rating && rating.sos !== null
-      ? {
-          l: 'Strength of Schedule',
-          v: signed3(rating.sos),
-          color: rating.sos >= 0 ? 'var(--tbl-green)' : 'var(--tbl-red)',
-        }
-      : { l: 'Strength of Schedule', v: '—', color: 'var(--tbl-ink-soft)' },
-    rating
-      ? {
-          l: 'Adjusted NP/R',
-          pre: `±${rating.bootSd.toFixed(2)}`,
-          v: signed3(rating.anppr),
-          color: rating.anppr >= 0 ? 'var(--tbl-green)' : 'var(--tbl-red)',
-        }
-      : { l: 'Adjusted NP/R', v: '—', color: 'var(--tbl-ink-soft)' },
-    // The gap is the point of the stat: it is what the schedule was worth.
-    rating
-      ? { l: 'vs. raw NP/R', v: signed3(rating.delta), color: 'var(--tbl-ink-soft)' }
-      : { l: 'vs. raw NP/R', v: '—', color: 'var(--tbl-ink-soft)' },
-  ];
-
-  // All three are published in wins. WPA and Clutch already were, in everything
-  // but name; showing the unit is most of what makes them readable.
+  // Strength of schedule is full season regardless of the phase toggle (the
+  // ridge fit has no phase split), so the tile says so. Fans see a tier, not
+  // the raw number. Stakes Faced, Timing and Adjusted NP/R stay computed but
+  // are not shown: each needs a paragraph to explain.
   const advanced: StatCell[] = [
     activeWpa
       ? {
           l: 'WPA',
-          pre: `${signed3(activeWpa.perRound)}/r`,
           v: `${signed2(activeWpa.total)} wins`,
           color: activeWpa.total >= 0 ? 'var(--tbl-green)' : 'var(--tbl-red)',
         }
       : { l: 'WPA', v: '—', color: 'var(--tbl-ink-soft)' },
-    // Stakes Faced is a USAGE stat — how big the spots were, not how well the
-    // fighter did in them. The hint keeps that explicit.
-    activeWpa && activeWpa.liRounds > 0
-      ? { l: 'Stakes Faced', hint: 'usage', v: `${activeWpa.avgLi.toFixed(2)}×` }
-      : { l: 'Stakes Faced', hint: 'usage', v: '—', color: 'var(--tbl-ink-soft)' },
-    activeWpa && activeWpa.liRounds > 0
-      ? {
-          l: 'Timing',
-          v: `${signed2(activeWpa.clutch)} wins`,
-          color: activeWpa.clutch >= 0 ? 'var(--tbl-green)' : 'var(--tbl-red)',
-        }
-      : { l: 'Timing', v: '—', color: 'var(--tbl-ink-soft)' },
+    rating && rating.tier
+      ? { l: 'Schedule', hint: 'full season', v: rating.tier }
+      : { l: 'Schedule', hint: 'full season', v: '—', color: 'var(--tbl-ink-soft)' },
   ];
 
   return (
@@ -466,7 +436,6 @@ export function FighterHero({
             <Group title="Overview" cells={overview} />
             <Group title="Scoring" cells={scoring} />
             <Group title="Finishing" cells={finishing} />
-            <Group title="Schedule" note="full season" cells={adjusted} />
             <Group title="Advanced" cells={advanced} />
           </div>
 
@@ -474,44 +443,17 @@ export function FighterHero({
             <summary className="gz-sheet-exp__head">What do these mean?</summary>
             <div className="gz-sheet-exp__body">
               <p>
-                Strength of schedule is how good this fighter&apos;s opponents were, not
-                counting the rounds they fought against them. Adjusted NP/R is net points
-                per round once you account for who they fought.
-                {rating ? (
-                  <>
-                    {' '}When we rebuild the season, theirs lands between {signed3(rating.lo)} and{' '}
-                    {signed3(rating.hi)}
-                    {rating.uncertain ? ', which is a wide range, so treat it as soft' : ''}. Gaps under
-                    0.20 don&apos;t mean anything.
-                  </>
-                ) : null}
-                {' '}Both cover the whole season and do not change with the view toggle above.{' '}
-                <Link href="/stats#ratings">How it works →</Link>
-                {'  ·  '}
-                <Link href="/advanced?view=fighters&stat=ratings">Leaderboard →</Link>
+                WAR is the wins this fighter added over an easy-to-replace fighter. WPA is how much
+                their rounds moved {fullTeamName}&apos;s chance of winning, counted in wins: +1.00
+                means their rounds were worth one whole match win. Disqualification rounds count
+                for neither fighter.
               </p>
               <p>
-                WAR is the wins this fighter added over an easily replaced one.{' '}
-                Win probability added is how much their rounds actually moved the team&apos;s chance of
-                winning. Stakes Faced is how big the moments were that they were put in
-                (it says nothing about how they did); 1.00× is an ordinary round.{' '}
-                Timing is the part of their WPA that came from <i>when</i> those
-                results landed.
-                {activeWpa && activeWpa.liRounds > 0 ? (
-                  <>
-                    {' '}
-                    Here: their rounds moved {fullTeamName}&apos;s chances by{' '}
-                    {signed2(activeWpa.total)} wins; the same wins and losses at average
-                    stakes would have been worth {signed2(activeWpa.cnWpa)}; timing added{' '}
-                    {signed2(activeWpa.clutch)}.
-                  </>
-                ) : null}{' '}
-                Disqualifications count toward neither Stakes Faced nor Timing.{' '}
+                Schedule is how good this fighter&apos;s opponents were over the whole season.
+                Tough means the top third of the league, easy the bottom third.{' '}
                 <Link href="/stats#war">WAR →</Link>
                 {'  ·  '}
                 <Link href="/stats#wpa">WPA →</Link>
-                {'  ·  '}
-                <Link href="/stats#leverage">Stakes and timing →</Link>
               </p>
             </div>
           </details>

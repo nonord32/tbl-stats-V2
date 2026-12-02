@@ -12,7 +12,7 @@ export interface Term {
 
 export const TERMS: { section: string; terms: Term[] }[] = [
   {
-    section: 'The Basics',
+    section: 'The basics',
     terms: [
       {
         name: 'Record',
@@ -87,34 +87,6 @@ export const TERMS: { section: string; terms: Term[] }[] = [
         ),
       },
       {
-        name: 'Stakes Faced (Leverage Index)',
-        def: (
-          <>
-            How much was riding on a round before it started. It belongs to the moment, not the
-            fighter, so both fighters in a round have the same number. 1.00 is an ordinary round;
-            6.63 is the maximum: a tied match with one round to go. A fighter&apos;s average tells
-            you how big their moments were, not how they did in them.{' '}
-            <Link href="/stats#leverage" style={{ color: 'var(--tbl-accent)' }}>
-              How Leverage works →
-            </Link>
-          </>
-        ),
-      },
-      {
-        name: 'Timing (Clutch)',
-        def: (
-          <>
-            The part of a fighter&apos;s WPA that came from <em>when</em> their results
-            landed. We compare what they actually did to what the same wins and losses would have
-            been worth in ordinary rounds; the difference is Timing, in wins. Positive means their
-            wins landed in the big moments. Disqualifications do not count.{' '}
-            <Link href="/advanced?view=rounds" style={{ color: 'var(--tbl-accent)' }}>
-              Biggest moments →
-            </Link>
-          </>
-        ),
-      },
-      {
         name: 'WPA (Win probability added)',
         def: (
           <>
@@ -132,39 +104,21 @@ export const TERMS: { section: string; terms: Term[] }[] = [
         ),
       },
       {
-        name: 'SOS (Strength of Schedule)',
+        name: 'Schedule (strength of schedule)',
         def: (
           <>
-            How good the opponents were that a fighter had to face. Above zero means a harder
-            schedule than most. Rounds an opponent fought <em>against this fighter</em> are thrown
-            out first. Otherwise beating someone four times would drag their numbers down and make
-            your own schedule look easy.{' '}
-            <Link href="/stats#ratings" style={{ color: 'var(--tbl-accent)' }}>
-              How it works →
-            </Link>{' '}
-            ·{' '}
-            <Link href="/advanced?view=fighters&amp;stat=ratings" style={{ color: 'var(--tbl-accent)' }}>
+            How good a fighter&apos;s opponents were over the whole season. Tough means the top
+            third of the league, average the middle third, easy the bottom third. Rounds an
+            opponent fought against this fighter are left out first, so beating someone four times
+            doesn&apos;t make your own schedule look easy.{' '}
+            <Link href="/advanced?view=fighters&amp;stat=schedule" style={{ color: 'var(--tbl-accent)' }}>
               Leaderboard →
             </Link>
           </>
         ),
       },
       {
-        name: 'aNPPR (Adjusted NPPR)',
-        def: (
-          <>
-            Net points per round, once you account for who a fighter actually fought. Every
-            fighter is rated against every other at the same time, across the whole season.
-            Fighters with few rounds get pulled toward average on purpose. Each rating shows a
-            range; gaps under 0.20 do not mean anything.{' '}
-            <Link href="/stats#ratings" style={{ color: 'var(--tbl-accent)' }}>
-              How it works →
-            </Link>
-          </>
-        ),
-      },
-      {
-        name: 'Comeback Win / Blown Lead',
+        name: 'Comeback win / blown lead',
         def: (
           <>
             The lowest the eventual winner&apos;s chances ever fell during a match. Dip under 25%

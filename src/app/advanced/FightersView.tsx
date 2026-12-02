@@ -19,6 +19,7 @@ import {
   Toggle,
   type Column,
 } from '@/components/ui';
+import { scheduleCutoffs, scheduleTier } from '@/lib/scheduleTier';
 import type { AdvancedMeta, FighterRow, Phase, PhaseStats, StatSet } from './types';
 
 const ALL = '__all__';
@@ -27,10 +28,12 @@ const STAT_LABELS: Record<StatSet, string> = {
   wpa: 'Win probability added',
   leverage: 'Stakes and timing',
   ratings: 'Adjusted NPPR',
-  schedule: 'Schedule',
+  schedule: 'Strength of schedule',
   war: 'Wins above replacement',
 };
-const STAT_ORDER: StatSet[] = ['wpa', 'leverage', 'ratings', 'schedule', 'war'];
+// Stakes, Timing and Adjusted NPPR stay computed (and in the API) but are not
+// offered here: they need a paragraph each to explain.
+const STAT_ORDER: StatSet[] = ['war', 'wpa', 'schedule'];
 
 /** Which stat sets split by phase. The rest are whole-season figures. */
 const PHASE_AWARE: Record<StatSet, boolean> = {
@@ -42,9 +45,9 @@ const PHASE_AWARE: Record<StatSet, boolean> = {
 };
 
 const PHASE_LABELS: Record<Phase, string> = {
-  regular: 'Regular Season',
+  regular: 'Regular season',
   playoffs: 'Playoffs',
-  all: 'Full Season',
+  all: 'Full season',
 };
 const PHASE_ORDER: Phase[] = ['regular', 'playoffs', 'all'];
 
@@ -123,6 +126,16 @@ export function FightersView({
   }, [genderScoped, division, showAll, minRounds, stat, scope, phaseAware]);
 
   const p = (r: FighterRow): PhaseStats => r[scope];
+
+  // Tier cut points come from every qualified fighter, not the filtered view,
+  // so a fighter's label doesn't change when you pick a division.
+  const sosCuts = useMemo(
+    () =>
+      scheduleCutoffs(
+        rows.filter((r) => r.sos !== null && r.seasonRounds >= meta.minRounds).map((r) => r.sos as number),
+      ),
+    [rows, meta.minRounds],
+  );
 
   const identity: Column<FighterRow>[] = [
     {
@@ -306,16 +319,21 @@ export function FightersView({
       },
       {
         key: 'sos',
-        label: 'SOS',
-        title: 'How good their opponents were, not counting rounds against this fighter',
+        label: 'Schedule',
+        title: 'How good their opponents were. Tough is the top third of the league, easy the bottom third.',
         sortable: true,
         value: (r) => r.sos ?? 0,
-        render: (r) =>
-          r.sos === null ? (
-            <Num v="—" color="var(--tbl-ink-soft)" />
-          ) : (
-            <Num v={signed(r.sos)} color={tone(r.sos)} bold />
-          ),
+        render: (r) => {
+          if (r.sos === null) return <Num v="—" color="var(--tbl-ink-soft)" />;
+          const t = scheduleTier(r.sos, sosCuts);
+          return (
+            <Num
+              v={t}
+              color={t === 'Tough' ? 'var(--tbl-accent)' : t === 'Easy' ? 'var(--tbl-ink-soft)' : undefined}
+              bold
+            />
+          );
+        },
       },
     ],
     war: [
@@ -347,13 +365,13 @@ export function FightersView({
   };
 
   const columns = [...identity, ...BY_STAT[stat]];
-  const scopeLabel = phaseAware ? PHASE_LABELS[scope] : 'Full Season';
-  const divisionLabel = division === ALL ? 'Pound for Pound' : division;
+  const scopeLabel = phaseAware ? PHASE_LABELS[scope] : 'Full season';
+  const divisionLabel = division === ALL ? 'Pound for pound' : division;
 
   return (
     <div style={{ padding: '20px 32px 40px' }}>
       <SectionRule
-        left={`${STAT_LABELS[stat]} · ${divisionLabel} · ${scopeLabel} · ${filtered.length} Fighters`}
+        left={`${STAT_LABELS[stat]} · ${divisionLabel} · ${scopeLabel} · ${filtered.length} fighters`}
         right={lastUpdated ? `Updated ${lastUpdated}` : undefined}
       />
 
@@ -362,7 +380,7 @@ export function FightersView({
           stat === 'ratings'
             ? `Gaps under ${meta.meaningfulDiff.toFixed(2)} do not mean anything`
             : stat === 'schedule'
-            ? 'Click Schedule twice for the easiest schedules'
+            ? 'Toughest schedules first. Click Schedule again for the easiest.'
             : !phaseAware
             ? 'Whole season (this stat has no phase split)'
             : 'Click any column to sort'

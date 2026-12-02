@@ -13,9 +13,9 @@ import { getFullTeamName } from '@/lib/teams';
 import { SectionRule } from '@/components/chrome/SectionRule';
 
 const PHASE_LABELS: Record<Phase, string> = {
-  regular: 'Regular Season',
+  regular: 'Regular season',
   playoffs: 'Playoffs',
-  all: 'Full Season',
+  all: 'Full season',
 };
 
 function MatchCard({ match }: { match: TeamMatch }) {

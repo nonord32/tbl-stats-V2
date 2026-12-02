@@ -210,11 +210,8 @@ export async function WarSection() {
             </li>
             <li style={{ marginBottom: 8 }}>
               It doesn&apos;t adjust for opponent quality. Beating the best fighter in the league
-              counts the same as beating the worst. That&apos;s what{' '}
-              <Link href="/stats#ratings" style={{ color: 'var(--tbl-accent)' }}>
-                Adjusted NPPR and Strength of Schedule
-              </Link>{' '}
-              are for.
+              counts the same as beating the worst. The Schedule label on each fighter&apos;s page
+              tells you how tough their opponents were.
             </li>
             <li>
               Fighters with few rounds can post noisy values, up or down.

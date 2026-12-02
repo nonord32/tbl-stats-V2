@@ -102,10 +102,10 @@ export default async function MatchPage({
   const drivers =
     matchWpa && comeback?.isComeback ? comebackDrivers(matchWpa, comeback.lowRound, 3) : [];
 
-  // The single highest-leverage round of the match — marked in the table.
+  // The round that swung the match the most, marked in the table.
   const peakLiRound =
     matchWpa && matchWpa.rounds.length > 0
-      ? matchWpa.rounds.reduce((best, r) => (r.li > best.li ? r : best)).round
+      ? matchWpa.rounds.reduce((best, r) => (Math.abs(r.teamWpa) > Math.abs(best.teamWpa) ? r : best)).round
       : null;
 
   // For playoff games, label the round (Quarterfinals / Semifinals / MegaBrawl)
@@ -803,7 +803,6 @@ export default async function MatchPage({
                       ...(matchWpa
                         ? [
                             { label: 'WPA', align: 'right' as const },
-                            { label: 'LI', align: 'right' as const },
                           ]
                         : []),
                     ].map((h, idx) => (
@@ -926,7 +925,7 @@ export default async function MatchPage({
                                 >
                                   {`${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(3)}`}
                                   <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                                    DQ · uncredited
+                                    DQ · credited to nobody
                                   </div>
                                 </span>
                               ) : (
@@ -938,34 +937,12 @@ export default async function MatchPage({
                                   title={`${team1Abbr} win probability ${(w.wpBefore * 100).toFixed(1)}% → ${(w.wpAfter * 100).toFixed(1)}%`}
                                 >
                                   {`${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(3)}`}
+                                  {peakLiRound === row.round && (
+                                    <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--tbl-accent)' }}>
+                                      biggest swing
+                                    </div>
+                                  )}
                                 </span>
-                              )}
-                            </td>
-                          );
-                        })()}
-                        {matchWpa && (() => {
-                          const w = wpaOf(row);
-                          const isPeak = w != null && peakLiRound === row.round;
-                          return (
-                            <td
-                              style={{
-                                ...cellBase,
-                                textAlign: 'right',
-                                whiteSpace: 'nowrap',
-                                fontWeight: isPeak ? 700 : 400,
-                                color: isPeak ? 'var(--tbl-accent)' : 'var(--tbl-ink-soft)',
-                              }}
-                              title={
-                                w == null
-                                  ? undefined
-                                  : `Leverage Index: how much was at stake before this round (1.00 = average)`
-                              }
-                            >
-                              {w == null ? '—' : w.li.toFixed(2)}
-                              {isPeak && (
-                                <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                                  biggest
-                                </div>
                               )}
                             </td>
                           );
@@ -1013,7 +990,7 @@ export default async function MatchPage({
                     >
                       {totalB.toFixed(1)}
                     </td>
-                    <td colSpan={matchWpa ? 4 : 2} />
+                    <td colSpan={matchWpa ? 3 : 2} />
                   </tr>
                 </tbody>
               </table>
@@ -1059,9 +1036,9 @@ export default async function MatchPage({
                             <span style={{ color: w.teamWpa >= 0 ? 'var(--tbl-green)' : 'var(--tbl-red)' }}>
                               {` · WPA ${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(2)}`}
                             </span>
-                            <span style={{ color: peakLiRound === row.round ? 'var(--tbl-accent)' : 'var(--tbl-ink-soft)' }}>
-                              {` · LI ${w.li.toFixed(2)}`}
-                            </span>
+                            {peakLiRound === row.round && (
+                              <span style={{ color: 'var(--tbl-accent)' }}> · biggest swing</span>
+                            )}
                           </>
                         );
                       })()}
