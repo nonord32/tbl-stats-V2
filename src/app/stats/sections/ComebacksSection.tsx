@@ -36,7 +36,7 @@ export async function ComebacksSection() {
   ];
 
   return (
-    <StatSection id="comebacks" title="Comebacks &amp; Blown Leads" standfirst="How close the winner came to losing — and how close the loser came to winning.">
+    <StatSection id="comebacks" title="Comebacks &amp; Blown Leads" standfirst="How close the winner came to losing, and how close the loser came to winning.">
 
       <div style={{ maxWidth: 720 }}>
         <Block title="What It Measures">
@@ -49,8 +49,8 @@ export async function ComebacksSection() {
             <p style={prose}>
               {getCityName(biggest.winnerTeam)} fell to{' '}
               <strong>{(biggest.comebackLow * 100).toFixed(1)}%</strong> against{' '}
-              {getCityName(biggest.loserTeam)} on {biggest.date} — down{' '}
-              {Math.abs(biggest.deficitAtLow)} after {biggest.lowRound} rounds — and won by{' '}
+              {getCityName(biggest.loserTeam)} on {biggest.date}, down{' '}
+              {Math.abs(biggest.deficitAtLow)} after {biggest.lowRound} rounds, and won by{' '}
               {biggest.finalMargin}. That&apos;s the biggest comeback of the season.
               {biggest.footnote ? ' †' : ''}
             </p>
@@ -93,7 +93,7 @@ export async function ComebacksSection() {
           </div>
           <p style={proseSmall}>
             The median low point for a winning team is{' '}
-            <strong>{t.medianLow.toFixed(3)}</strong> — most winners are never in real danger.
+            <strong>{t.medianLow.toFixed(3)}</strong>, most winners are never in real danger.
             Draws are excluded: with no winner there is no comeback.
           </p>
         </Block>
@@ -104,7 +104,7 @@ export async function ComebacksSection() {
               Worth calling out on its own. {getCityName(worst.team)} blew{' '}
               <strong>{worst.blownLeads} leads</strong>
               {worst.highestLeadBlown != null && (
-                <> — the largest from {(worst.highestLeadBlown * 100).toFixed(1)}%</>
+                <>, the largest from {(worst.highestLeadBlown * 100).toFixed(1)}%</>
               )}
               {restCombined > 0 && worst.blownLeads > restCombined
                 ? `, more than the rest of the league combined (${restCombined})`
@@ -118,7 +118,7 @@ export async function ComebacksSection() {
         <Block title="What It Doesn't Measure">
           <p style={prose}>
             It&apos;s descriptive, not a skill. A team with comeback wins isn&apos;t better at
-            comebacks — they&apos;re a team that fell behind and recovered, and{' '}
+            comebacks, they&apos;re a team that fell behind and recovered, and{' '}
             <strong>falling behind isn&apos;t a virtue</strong>. Read the leaderboard as a record of
             what happened, not a ranking of grit.
           </p>
@@ -126,8 +126,8 @@ export async function ComebacksSection() {
             Built on the same win-probability model as{' '}
             <Link href="/stats#wpa" style={{ color: 'var(--tbl-accent)' }}>
               WPA
-            </Link>{' '}
-            — no separate model and no extra assumptions. Scheduled-round differences (two 2026
+            </Link>
+           , no separate model and no extra assumptions. Scheduled-round differences (two 2026
             matches ran 21 rounds instead of 24) are already baked into those probabilities.
           </p>
         </Block>

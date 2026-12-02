@@ -173,10 +173,10 @@ export function FighterHero({
   // why the opponent-adjusted ratings are deliberately not among them; a tile
   // that ignored the toggle beside four that obey it reads as a bug.
   const heads: StatCell[] = [
-    { l: 'Win %', v: `${(active.winPct * 100).toFixed(0)}%` },
-    { l: 'Net Points', v: signed(active.netPts), color: 'var(--gz-team-text)' },
+    { l: 'Net Points', v: signed(active.netPts), color: 'var(--tbl-yel)' },
+    { l: 'WAR', v: active.war.toFixed(2), color: 'var(--tbl-yel)' },
     { l: 'Net Pts / Round', v: active.nppr.toFixed(2) },
-    { l: 'WAR', v: active.war.toFixed(2) },
+    { l: 'Win %', v: `${(active.winPct * 100).toFixed(0)}%` },
   ];
 
   const overview: StatCell[] = [
@@ -275,6 +275,10 @@ export function FighterHero({
           {' / '}
           <span style={{ color: 'var(--tbl-ink)' }}>{season.name}</span>
         </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <Link href={`/compare?a=${season.slug}`} className="bc-compare-btn">
+          Compare with another fighter
+        </Link>
         {hasPlayoffs && (
           <label className="gz-filter" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <span className="gz-filter__label">View</span>
@@ -291,6 +295,7 @@ export function FighterHero({
             </select>
           </label>
         )}
+        </div>
       </div>
 
       {/* Identity: name + team meta on the left, form + record on the right */}
@@ -474,8 +479,7 @@ export function FighterHero({
                 per round once you account for who they fought
                 {rating ? (
                   <>
-                    {' '}
-                    — theirs lands between {signed3(rating.lo)} and {signed3(rating.hi)} when we
+                   , theirs lands between {signed3(rating.lo)} and {signed3(rating.hi)} when we
                     rebuild the season
                     {rating.uncertain ? ', a wide range, so treat it as soft' : ''}. Gaps under
                     0.20 do not mean anything
@@ -489,7 +493,7 @@ export function FighterHero({
               <p>
                 <b>WAR</b> is the wins this fighter added over an easily replaced one.{' '}
                 <b>Win Probability Added</b> is how much their rounds actually moved the team&apos;s chance of
-                winning. <b>Stakes Faced</b> is how big the moments were that they were put in —
+                winning. <b>Stakes Faced</b> is how big the moments were that they were put in,
                 not how they did in them; 1.00× is an ordinary round.{' '}
                 <b>Timing</b> is the part of their WPA that came from <i>when</i> those
                 results landed.

@@ -207,7 +207,7 @@ export function FightersView({
       {
         key: 'avgLi',
         label: 'Stakes',
-        title: 'How big their rounds were — 1.00× is an ordinary round. Usage, not performance.',
+        title: 'How big their rounds were, 1.00× is an ordinary round. Usage, not performance.',
         sortable: true,
         value: (r) => p(r).avgLi,
         render: (r) =>
@@ -286,7 +286,7 @@ export function FightersView({
           <span
             style={{ color: r.uncertain ? 'var(--tbl-accent)' : 'var(--tbl-ink-mute)' }}
             title={
-              r.uncertain ? `Moves more than ${meta.flagBootSd.toFixed(2)} — treat as soft` : undefined
+              r.uncertain ? `Moves more than ${meta.flagBootSd.toFixed(2)}, treat as soft` : undefined
             }
           >
             {r.bootSd.toFixed(2)}
@@ -364,7 +364,7 @@ export function FightersView({
             : stat === 'schedule'
             ? 'Click Schedule twice for the easiest schedules'
             : !phaseAware
-            ? 'Whole season — this stat has no phase split'
+            ? 'Whole season, this stat has no phase split'
             : 'Click any column to sort'
         }
       >

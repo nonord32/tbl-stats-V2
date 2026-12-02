@@ -627,7 +627,7 @@ export function scoreLineup(
         fighterSlug: slug,
         fighterName: f.name,
         result: 'D',
-        method: '— did not fight —',
+        method: 'did not fight',
         points: 0,
         date: '',
         opponent: '',

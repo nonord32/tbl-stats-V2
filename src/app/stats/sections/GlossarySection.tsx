@@ -28,7 +28,7 @@ export const TERMS: { section: string; terms: Term[] }[] = [
       },
       {
         name: 'Streak / Form',
-        def: 'Consecutive results, most recent first — W3 means the last three rounds were wins.',
+        def: 'Consecutive results, most recent first, W3 means the last three rounds were wins.',
       },
     ],
   },
@@ -45,15 +45,15 @@ export const TERMS: { section: string; terms: Term[] }[] = [
       },
       {
         name: 'Net Points',
-        def: 'Points For minus Points Against — a fighter’s total scoring margin.',
+        def: 'Points For minus Points Against, a fighter’s total scoring margin.',
       },
       {
         name: 'NP/R (Net Points Per Round)',
-        def: 'Net Points divided by rounds fought — the scoring-rate stat, comparable across fighters with different workloads.',
+        def: 'Net Points divided by rounds fought, the scoring-rate stat, comparable across fighters with different workloads.',
       },
       {
         name: 'Extra Points / Extra Points Allowed',
-        def: 'Points above the 1-point decision baseline, by finish: Decision 0, KD +1, 2x KD +2, KO/TKO +3. Extra Points sums over rounds won; Extra Points Allowed over rounds lost — a measure of finishing power and finishing vulnerability.',
+        def: 'Points above the 1-point decision baseline, by finish: Decision 0, KD +1, 2x KD +2, KO/TKO +3. Extra Points sums over rounds won; Extra Points Allowed over rounds lost, a measure of finishing power and finishing vulnerability.',
       },
     ],
   },
@@ -66,7 +66,7 @@ export const TERMS: { section: string; terms: Term[] }[] = [
       },
       {
         name: 'KO%',
-        def: 'KO/TKO wins divided by total wins — the share of a fighter’s victories that came by stoppage.',
+        def: 'KO/TKO wins divided by total wins, the share of a fighter’s victories that came by stoppage.',
       },
     ],
   },
@@ -92,7 +92,7 @@ export const TERMS: { section: string; terms: Term[] }[] = [
           <>
             How much was riding on a round before it started. It belongs to the moment, not the
             fighter, so both fighters in a round have the same number. 1.00 is an ordinary round;
-            6.63 is the maximum — a tied match with one round to go. A fighter&apos;s average tells
+            6.63 is the maximum, a tied match with one round to go. A fighter&apos;s average tells
             you how big their moments were, not how they did in them.{' '}
             <Link href="/stats#leverage" style={{ color: 'var(--tbl-accent)' }}>
               How Leverage works →
@@ -137,7 +137,7 @@ export const TERMS: { section: string; terms: Term[] }[] = [
           <>
             How good the opponents were that a fighter had to face. Above zero means a harder
             schedule than most. Rounds an opponent fought <em>against this fighter</em> are thrown
-            out first — otherwise beating someone four times would drag their numbers down and make
+            out first, otherwise beating someone four times would drag their numbers down and make
             your own schedule look easy.{' '}
             <Link href="/stats#ratings" style={{ color: 'var(--tbl-accent)' }}>
               How it works →
@@ -168,7 +168,7 @@ export const TERMS: { section: string; terms: Term[] }[] = [
         def: (
           <>
             The lowest the eventual winner&apos;s chances ever fell during a match. Dip under 25%
-            and it counts as a comeback win — and, from the other side, a blown lead for the team
+            and it counts as a comeback win, and, from the other side, a blown lead for the team
             that let it slip. Draws do not count.{' '}
             <Link href="/stats#comebacks" style={{ color: 'var(--tbl-accent)' }}>
               How it works →

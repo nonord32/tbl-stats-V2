@@ -38,7 +38,7 @@ a:hover { color: var(--tbl-yel); }
 .tbl-top-nav__wordmark { font-size: 32px; line-height: 1; }
 .tbl-top-nav__wordmark em,
 .tbl-sticky-mast__wordmark em,
-.tbl-footer__mark em { color: var(--tbl-accent); font-style: inherit; }
+.tbl-footer__mark em { color: var(--tbl-bc-red); font-style: inherit; }
 .tbl-top-nav__links { gap: 2px; }
 .tbl-top-nav__link {
   padding: 8px 12px;
@@ -82,7 +82,7 @@ a:hover { color: var(--tbl-yel); }
   text-decoration: none;
 }
 .bc-bug a:hover { text-decoration: none; color: #fff; filter: brightness(1.12); }
-.bc-bug__k { background: var(--tbl-accent); }
+.bc-bug__k { background: var(--tbl-bc-red); }
 .bc-bug__t { background: var(--tbl-navy-2); }
 .bc-bug__t b { font-weight: 800; }
 .bc-bug__t.is-win { background: #fff; color: #0a1d4a !important; }
@@ -120,7 +120,7 @@ a:hover { color: var(--tbl-yel); }
 .tbl-btn--primary:hover { background: #ffe07a; border-color: #ffe07a; color: #0a1d4a; }
 
 /* ─── Footer ──────────────────────────────────────────────────────────────── */
-.tbl-footer-wrap { background: var(--tbl-band); border-top: 3px solid var(--tbl-accent); margin-top: 24px; }
+.tbl-footer-wrap { background: var(--tbl-band); border-top: 3px solid var(--tbl-bc-red); margin-top: 24px; }
 .tbl-footer-cols { border-bottom-color: var(--tbl-line); }
 .tbl-footer-col__heading { color: var(--tbl-yel); font-size: 13px; letter-spacing: 0.14em; }
 .tbl-footer-col__link { color: var(--tbl-ink-soft); font-size: 15px; }
@@ -268,7 +268,7 @@ table th { color: var(--tbl-ink-soft); }
   white-space: nowrap;
 }
 .bc-panel__tab:hover { color: #fff; }
-.bc-panel__tab.is-on { color: #fff; box-shadow: inset 0 -4px 0 var(--tbl-accent); }
+.bc-panel__tab.is-on { color: #fff; box-shadow: inset 0 -4px 0 var(--tbl-bc-red); }
 .bc-panel__tab:focus-visible { outline: 2px solid var(--tbl-yel); outline-offset: -2px; }
 .bc-panel__note {
   margin-left: auto;
@@ -446,3 +446,24 @@ table th { color: var(--tbl-ink-soft); }
 .bc-banner dt { opacity: 0.75; }
 .bc-banner dd { margin: 0; font-weight: 700; }
 .bc-banner dd a { color: #fff; }
+.bc-compare-btn {
+  background: var(--tbl-yel);
+  color: var(--tbl-on-accent);
+  padding: 7px 12px;
+  font: italic 800 15px var(--tbl-font-serif);
+  text-transform: uppercase;
+}
+.bc-compare-btn:hover { background: #ffe07a; color: var(--tbl-on-accent); text-decoration: none; }
+
+/* Playoffs: the champion cell is gold, so everything in it goes dark */
+.po-match--champion, .po-match--champion * { color: #1a1408 !important; }
+.po-match--champion .po-final__ribbon { border-color: #1a1408 !important; background: transparent !important; }
+
+/* Older pages that use .page / .page-header get the same masthead */
+.page-header h1 {
+  font: italic 800 clamp(40px, 6vw, 64px)/0.92 var(--tbl-font-serif);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.page-header .subtitle { font-family: var(--tbl-font-body); font-size: 13px; color: var(--tbl-ink-soft); }
+.page-intro { color: var(--tbl-ink-soft); }

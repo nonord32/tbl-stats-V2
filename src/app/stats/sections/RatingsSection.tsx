@@ -162,7 +162,7 @@ export async function RatingsSection() {
             <p style={prose}>
               <strong>{mover.name}</strong> is the clearest example. His raw net points per round is{' '}
               {signed(mover.nppr)}, which reads like a losing fighter. Account for who he was in
-              there with and he sits at {signed(mover.anppr)} — right around league average. The box
+              there with and he sits at {signed(mover.anppr)}, right around league average. The box
               score was describing his schedule, not him.
             </p>
           )}
@@ -181,7 +181,7 @@ export async function RatingsSection() {
           </p>
           <p style={prose}>
             So there is roughly {summary.signalToNoise.toFixed(1)} times as much real signal as
-            wobble. That is genuinely useful — but it is not precise, and we would rather say so.
+            wobble. That is genuinely useful, but it is not precise, and we would rather say so.
           </p>
           <p style={prose}>
             The rule that follows:{' '}
@@ -193,7 +193,7 @@ export async function RatingsSection() {
           </p>
           <p style={proseSmall}>
             On the leaderboard, a ⚠ marks any fighter whose rating wobbles more than{' '}
-            {RATINGS_MODEL.flagBootSd.toFixed(2)} — those are the softest numbers on the page.
+            {RATINGS_MODEL.flagBootSd.toFixed(2)}, those are the softest numbers on the page.
           </p>
         </Block>
 
@@ -204,7 +204,7 @@ export async function RatingsSection() {
           </p>
           <p style={prose}>
             Comparing across weight classes leans on the fighters who changed class during the
-            season — they are what ties the divisions to a common scale. When we rebuilt the ratings
+            season, they are what ties the divisions to a common scale. When we rebuilt the ratings
             over and over, though, the pound-for-pound order held up{' '}
             <em>better</em> than the within-division order: {summary.rankStabilityCross.toFixed(2)}{' '}
             against {summary.rankStabilityWithin.toFixed(2)}, where 1.00 means it never moved.
@@ -279,9 +279,9 @@ export async function RatingsSection() {
             <code>net points in the round = (fighter&apos;s rating) − (opponent&apos;s rating) + error</code>
             <br />
             <code>theta = solve(XᵀX + λI, Xᵀy)</code> with <strong>λ = {RATINGS_MODEL.lambda}</strong>.
-            X carries one row per round — not one per fighter-round; duplicating each round from
+            X carries one row per round, not one per fighter-round; duplicating each round from
             both perspectives would double-count every observation and push the penalty tuning to a
-            degenerate value — with +1 in the fighter&apos;s column, −1 in the opponent&apos;s, and
+            degenerate value, with +1 in the fighter&apos;s column, −1 in the opponent&apos;s, and
             y the margin from the first fighter&apos;s side. Row orientation is irrelevant: flipping
             a row negates both the ±1 pattern and y, leaving XᵀX and Xᵀy unchanged.
           </p>
@@ -289,7 +289,7 @@ export async function RatingsSection() {
             <strong>On λ = {RATINGS_MODEL.lambda}.</strong> {RATINGS_MODEL.lambdaNote}
           </p>
           <p style={proseSmall}>
-            <strong>Solver.</strong> XᵀX + λI is a graph Laplacian plus λI — sparse, and strictly
+            <strong>Solver.</strong> XᵀX + λI is a graph Laplacian plus λI, sparse, and strictly
             positive definite for λ &gt; 0. It is solved by conjugate gradient without ever forming
             the matrix: each product costs one pass over the round list. The point solve converged
             in {season.validation.solveIterations} iterations this season. A dense Cholesky
@@ -299,7 +299,7 @@ export async function RatingsSection() {
             <strong>Uncertainty.</strong> {RATINGS_MODEL.bootstrapSamples} refits, resampling rounds
             with replacement, reported as a standard deviation and a{' '}
             {Math.round((RATINGS_MODEL.intervalHigh - RATINGS_MODEL.intervalLow) * 100)}% interval.
-            The resampler is seeded ({RATINGS_MODEL.bootstrapSeed}) — ratings are recomputed on
+            The resampler is seeded ({RATINGS_MODEL.bootstrapSeed}), ratings are recomputed on
             every cache revalidation, and an unseeded bootstrap would make every published interval
             flicker between page loads. Rank stability is the mean Spearman correlation between the
             point-estimate ranking and each refit&apos;s ranking; the within-division figure averages
@@ -316,9 +316,9 @@ export async function RatingsSection() {
           <p style={proseSmall}>
             <strong>Validation.</strong> The pure functions are unit-tested against synthetic
             leagues (CG against Cholesky, orientation invariance, shrinkage ordering, the
-            head-to-head exclusion firing, bootstrap determinism). The season figures — every
+            head-to-head exclusion firing, bootstrap determinism). The season figures, every
             reference fighter&apos;s SOS and aNPPR, the correlation bound above, the paired-round
-            count — are asserted against live data by the admin validation route. Point estimates
+            count, are asserted against live data by the admin validation route. Point estimates
             are exactly reproducible; bootstrap spreads are stochastic and checked as ranges.
           </p>
       </TechDetails>

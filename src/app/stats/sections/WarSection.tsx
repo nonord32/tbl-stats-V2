@@ -53,13 +53,13 @@ export async function WarSection() {
           </p>
           <ul style={{ ...prose, paddingLeft: 22 }}>
             <li style={{ marginBottom: 8 }}>
-              <strong>Scoring rate.</strong> A fighter&apos;s net points per round (NP/R) —
+              <strong>Scoring rate.</strong> A fighter&apos;s net points per round (NP/R),
               points scored minus points conceded, divided by rounds fought.
             </li>
             <li style={{ marginBottom: 8 }}>
               <strong>The replacement bar.</strong> The scoring rate of a fighter a team could
               find without trying. We fix it where a whole team of them would win 29.4% of their
-              matches — see below. Score above the bar and you add value; below it and you cost
+              matches, see below. Score above the bar and you add value; below it and you cost
               your team.
             </li>
             <li>
@@ -80,7 +80,7 @@ export async function WarSection() {
         <Block title="Why Points Per Win Isn’t the Average Margin">
           <p style={prose}>
             The obvious answer to “how many points is a win worth?” is the average margin a match
-            is won by — about {baseline.avgMargin.toFixed(1)} points this season. That answer is
+            is won by, about {baseline.avgMargin.toFixed(1)} points this season. That answer is
             wrong, for two reasons.
           </p>
           <p style={prose}>
@@ -90,7 +90,7 @@ export async function WarSection() {
           <p style={prose}>
             <strong>Most points don’t decide anything.</strong> Up by 15, an extra point is worth
             nothing. Down by 15, the same. Points only turn into wins in matches that are close,
-            and a fighter’s season points land in blowouts as well as nail-biters — so the average
+            and a fighter’s season points land in blowouts as well as nail-biters, so the average
             point is worth far less than a point in a tight match.
           </p>
           <p style={prose}>
@@ -106,7 +106,7 @@ export async function WarSection() {
               Win Probability Added
             </Link>{' '}
             is built on, so a fighter’s WAR and their WPA are finally denominated in the
-            same wins — and should land within a few tenths of each other, the gap being the
+            same wins, and should land within a few tenths of each other, the gap being the
             replacement cushion.
           </p>
           <p style={proseSmall}>
@@ -139,8 +139,8 @@ export async function WarSection() {
           </p>
           <p style={prose}>
             So we set it the way baseball does. Baseball does not take a percentile either: it
-            fixes replacement as a league-wide total — 1,000 WAR across 2,430 team-games, which
-            works out to a team of replacement players winning about 29.4% of the time — and
+            fixes replacement as a league-wide total, 1,000 WAR across 2,430 team-games, which
+            works out to a team of replacement players winning about 29.4% of the time, and
             spreads it across playing time. We ask our win-probability model the same question:
             what scoring rate would leave a team winning 29.4% of its matches? The answer is a
             margin of about 2.7 points over 24 rounds, or{' '}
@@ -154,7 +154,7 @@ export async function WarSection() {
         <Block title="This Season's Constants">
           <p style={prose}>
             The bar and the divisor are used everywhere on the site and do not change between the
-            regular season and the playoffs — only a fighter&apos;s own scoring rate and round
+            regular season and the playoffs, only a fighter&apos;s own scoring rate and round
             count do. The other two are shown for comparison and are not used in the formula:
           </p>
           <div
@@ -192,7 +192,7 @@ export async function WarSection() {
           </div>
           <p style={proseSmall}>
             Both numbers are computed live from every decided match and every fighter&apos;s
-            bout log — nothing is hand-entered. Disqualification rounds are excluded from
+            bout log, nothing is hand-entered. Disqualification rounds are excluded from
             fighter statkeeping (and therefore from WAR), though their points still count in
             match results.
           </p>
@@ -202,14 +202,14 @@ export async function WarSection() {
           <ul style={{ ...prose, paddingLeft: 22 }}>
             <li style={{ marginBottom: 8 }}>
               It doesn&apos;t know <em>when</em> points were scored. A garbage-time knockout
-              counts the same as a match-winning one — that&apos;s what{' '}
+              counts the same as a match-winning one, that&apos;s what{' '}
               <Link href="/stats#wpa" style={{ color: 'var(--tbl-accent)' }}>
                 WPA
               </Link>{' '}
               is for.
             </li>
             <li style={{ marginBottom: 8 }}>
-              It doesn&apos;t adjust for opponent quality — beating the best fighter in the league
+              It doesn&apos;t adjust for opponent quality, beating the best fighter in the league
               counts the same as beating the worst. That&apos;s what{' '}
               <Link href="/stats#ratings" style={{ color: 'var(--tbl-accent)' }}>
                 Adjusted NPPR and Strength of Schedule

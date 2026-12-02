@@ -129,7 +129,7 @@ export async function POST(request: Request) {
   const open = isPickOpen(entry.date, entry.time, entry.venueCity);
 
   if (!isUpcoming || !open) {
-    return NextResponse.json({ error: 'Picks are locked — submissions close at game start time' }, { status: 403 });
+    return NextResponse.json({ error: 'Picks are locked, submissions close at game start time' }, { status: 403 });
   }
 
   // Ensure a profile row exists (handles users who signed up before the DB trigger was added)

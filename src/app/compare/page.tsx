@@ -55,7 +55,18 @@ export default async function ComparePage({
   };
   const featured = pickFeaturedMatchup(usable);
   let fa = resolve(searchParams.a) ?? featured?.[0] ?? usable[0];
-  let fb = resolve(searchParams.b) ?? (featured && featured[1].slug !== fa?.slug ? featured[1] : usable.find((f) => f.slug !== fa?.slug));
+  // With only ?a=, the opponent is the best fighter (by net points) in A's
+  // weight class, so "Compare with another fighter" opens on a real matchup.
+  const sameClass = fa
+    ? [...usable]
+        .filter((f) => f.slug !== fa!.slug && wcOf(f) === wcOf(fa!))
+        .sort((x, y) => y.netPts - x.netPts)[0]
+    : undefined;
+  let fb =
+    resolve(searchParams.b) ??
+    (searchParams.a ? sameClass : undefined) ??
+    (featured && featured[1].slug !== fa?.slug ? featured[1] : undefined) ??
+    usable.find((f) => f.slug !== fa?.slug);
   if (fa && fb && fa.slug === fb.slug) fb = usable.find((f) => f.slug !== fa!.slug);
 
   const ids = data.fighterIds ?? {};

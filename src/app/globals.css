@@ -25,8 +25,10 @@
   --tbl-navy-2: #13275e;
 
   /* Accent */
-  --tbl-accent: #ff3d4a;        /* broadcast red */
+  --tbl-accent: #ffd23f;        /* highlight yellow (links, leaders, active) */
   --tbl-accent-bright: #ffd23f; /* yellow, on dark */
+  --tbl-on-accent: #0a1d4a;     /* text on a yellow fill */
+  --tbl-bc-red: #ff3d4a;        /* broadcast red: score bug, live, tabs */
 
   /* Result colors */
   --tbl-green: #3ddc84;
@@ -1011,7 +1013,7 @@ tbody td { padding: 10px 12px; vertical-align: middle; }
 /* Top nav (logo + nav links, with double border) */
 .tbl-top-nav {
   padding: 22px 32px 18px;
-  border-bottom: 3px double var(--tbl-ink);
+  border-bottom: 3px double var(--tbl-rule);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1070,7 +1072,7 @@ tbody td { padding: 10px 12px; vertical-align: middle; }
   font-weight: 700;
   color: var(--tbl-on-band);
   background: var(--tbl-band);
-  border-color: var(--tbl-ink);
+  border-color: var(--tbl-rule);
 }
 .tbl-top-nav__link.is-active:hover {
   background: var(--tbl-band);
@@ -1080,7 +1082,7 @@ tbody td { padding: 10px 12px; vertical-align: middle; }
 /* Page header (eyebrow + big serif title + subtitle, with double border) */
 .tbl-page-header {
   padding: 28px 32px 22px;
-  border-bottom: 3px double var(--tbl-ink);
+  border-bottom: 3px double var(--tbl-rule);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1236,9 +1238,9 @@ tbody td { padding: 10px 12px; vertical-align: middle; }
 .tbl-btn--primary {
   background: var(--tbl-accent);
   border-color: var(--tbl-accent);
-  color: #fff;
+  color: var(--tbl-on-accent);
 }
-.tbl-btn--primary:hover { background: #a02f00; border-color: #a02f00; color: #fff; }
+.tbl-btn--primary:hover { background: #ffe07a; border-color: #ffe07a; color: var(--tbl-on-accent); }
 
 /* Page frame — each page wraps its body in this for consistent padding */
 .tbl-page-body { padding: 28px 32px 40px; }
@@ -1309,8 +1311,8 @@ main { max-width: 1360px; margin: 0 auto; width: 100%; }
 }
 .gz-seg__btn + .gz-seg__btn { border-left: 1.5px solid var(--tbl-rule); }
 .gz-seg__btn:hover { background: rgba(255, 255, 255, 0.05); }
-.gz-seg__btn.is-active { background: var(--tbl-accent); color: #fff; }
-.gz-seg__btn.is-active:hover { background: var(--tbl-accent); color: #fff; }
+.gz-seg__btn.is-active { background: var(--tbl-accent); color: var(--tbl-on-accent); }
+.gz-seg__btn.is-active:hover { background: var(--tbl-accent); color: var(--tbl-on-accent); }
 
 .gz-filter {
   display: inline-flex;
@@ -2166,7 +2168,7 @@ main { max-width: 1360px; margin: 0 auto; width: 100%; }
 .fantasy-roster-slot[data-filled="true"] {
   background: var(--tbl-band);
   color: var(--tbl-on-band);
-  border-color: var(--tbl-ink);
+  border-color: var(--tbl-rule);
 }
 
 /* On the snake board cell when the user team is highlighted */
@@ -3296,7 +3298,7 @@ body:has(.fv2) {
   align-items: flex-end;
   gap: 24px;
   padding-bottom: 18px;
-  border-bottom: 3px double var(--tbl-ink);
+  border-bottom: 3px double var(--tbl-rule);
   flex-wrap: wrap;
   margin-bottom: 28px;
 }
@@ -3516,9 +3518,9 @@ body:has(.fv2) {
 .lb-handle__save {
   background: var(--tbl-accent);
   border-color: var(--tbl-accent);
-  color: #fff;
+  color: var(--tbl-on-accent);
 }
-.lb-handle__save:hover { background: #a02f00; border-color: #a02f00; }
+.lb-handle__save:hover { background: #ffe07a; border-color: #ffe07a; }
 .lb-handle__save:disabled,
 .lb-handle__cancel:disabled { opacity: 0.5; cursor: progress; }
 .lb-handle__form {
@@ -3565,7 +3567,7 @@ body:has(.fv2) {
   align-items: flex-end;
   gap: 24px;
   padding-bottom: 18px;
-  border-bottom: 3px double var(--tbl-ink);
+  border-bottom: 3px double var(--tbl-rule);
   flex-wrap: wrap;
   margin-bottom: 28px;
 }
@@ -3780,10 +3782,11 @@ body:has(.fv2) {
 
 /* Champion state for the Final cell */
 .po-match--champion {
-  background: var(--tbl-accent);
-  border-color: var(--tbl-accent);
+  background: linear-gradient(90deg, var(--tbl-gold-deep), var(--tbl-gold));
+  border-color: var(--tbl-gold);
+  color: #1a1408;
 }
-.po-match--champion .po-final__line { color: #fff; }
+.po-match--champion .po-final__line { color: #1a1408; }
 .po-final__ribbon {
   font-family: var(--tbl-font-mono);
   font-size: 10px;
@@ -3993,7 +3996,7 @@ body:has(.fv2) {
 }
 .teams-playoffs-link:hover {
   background: var(--tbl-accent);
-  color: #fff;
+  color: var(--tbl-on-accent);
   border-color: var(--tbl-accent);
 }
 
@@ -4347,7 +4350,7 @@ body:has(.eo-root) {
 [data-countup] { font-variant-numeric: tabular-nums; }
 
 /* Double rule drawn as a pseudo-element so it can ink in left to right.
-   Same look as `border-bottom: 3px double var(--tbl-ink)`. */
+   Same look as `border-bottom: 3px double var(--tbl-rule)`. */
 .fx-rule { position: relative; }
 .fx-rule::after {
   content: '';
@@ -4420,7 +4423,7 @@ a.highlight-card:focus-visible {
   gap: 20px;
   padding: 8px 32px;
   background: var(--tbl-bg);
-  border-bottom: 3px double var(--tbl-ink);
+  border-bottom: 3px double var(--tbl-rule);
   transform: translateY(-110%);
   transition: transform 0.25s ease;
 }

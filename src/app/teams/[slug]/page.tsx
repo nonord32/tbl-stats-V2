@@ -216,7 +216,7 @@ export default async function TeamPage({
           gridTemplateColumns: 'auto 1fr auto',
           alignItems: 'center',
           gap: 32,
-          borderBottom: '3px double var(--tbl-ink)',
+          borderBottom: '3px double var(--tbl-rule)',
         }}
       >
         {teamLogoPath && (
@@ -316,7 +316,7 @@ export default async function TeamPage({
                   fontSize: 36,
                   lineHeight: 1,
                   marginTop: 2,
-                  color: s.accent ? 'var(--tbl-accent-bright)' : 'var(--tbl-bg)',
+                  color: s.accent ? 'var(--tbl-accent-bright)' : 'var(--tbl-on-band)',
                 }}
               >
                 {s.v}

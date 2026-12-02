@@ -247,7 +247,7 @@ export default async function MatchPage({
           background: 'var(--tbl-band)',
           color: 'var(--tbl-on-band)',
           padding: '34px 40px 30px',
-          borderBottom: '3px double var(--tbl-ink)',
+          borderBottom: '3px double var(--tbl-rule)',
           position: 'relative',
         }}
       >
@@ -325,8 +325,8 @@ export default async function MatchPage({
               }}
             >
               {getFullTeamName(toSlug(comeback.winnerTeam))} fell to{' '}
-              {(comeback.comebackLow * 100).toFixed(1)}% — down{' '}
-              {Math.abs(comeback.deficitAtLow)} after round {comeback.lowRound} — and won by{' '}
+              {(comeback.comebackLow * 100).toFixed(1)}%, down{' '}
+              {Math.abs(comeback.deficitAtLow)} after round {comeback.lowRound}, and won by{' '}
               {comeback.finalMargin}
             </div>
           </div>
@@ -710,7 +710,7 @@ export default async function MatchPage({
         const winBox = {
           ...scoreBoxBase,
           background: 'var(--tbl-accent)',
-          color: 'var(--tbl-on-band)',
+          color: 'var(--tbl-on-accent)',
         };
         const loseBox = {
           ...scoreBoxBase,
@@ -922,7 +922,7 @@ export default async function MatchPage({
                               ) : w.isDq ? (
                                 <span
                                   style={{ color: 'var(--tbl-ink-mute)', fontSize: 11 }}
-                                  title="Disqualification — the swing counts on the scoreboard but is credited to neither fighter"
+                                  title="Disqualification, the swing counts on the scoreboard but is credited to neither fighter"
                                 >
                                   {`${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(3)}`}
                                   <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
@@ -958,7 +958,7 @@ export default async function MatchPage({
                               title={
                                 w == null
                                   ? undefined
-                                  : `Leverage Index — how much was at stake before this round (1.00 = average)`
+                                  : `Leverage Index, how much was at stake before this round (1.00 = average)`
                               }
                             >
                               {w == null ? '—' : w.li.toFixed(2)}
@@ -1128,7 +1128,7 @@ export default async function MatchPage({
                           fontFamily: 'var(--tbl-font-serif)',
                         }}
                       >
-                        —
+                       ,
                       </span>
                       <span style={win2 ? winBox : win1 ? loseBox : neutralBox}>
                         {row.score2.toFixed(1)}
@@ -1224,7 +1224,7 @@ export default async function MatchPage({
                       fontSize: 18,
                     }}
                   >
-                    —
+                   ,
                   </div>
                   <div
                     style={{

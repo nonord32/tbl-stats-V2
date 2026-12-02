@@ -68,7 +68,7 @@ export function StatSection({
     <section id={id} style={{ scrollMarginTop: 24, marginTop: 54 }}>
       <div
         style={{
-          borderTop: '3px double var(--tbl-ink)',
+          borderTop: '3px double var(--tbl-rule)',
           paddingTop: 18,
         }}
       >
@@ -102,7 +102,7 @@ export function TechDetails({ children }: { children: React.ReactNode }) {
           borderBottom: '1.5px solid var(--tbl-rule)',
         }}
       >
-        Technical Details — the formal spec
+        Technical Details: the formal spec
       </summary>
       <div style={{ paddingTop: 16 }}>{children}</div>
     </details>

@@ -268,7 +268,7 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
       <div
         style={{
           padding: '36px 32px 26px',
-          borderBottom: '3px double var(--tbl-ink)',
+          borderBottom: '3px double var(--tbl-rule)',
           display: 'grid',
           gridTemplateColumns: '1fr auto',
           alignItems: 'flex-end',
@@ -361,9 +361,9 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
               ? `Viewing @${ownerName}'s locked bracket`
               : open
               ? complete
-                ? 'Bracket complete — you can still edit until it locks'
+                ? 'Bracket complete, you can still edit until it locks'
                 : 'Pick every matchup, a champion, and the tiebreaker before it locks'
-              : 'Entries are locked — grading live results'}
+              : 'Entries are locked, grading live results'}
           </span>
           <span
             style={{
@@ -447,8 +447,8 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
           <div
             style={{
               border: '1.5px solid var(--tbl-rule)',
-              background: championTeam ? 'var(--tbl-ink)' : 'var(--tbl-paper)',
-              color: championTeam ? 'var(--tbl-bg)' : 'var(--tbl-ink)',
+              background: championTeam ? 'var(--tbl-band)' : 'var(--tbl-paper)',
+              color: championTeam ? 'var(--tbl-on-band)' : 'var(--tbl-ink)',
               padding: '18px 20px',
               display: 'flex',
               alignItems: 'center',

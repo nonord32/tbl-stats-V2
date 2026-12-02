@@ -183,7 +183,7 @@ function BoxScoreModal({
       <div className="modal" style={{ maxWidth: 720 }} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="modal-header">
           <div>
-            <div className="modal-title">{team.team} — Box Scores</div>
+            <div className="modal-title">{team.team}: Box Scores</div>
             <div style={{ display: 'flex', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
               <span className="badge">{team.record}</span>
               <span className="badge">PF {team.pf.toFixed(1)}</span>
@@ -381,7 +381,7 @@ export function TeamsClient({
     {
       key: 'cb',
       label: 'CB',
-      title: 'Comeback wins — once below 25% and still won',
+      title: 'Comeback wins: once below 25% and still won',
       sortable: true,
       hideOnMobile: true,
       value: (t) => comebacks[t.slug]?.comebackWins ?? 0,
@@ -401,7 +401,7 @@ export function TeamsClient({
     {
       key: 'bl',
       label: 'BL',
-      title: 'Blown leads — once above 75% and still lost',
+      title: 'Blown leads: once above 75% and still lost',
       sortable: true,
       hideOnMobile: true,
       value: (t) => comebacks[t.slug]?.blownLeads ?? 0,
@@ -561,7 +561,7 @@ export function TeamsClient({
         })}
         {anyClinch && (
           <div className="teams-mobile-h2h-note">
-            <div><span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span> — Clinched playoff berth · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span> — Clinched #1 seed</div>
+            <div><span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched playoff berth · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched #1 seed</div>
           </div>
         )}
         {h2hWinners.size > 0 && (
@@ -674,9 +674,9 @@ export function TeamsClient({
         </div>
         {anyClinch && (
           <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--tbl-font-mono)' }}>
-            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span> — Clinched playoff berth
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched playoff berth
             {'  ·  '}
-            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span> — Clinched #1 seed
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched #1 seed
           </div>
         )}
         {h2hWinners.size > 0 && sortKey === 'record' && (

@@ -50,8 +50,8 @@ export function WpaSection() {
       <div style={{ maxWidth: 720 }}>
         <Block title="What WPA Measures">
           <p style={prose}>
-            Every round changes your team&apos;s chance of winning the match. WPA — Win
-            Probability Added — is that change, credited to the fighter who caused it. Win a
+            Every round changes your team&apos;s chance of winning the match. WPA, Win
+            Probability Added, is that change, credited to the fighter who caused it. Win a
             round and your team&apos;s chances go up; you get that gain. Lose it and your
             opponent gets the gain while you get the equal-and-opposite loss.
           </p>
@@ -81,18 +81,18 @@ export function WpaSection() {
         <Block title="A Worked Example">
           <p style={prose}>
             Match 6, Phoenix vs Boston, round 16. Phoenix trailed by 2 points with 8 rounds
-            left to fight. In that spot, teams win about <strong>25%</strong> of the time —
+            left to fight. In that spot, teams win about <strong>25%</strong> of the time,
             they need to claw back two points against a team that only has to hold serve.
           </p>
           <p style={prose}>
-            Manuel Villalobos then scored a TKO — worth 4 points. One round later Phoenix
+            Manuel Villalobos then scored a TKO, worth 4 points. One round later Phoenix
             wasn&apos;t down 2; they were <em>up</em> 2 with 7 rounds left, a spot teams
             convert about <strong>75%</strong> of the time.
           </p>
           <p style={prose}>
             Before the round: 25% chance. After the round: 75% chance. Villalobos personally
             moved his team 50 percentage points toward a win. That&apos;s{' '}
-            <strong>WPA +0.500</strong> — the biggest single round of the 2026 season. His
+            <strong>WPA +0.500</strong>, the biggest single round of the 2026 season. His
             opponent is charged the mirror image, −0.500.
           </p>
         </Block>
@@ -132,7 +132,7 @@ export function WpaSection() {
           </div>
           <p style={prose}>
             Same punch, same scorecard, wildly different stakes. Fans understand this
-            intuitively from watching — a tied final round is everything, a tied 4th round is
+            intuitively from watching, a tied final round is everything, a tied 4th round is
             a skirmish. WPA just gives that intuition a number.
           </p>
         </Block>
@@ -141,11 +141,11 @@ export function WpaSection() {
           <p style={prose}>
             Holding a lead while rounds tick away raises your win probability even when the
             score doesn&apos;t move. Fewer remaining rounds means fewer chances for the
-            trailing team to catch up — so the clock quietly works for whoever is ahead.
+            trailing team to catch up, so the clock quietly works for whoever is ahead.
           </p>
           <p style={prose}>
             A real case: match 8, round 23. Philadelphia <em>lost</em> the round, but their
-            win probability still went up — Las Vegas simply no longer had enough rounds left
+            win probability still went up, Las Vegas simply no longer had enough rounds left
             to close the gap. WPA reflects this: a round can carry value even at 0-0, and a
             lost round late can still be a &quot;good&quot; round for the team protecting a
             big lead. This is intended behavior, not a quirk.
@@ -160,7 +160,7 @@ export function WpaSection() {
           <p style={prose}>
             The reasoning: a disqualification is a referee&apos;s decision, not a boxing
             performance. Beyond that, the source data records only who was <em>awarded</em>{' '}
-            the points — not who was disqualified. We can usually infer the offender from the
+            the points, not who was disqualified. We can usually infer the offender from the
             scoring, but &quot;usually&quot; isn&apos;t a standard a public stat should rest
             on: a DQ can arise from an accidental foul, a cut, or a fighter unable to
             continue, and the data cannot distinguish those cases. Rather than credit or
@@ -171,7 +171,7 @@ export function WpaSection() {
             differential, and they change every following round&apos;s win probability. Only
             the <em>credit</em> is withheld. This affects 8 rounds in the 2026 season. The
             largest came in match 13, where a DQ in the final round of a tied match decided
-            it — worth 0.500 of win probability, now attributed to nobody.
+            it, worth 0.500 of win probability, now attributed to nobody.
           </p>
         </Block>
 
@@ -182,7 +182,7 @@ export function WpaSection() {
           </p>
           <p style={prose}>
             That is deliberate. How good the fighters are, and how good their teams are, is left
-            out entirely. WPA measures what happened to the team&apos;s chances — not how
+            out entirely. WPA measures what happened to the team&apos;s chances, not how
             impressive it was against that particular opponent.
           </p>
           <p style={prose}>
@@ -237,7 +237,7 @@ export function WpaSection() {
             </li>
             <li style={{ marginBottom: 8 }}>
               It correlates about 0.78 with raw round win rate. WPA is round wins adjusted for
-              when they happened — it is not a completely independent measure of skill.
+              when they happened, it is not a completely independent measure of skill.
             </li>
             <li>
               Disqualification rounds are attributed to nobody, so a small amount of win
@@ -254,10 +254,10 @@ export function WpaSection() {
             Stage 1: the per-round point margin follows a fixed empirical distribution
             (symmetrized so neither side has a built-in edge). The chance of winning from
             differential d with r rounds remaining is obtained by convolving that distribution
-            r times, shifting by d, and taking P(final &gt; 0) + ½·P(final = 0) — the half
+            r times, shifting by d, and taking P(final &gt; 0) + ½·P(final = 0), the half
             credit because TBL matches can end in a draw. Stage 2: the baseline probability is
             sharpened through a logit transform with a single fitted parameter γ ={' '}
-            {WPA_MODEL.gamma} — real TBL leads are more decisive than a pure random walk
+            {WPA_MODEL.gamma}, real TBL leads are more decisive than a pure random walk
             predicts, because teams that lead are often genuinely better. r = 0 is
             deterministic (1 / 0 / ½), never routed through the formula.
           </p>
@@ -303,7 +303,7 @@ export function WpaSection() {
           <p style={proseSmall}>
             <strong>Rules.</strong> DQ rounds: zero credit to both fighters; points still count
             toward the differential (8 rounds in 2026). Match 14&apos;s round 25 was a
-            post-match administrative award and is excluded entirely — WPA uses the
+            post-match administrative award and is excluded entirely, WPA uses the
             competitive scoreboard (San Antonio 15-13) while the official result stands in the
             standings. Match 25 was an official draw; both teams&apos; WPA sums to 0.000.
             Rounds scored 0-0 still elapse and still move win probability for the leading
@@ -319,7 +319,7 @@ export function WpaSection() {
             0.788514, WP(+7,2) = 0.999963) on every regeneration and in the test suite.
           </p>
           <p style={proseSmall}>
-            <strong>Win probability grid</strong> — the team&apos;s chance of winning at score
+            <strong>Win probability grid</strong>, the team&apos;s chance of winning at score
             differential d (rows) with r rounds remaining (columns):
           </p>
           <div style={{ overflowX: 'auto', maxHeight: 480, overflowY: 'auto', border: '1px solid rgba(255, 255, 255,0.25)' }}>

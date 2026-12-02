@@ -175,7 +175,7 @@ export default async function PlayoffsPage() {
                 <span>{inHunt.length} clubs</span>
               </div>
               {inHunt.length === 0 ? (
-                <div className="po-empty">All clubs are in the field — wait until later in the season.</div>
+                <div className="po-empty">All clubs are in the field, wait until later in the season.</div>
               ) : (
                 <SeedTable
                   seeds={inHunt.map((team, i) => ({

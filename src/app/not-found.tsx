@@ -29,7 +29,7 @@ export default function NotFound() {
           Page Not Found
         </h1>
         <p style={{ color: 'var(--text-muted)', marginBottom: 24 }}>
-          This fighter or team doesn&apos;t exist yet — or the slug may have changed.
+          This fighter or team doesn&apos;t exist yet, or the slug may have changed.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/fighters" className="btn btn-primary">Fighter Stats</Link>

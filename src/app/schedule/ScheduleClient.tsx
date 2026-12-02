@@ -91,8 +91,8 @@ function GameCard({ entry, score }: GameCardProps) {
   const isCancelled = entry.status.toLowerCase() === 'cancelled';
   const live = false; // Supabase/schedule doesn't expose live state; preview treats all non-final as upcoming.
 
-  const bg = live ? 'var(--tbl-ink)' : 'var(--tbl-paper)';
-  const fg = live ? 'var(--tbl-bg)' : 'var(--tbl-ink)';
+  const bg = live ? 'var(--tbl-band)' : 'var(--tbl-paper)';
+  const fg = live ? 'var(--tbl-on-band)' : 'var(--tbl-ink)';
   const accent = live ? 'var(--tbl-accent-bright)' : 'var(--tbl-accent)';
   const mutedFg = live ? 'rgba(244,237,224,0.55)' : 'var(--tbl-ink-soft)';
 
