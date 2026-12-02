@@ -45,10 +45,10 @@ const SPEC = {
     version: '1',
     summary: 'Free, public, read-only JSON for Team Boxing League stats.',
     description:
-      'Standings, fighters, matches, schedule, playoffs, awards and advanced stats for the Team Boxing League, from tblstats.com. No key needed. Full field reference: https://tblstats.com/developers',
-    termsOfService: 'https://tblstats.com/developers/terms',
+      'Standings, fighters, matches, schedule, playoffs, awards and advanced stats for the Team Boxing League, from tblstats.com. No key needed. Full field reference: https://www.tblstats.com/developers',
+    termsOfService: 'https://www.tblstats.com/developers/terms',
   },
-  externalDocs: { url: 'https://tblstats.com/developers', description: 'Field-by-field reference' },
+  externalDocs: { url: 'https://www.tblstats.com/developers', description: 'Field-by-field reference' },
   servers: [{ url: 'https://www.tblstats.com/api/v1' }],
   paths: {
     '/standings': get('Team standings, ordered by rank', [season, phase], 'Every team with its record'),
@@ -90,7 +90,7 @@ const SPEC = {
         type: 'object',
         required: ['data', 'meta'],
         properties: {
-          data: { description: 'The result. Shape per endpoint: see https://tblstats.com/developers' },
+          data: { description: 'The result. Shape per endpoint: see https://www.tblstats.com/developers' },
           meta: {
             type: 'object',
             properties: {

@@ -16,13 +16,14 @@ import { getGameStartUTC } from '@/lib/gameTime';
 import { getFullTeamName, getTeamLogoPathByName, getCityName } from '@/lib/teams';
 import { HallOfChampions } from '@/components/home/HallOfChampions';
 import type { FighterStat, ScheduleEntry, TeamStanding, MatchResult } from '@/types';
+import { tblLeagueLd, SITE_URL as SEO_SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: { absolute: 'TBL Stats | Every Round. Every Fighter. Every Team.' },
   description:
     'Independent stats, standings, and fight results for Team Boxing League. Track fighter performance, team trends, and match outcomes all season long.',
   openGraph: {
-    url: 'https://tblstats.com',
+    url: 'https://www.tblstats.com',
     title: 'TBL Stats | Every Round. Every Fighter. Every Team.',
     description: 'Independent stats, standings, and fight results for Team Boxing League.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'TBL Stats' }],
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-const SITE_URL = 'https://tblstats.com';
+const SITE_URL = SEO_SITE_URL;
 
 // ─── Small, page-local helpers ───────────────────────────────────────────────
 function firstName(name: string): string {
@@ -1510,18 +1511,7 @@ export default async function HomePage() {
         description:
           'Independent stats, standings, and fight results for Team Boxing League.',
       },
-      {
-        '@type': 'SportsOrganization',
-        '@id': `${SITE_URL}/#organization`,
-        name: 'Team Boxing League',
-        alternateName: 'TBL',
-        sport: 'Boxing',
-        url: 'https://teamboxingleague.com',
-        sameAs: [
-          'https://www.instagram.com/teamboxingleague/',
-          'https://www.youtube.com/@teamboxingleague',
-        ],
-      },
+      tblLeagueLd(),
     ],
   };
 

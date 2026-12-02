@@ -1,5 +1,5 @@
 // src/app/api/whoami/route.ts
-// Diagnostic endpoint. Hit this in the browser (e.g. https://tblstats.com/api/whoami)
+// Diagnostic endpoint. Hit this in the browser (e.g. https://www.tblstats.com/api/whoami)
 // after signing in and it will dump:
 //   - which Supabase project URL the server thinks it's talking to
 //   - which auth cookies the request actually carried

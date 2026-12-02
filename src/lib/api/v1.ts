@@ -59,7 +59,7 @@ import {
 } from '@/lib/seasons';
 import { combineStatLines, groupFightersAcrossSeasons, type StatLine } from './career';
 
-const SITE = 'https://tblstats.com';
+const SITE = 'https://www.tblstats.com';
 
 // ─── Phase ─────────────────────────────────────────────────────────────────────
 // Every endpoint takes an optional ?phase= and echoes it in meta.phase. All the

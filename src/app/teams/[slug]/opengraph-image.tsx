@@ -19,7 +19,7 @@ import {
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'TBL Stats — Team Profile';
+export const alt = 'TBL Stats: Team Profile';
 
 export default async function TeamOG({ params }: { params: { slug: string } }) {
   const fonts = loadOgFonts();

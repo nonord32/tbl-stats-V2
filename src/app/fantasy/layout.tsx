@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { FantasyShellChrome } from './FantasyShellChrome';
 
 export const metadata = {
-  title: 'Fantasy Boxing — TBL Stats',
+  title: 'Fantasy Boxing',
 };
 
 export default function FantasyLayout({ children }: { children: ReactNode }) {

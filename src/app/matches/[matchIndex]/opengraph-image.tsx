@@ -21,7 +21,7 @@ import {
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'TBL Stats — Match Box Score';
+export const alt = 'TBL Stats: Match Box Score';
 
 function formatDate(date: string): string {
   try {

@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   description:
     'TBL fighter rankings by WAR, NPPR, Net Points, Win%, Record, and Rounds. Filter by weight class, team, or gender.',
   openGraph: {
-    url: 'https://tblstats.com/fighters',
+    url: 'https://www.tblstats.com/fighters',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
 };
 
 export const revalidate = 300;
 
-const BASE = 'https://tblstats.com';
+const BASE = 'https://www.tblstats.com';
 
 export default async function FightersPage() {
   const data = await getAllData();

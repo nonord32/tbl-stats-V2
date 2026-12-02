@@ -18,7 +18,7 @@ import {
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'TBL Stats — Fighter Profile';
+export const alt = 'TBL Stats: Fighter Profile';
 
 export default async function FighterOG({ params }: { params: { slug: string } }) {
   const fonts = loadOgFonts();

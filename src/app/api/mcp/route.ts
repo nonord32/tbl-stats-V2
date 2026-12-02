@@ -57,7 +57,7 @@ export async function POST(request: Request) {
 // No server-to-client stream: this server only answers requests.
 export function GET() {
   return NextResponse.json(
-    { error: 'This MCP server accepts JSON-RPC over POST. See https://tblstats.com/developers#mcp-server' },
+    { error: 'This MCP server accepts JSON-RPC over POST. See https://www.tblstats.com/developers#mcp-server' },
     { status: 405, headers: { ...CORS, Allow: 'POST, OPTIONS' } },
   );
 }

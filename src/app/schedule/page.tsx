@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'Full 2026 Team Boxing League schedule. Upcoming matches, venues, dates, and results.',
   openGraph: {
-    url: 'https://tblstats.com/schedule',
+    url: 'https://www.tblstats.com/schedule',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
 };
@@ -56,7 +56,7 @@ export default async function SchedulePage() {
     playoffRounds[matchIndex] = { label, order: orderByLabel[label] ?? 3 };
   }
 
-  const BASE = 'https://tblstats.com';
+  const BASE = 'https://www.tblstats.com';
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [

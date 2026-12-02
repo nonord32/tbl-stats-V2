@@ -69,8 +69,8 @@ Every endpoint accepts an optional `phase` query parameter:
 | `playoffs` | Planned, not available yet. Returns **400 `phase_not_available`**. |
 | `all` | Planned (regular season + playoffs combined), not available yet. Returns **400 `phase_not_available`**. |
 
-`https://tblstats.com/api/v1/standings` and
-`https://tblstats.com/api/v1/standings?phase=regular` return the same thing.
+`https://www.tblstats.com/api/v1/standings` and
+`https://www.tblstats.com/api/v1/standings?phase=regular` return the same thing.
 
 You don't need to send `phase` today. If the theme sends `?phase=regular`
 anyway, it will keep working unchanged after playoffs are added.
@@ -292,7 +292,7 @@ match results (a match with tied total points).
         "short_name": "LA Elite",
         "city": "Los Angeles",
         "color": "#552583",
-        "logo_url": "https://tblstats.com/logos/los-angeles.png"
+        "logo_url": "https://www.tblstats.com/logos/los-angeles.png"
       },
       "wins": 2,
       "losses": 0,
@@ -312,7 +312,7 @@ match results (a match with tied total points).
         "short_name": "Las Vegas Hustle",
         "city": "Las Vegas",
         "color": "#b4975a",
-        "logo_url": "https://tblstats.com/logos/las-vegas.png"
+        "logo_url": "https://www.tblstats.com/logos/las-vegas.png"
       },
       "wins": 2,
       "losses": 1,
@@ -399,11 +399,11 @@ left out rather than failing the request.
               "short_name": "LA Elite",
               "city": "Los Angeles",
               "color": "#552583",
-              "logo_url": "https://tblstats.com/logos/los-angeles.png"
+              "logo_url": "https://www.tblstats.com/logos/los-angeles.png"
             },
             "weight_class": "Lightweight",
             "gender": "Male",
-            "profile_url": "https://tblstats.com/fighters/marcus-hale"
+            "profile_url": "https://www.tblstats.com/fighters/marcus-hale"
           },
           "record": "3-0-0",
           "rounds": 3
@@ -421,11 +421,11 @@ left out rather than failing the request.
               "short_name": "Atlanta Attack",
               "city": "Atlanta",
               "color": "#c8102e",
-              "logo_url": "https://tblstats.com/logos/atlanta.png"
+              "logo_url": "https://www.tblstats.com/logos/atlanta.png"
             },
             "weight_class": "Lightweight",
             "gender": "Male",
-            "profile_url": "https://tblstats.com/fighters/dre-collins"
+            "profile_url": "https://www.tblstats.com/fighters/dre-collins"
           },
           "record": "3-0-0",
           "rounds": 3
@@ -470,14 +470,14 @@ added, this endpoint's default will be revisited.
         "week": 3,
         "season_phase": "regular",
         "venue": { "name": "Main Arena", "city": "Dallas" },
-        "stats_url": "https://tblstats.com/matches/19",
+        "stats_url": "https://www.tblstats.com/matches/19",
         "team1": {
           "slug": "miami-assassins",
           "name": "Miami Assassins",
           "short_name": "Miami Assassins",
           "city": "Miami",
           "color": "#98002e",
-          "logo_url": "https://tblstats.com/logos/miami.png",
+          "logo_url": "https://www.tblstats.com/logos/miami.png",
           "score": 26,
           "rounds_won": 2
         },
@@ -487,7 +487,7 @@ added, this endpoint's default will be revisited.
           "short_name": "Dallas Enforcers",
           "city": "Dallas",
           "color": "#003594",
-          "logo_url": "https://tblstats.com/logos/dallas.png",
+          "logo_url": "https://www.tblstats.com/logos/dallas.png",
           "score": 22,
           "rounds_won": 1
         },
@@ -628,7 +628,7 @@ Match ID. One entry per scheduled match, ordered by date.
       "status": "upcoming",
       "season_phase": null,
       "venue": { "name": "We-Ko-Pa Casino Resort", "city": "Fort McDowell, AZ" },
-      "team1": { "slug": "phoenix-fury", "name": "Phoenix Fury", "short_name": "Phoenix Fury", "city": "Phoenix", "color": "#e56020", "logo_url": "https://tblstats.com/logos/phoenix.png" },
+      "team1": { "slug": "phoenix-fury", "name": "Phoenix Fury", "short_name": "Phoenix Fury", "city": "Phoenix", "color": "#e56020", "logo_url": "https://www.tblstats.com/logos/phoenix.png" },
       "team2": null,
       "result": null,
       "stats_url": null
@@ -642,10 +642,10 @@ Match ID. One entry per scheduled match, ordered by date.
         "status": "completed",
         "season_phase": "regular",
         "venue": { "name": "Roadrunner Boston", "city": "Boston, MA" },
-        "team1": { "slug": "phoenix-fury", "name": "Phoenix Fury", "short_name": "Phoenix Fury", "city": "Phoenix", "color": "#e56020", "logo_url": "https://tblstats.com/logos/phoenix.png" },
-        "team2": { "slug": "boston-butchers", "name": "Boston Butchers", "short_name": "Boston Butchers", "city": "Boston", "color": "#ba0c2f", "logo_url": "https://tblstats.com/logos/boston.png" },
+        "team1": { "slug": "phoenix-fury", "name": "Phoenix Fury", "short_name": "Phoenix Fury", "city": "Phoenix", "color": "#e56020", "logo_url": "https://www.tblstats.com/logos/phoenix.png" },
+        "team2": { "slug": "boston-butchers", "name": "Boston Butchers", "short_name": "Boston Butchers", "city": "Boston", "color": "#ba0c2f", "logo_url": "https://www.tblstats.com/logos/boston.png" },
         "result": { "team1_score": 24, "team2_score": 21, "team1_rounds_won": 13, "team2_rounds_won": 11, "winner": "team1" },
-        "stats_url": "https://tblstats.com/matches/6"
+        "stats_url": "https://www.tblstats.com/matches/6"
       }
     ]
   },
@@ -682,11 +682,11 @@ It also includes:
     "short_name": "LA Elite",
     "city": "Los Angeles",
     "color": "#552583",
-    "logo_url": "https://tblstats.com/logos/los-angeles.png",
-    "stats_url": "https://tblstats.com/teams/los-angeles",
+    "logo_url": "https://www.tblstats.com/logos/los-angeles.png",
+    "stats_url": "https://www.tblstats.com/teams/los-angeles",
     "standing": {
       "rank": 1,
-      "team": { "slug": "la-elite", "name": "Los Angeles Elite", "short_name": "LA Elite", "city": "Los Angeles", "color": "#552583", "logo_url": "https://tblstats.com/logos/los-angeles.png" },
+      "team": { "slug": "la-elite", "name": "Los Angeles Elite", "short_name": "LA Elite", "city": "Los Angeles", "color": "#552583", "logo_url": "https://www.tblstats.com/logos/los-angeles.png" },
       "wins": 2,
       "losses": 0,
       "draws": 1,
@@ -702,10 +702,10 @@ It also includes:
         "id": "16",
         "id_is_stable": true,
         "name": "Marcus Hale",
-        "team": { "slug": "la-elite", "name": "Los Angeles Elite", "short_name": "LA Elite", "city": "Los Angeles", "color": "#552583", "logo_url": "https://tblstats.com/logos/los-angeles.png" },
+        "team": { "slug": "la-elite", "name": "Los Angeles Elite", "short_name": "LA Elite", "city": "Los Angeles", "color": "#552583", "logo_url": "https://www.tblstats.com/logos/los-angeles.png" },
         "weight_class": "Lightweight",
         "gender": "Male",
-        "profile_url": "https://tblstats.com/fighters/marcus-hale",
+        "profile_url": "https://www.tblstats.com/fighters/marcus-hale",
         "stats": {
           "wins": 3,
           "losses": 0,
@@ -786,10 +786,10 @@ correct even if a fighter's name is spelled differently later.
     "id": "19",
     "id_is_stable": true,
     "name": "Jordan Reyes",
-    "team": { "slug": "miami-assassins", "name": "Miami Assassins", "short_name": "Miami Assassins", "city": "Miami", "color": "#98002e", "logo_url": "https://tblstats.com/logos/miami.png" },
+    "team": { "slug": "miami-assassins", "name": "Miami Assassins", "short_name": "Miami Assassins", "city": "Miami", "color": "#98002e", "logo_url": "https://www.tblstats.com/logos/miami.png" },
     "weight_class": "Lightweight",
     "gender": "Male",
-    "profile_url": "https://tblstats.com/fighters/jordan-reyes",
+    "profile_url": "https://www.tblstats.com/fighters/jordan-reyes",
     "bio": null,
     "photo_url": null,
     "weight_classes": ["Lightweight"],
@@ -826,21 +826,21 @@ correct even if a fighter's name is spelled differently later.
           "id": "7",
           "id_is_stable": true,
           "name": "Cole Barnes",
-          "team": { "slug": "dallas-enforcers", "name": "Dallas Enforcers", "short_name": "Dallas Enforcers", "city": "Dallas", "color": "#003594", "logo_url": "https://tblstats.com/logos/dallas.png" }
+          "team": { "slug": "dallas-enforcers", "name": "Dallas Enforcers", "short_name": "Dallas Enforcers", "city": "Dallas", "color": "#003594", "logo_url": "https://www.tblstats.com/logos/dallas.png" }
         },
         "result": "W",
         "method": "KO / TKO",
         "points_scored": 7,
         "points_allowed": 4,
         "net_points": 3,
-        "match_url": "https://tblstats.com/matches/19",
+        "match_url": "https://www.tblstats.com/matches/19",
         "season": "2026"
       }
     ],
     "seasons": [
       {
         "season": { "id": "2026", "year": 2026, "number": 4, "label": "2026 · Season 4", "is_current": true },
-        "team": { "slug": "miami-assassins", "name": "Miami Assassins", "short_name": "Miami Assassins", "city": "Miami", "color": "#98002e", "logo_url": "https://tblstats.com/logos/miami.png" },
+        "team": { "slug": "miami-assassins", "name": "Miami Assassins", "short_name": "Miami Assassins", "city": "Miami", "color": "#98002e", "logo_url": "https://www.tblstats.com/logos/miami.png" },
         "weight_class": "Lightweight",
         "stats": { "wins": 2, "losses": 1, "draws": 1, "record": "2-1-1", "rounds": 4, "win_pct": 0.667, "net_points": 4, "nppr": 1, "points_scored": 25, "points_allowed": 21, "points_allowed_per_round": 5.25, "war": 0.25, "ko_tko": 1, "knockdowns": 1, "double_knockdowns": 0 }
       }
@@ -1018,7 +1018,7 @@ A minimal example for a section or snippet (`.liquid`) that shows standings:
 ```html
 <div id="tbl-standings">Loading standings…</div>
 <script>
-  fetch('https://tblstats.com/api/v1/standings')
+  fetch('https://www.tblstats.com/api/v1/standings')
     .then((r) => r.json())
     .then(({ data, error }) => {
       const el = document.getElementById('tbl-standings');
@@ -1036,7 +1036,7 @@ A minimal example for a section or snippet (`.liquid`) that shows standings:
 On a team page, `{{ page.handle }}` is already the team slug:
 
 ```js
-fetch('https://tblstats.com/api/v1/teams/{{ page.handle }}')
+fetch('https://www.tblstats.com/api/v1/teams/{{ page.handle }}')
 ```
 
 ---

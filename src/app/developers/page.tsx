@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   title: 'TBL Stats API for Developers: Free Team Boxing League Data',
   description:
     'A free, public JSON API for Team Boxing League stats: standings, fighters, matches, schedule, playoffs, awards and advanced stats. No key needed.',
-  alternates: { canonical: 'https://tblstats.com/developers' },
+  alternates: { canonical: 'https://www.tblstats.com/developers' },
   openGraph: {
-    url: 'https://tblstats.com/developers',
+    url: 'https://www.tblstats.com/developers',
     title: 'TBL Stats API | Free Team Boxing League Data',
     description: 'Free, public, read-only JSON for every Team Boxing League stat.',
   },
