@@ -123,8 +123,9 @@ Both are versioned per season via `*-2026.json` model files, so past figures sta
 
 ## Public API (`/api/v1`)
 
-- **What it is:** read-only JSON for teamboxingleague.com (Shopify).
-- **Files:** routes in `src/app/api/v1/`, response shapes in `src/lib/api/v1.ts`, CORS allow-list, caching and JSON errors in `src/lib/api/http.ts`.
+- **What it is:** free, public, read-only JSON. teamboxingleague.com (Shopify) is the main user, but CORS is open (`*`) so any site can call it.
+- **Public docs:** `/developers` renders `API.md` at build time, `/developers/terms` holds the terms of use, `/api/v1/openapi.json` is the OpenAPI 3.1 description. Keep the spec in step when adding an endpoint or parameter.
+- **Files:** routes in `src/app/api/v1/`, response shapes in `src/lib/api/v1.ts`, CORS, caching and JSON errors in `src/lib/api/http.ts`.
 - **Contract:** documented in `API.md`, and it's versioned.
   - Team slugs are the Shopify page handles (`SHOPIFY_TEAM_HANDLES`), not site slugs.
   - Team objects carry `short_name`, TBL's official display names (`OFFICIAL_SHORT_NAMES`). `name` is kept for compatibility.

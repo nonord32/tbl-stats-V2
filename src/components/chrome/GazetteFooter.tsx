@@ -30,6 +30,7 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
     links: [
       { label: 'How the Stats Work', href: '/stats' },
       { label: 'Every Stat Defined', href: '/stats#glossary' },
+      { label: 'Free Stats API', href: '/developers' },
     ],
   },
 ];

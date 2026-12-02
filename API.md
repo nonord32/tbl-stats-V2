@@ -1,7 +1,13 @@
 # TBL Stats Public API (v1)
 
-A free, public, **read-only** JSON API for live Team Boxing League stats, built
-for the official website (teamboxingleague.com on Shopify).
+A free, public, **read-only** JSON API for live Team Boxing League stats. It
+powers the official website (teamboxingleague.com on Shopify) and is open to
+anyone building with TBL data: apps, media, fantasy tools and fan sites.
+
+By using it you agree to the [terms of use](https://www.tblstats.com/developers/terms):
+free to use, credit TBL Stats with a link, don't resell the raw data. A
+machine-readable OpenAPI description lives at
+[`/api/v1/openapi.json`](https://www.tblstats.com/api/v1/openapi.json).
 
 **Base URL:** `https://www.tblstats.com/api/v1`
 
@@ -245,15 +251,15 @@ minutes to show up in the API.**
 
 ### CORS (which websites can call the API)
 
-Browsers may call the API from these sites:
+Any website may call the API from the browser
+(`Access-Control-Allow-Origin: *`). No key or login is needed. Server-to-server
+requests (curl, scripts) work too.
 
-- `https://teamboxingleague.com` and `https://www.teamboxingleague.com`
-- any `https://*.myshopify.com` store or theme preview
-- any `https://*.shopifypreview.com` shareable theme preview link
-- `http://127.0.0.1:9292` (local theme development with `shopify theme dev`)
+### Stability
 
-Other websites' browser requests are blocked. Server-to-server requests (curl,
-scripts) work from anywhere because the data is public.
+`/api/v1` is stable. New fields may be added at any time, so ignore fields you
+don't recognise. Nothing will be renamed or removed in v1: breaking changes go
+to a new `/api/v2`, announced at least 6 months before v1 is retired.
 
 ---
 

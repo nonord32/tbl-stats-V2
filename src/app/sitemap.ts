@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statPages = [
     { path: '/advanced', freq: 'daily' as const, priority: 0.8 },
     { path: '/stats', freq: 'weekly' as const, priority: 0.7 },
+    { path: '/developers', freq: 'monthly' as const, priority: 0.5 },
   ].map((p) => ({
     url: `${base}${p.path}`,
     lastModified: new Date(),
