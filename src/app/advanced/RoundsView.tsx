@@ -37,7 +37,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
               className="moments-row"
               style={{
                 background: 'var(--tbl-paper)',
-                border: '1.5px solid var(--tbl-ink)',
+                border: '1.5px solid var(--tbl-rule)',
                 padding: '12px 14px',
                 display: 'grid',
                 gridTemplateColumns: 'auto auto 1fr auto',
@@ -50,7 +50,7 @@ export function RoundsView({ rounds }: { rounds: RoundItem[] }) {
                 style={{
                   fontSize: 26,
                   lineHeight: 1,
-                  color: 'rgba(20,17,11,0.28)',
+                  color: 'rgba(255, 255, 255,0.28)',
                   minWidth: 34,
                   textAlign: 'right',
                 }}

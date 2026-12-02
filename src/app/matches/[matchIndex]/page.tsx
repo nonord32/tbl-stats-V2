@@ -244,8 +244,8 @@ export default async function MatchPage({
       <div
         className="gz-match-hero-band"
         style={{
-          background: 'var(--tbl-ink)',
-          color: 'var(--tbl-bg)',
+          background: 'var(--tbl-band)',
+          color: 'var(--tbl-on-band)',
           padding: '34px 40px 30px',
           borderBottom: '3px double var(--tbl-ink)',
           position: 'relative',
@@ -288,7 +288,7 @@ export default async function MatchPage({
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 fontWeight: 700,
-                color: 'var(--tbl-bg)',
+                color: 'var(--tbl-on-band)',
                 border: '1px solid rgba(244,237,224,0.45)',
                 padding: '6px 14px',
                 textDecoration: 'none',
@@ -493,7 +493,7 @@ export default async function MatchPage({
               }}
             >
               <thead>
-                <tr style={{ borderBottom: '2px solid var(--tbl-ink)' }}>
+                <tr style={{ borderBottom: '2px solid var(--tbl-rule)' }}>
                   <th
                     style={{
                       padding: '8px',
@@ -555,7 +555,7 @@ export default async function MatchPage({
                     oppTotal: totalA,
                   },
                 ].map(({ label, scores, opp, total, oppTotal }) => (
-                  <tr key={label} style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)' }}>
+                  <tr key={label} style={{ borderBottom: '1px dotted rgba(255, 255, 255,0.3)' }}>
                     <td
                       style={{
                         padding: '12px 8px',
@@ -621,7 +621,7 @@ export default async function MatchPage({
                   alignItems: 'center',
                   gap: 14,
                   padding: '8px 0',
-                  borderBottom: '1px dotted rgba(20,17,11,0.3)',
+                  borderBottom: '1px dotted rgba(255, 255, 255,0.3)',
                 }}
               >
                 <span
@@ -710,7 +710,7 @@ export default async function MatchPage({
         const winBox = {
           ...scoreBoxBase,
           background: 'var(--tbl-accent)',
-          color: 'var(--tbl-paper)',
+          color: 'var(--tbl-on-band)',
         };
         const loseBox = {
           ...scoreBoxBase,
@@ -737,7 +737,7 @@ export default async function MatchPage({
               >
                 <thead>
                   {/* Team-banner row — groups the fighter+pts cells under each team */}
-                  <tr style={{ borderBottom: '1px solid rgba(20,17,11,0.18)' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255,0.18)' }}>
                     <th colSpan={2} />
                     <th colSpan={2} style={{ padding: '8px 4px', textAlign: 'center' }}>
                       <div
@@ -791,7 +791,7 @@ export default async function MatchPage({
                     </th>
                     <th colSpan={matchWpa ? 3 : 1} />
                   </tr>
-                  <tr style={{ borderBottom: '2px solid var(--tbl-ink)' }}>
+                  <tr style={{ borderBottom: '2px solid var(--tbl-rule)' }}>
                     {[
                       { label: 'Rd', align: 'left' as const },
                       { label: 'Wt', align: 'left' as const },
@@ -827,13 +827,13 @@ export default async function MatchPage({
                 </thead>
                 <tbody>
                   {orderedRows.map(({ row, isNoContest, win1, win2 }, i) => {
-                    const stripe = i % 2 === 0 ? 'transparent' : 'rgba(20,17,11,0.025)';
+                    const stripe = i % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255,0.025)';
                     const cellBase = { padding: '10px 8px' };
                     return (
                       <tr
                         key={i}
                         style={{
-                          borderBottom: '1px dotted rgba(20,17,11,0.3)',
+                          borderBottom: '1px dotted rgba(255, 255, 255,0.3)',
                           background: stripe,
                         }}
                       >
@@ -973,7 +973,7 @@ export default async function MatchPage({
                       </tr>
                     );
                   })}
-                  <tr style={{ background: 'var(--tbl-ink)', color: 'var(--tbl-bg)' }}>
+                  <tr style={{ background: 'var(--tbl-band)', color: 'var(--tbl-on-band)' }}>
                     <td
                       colSpan={3}
                       style={{
@@ -1026,7 +1026,7 @@ export default async function MatchPage({
                   key={i}
                   style={{
                     background: 'var(--tbl-paper)',
-                    border: '1.5px solid var(--tbl-ink)',
+                    border: '1.5px solid var(--tbl-rule)',
                     padding: '10px 12px',
                   }}
                 >
@@ -1178,8 +1178,8 @@ export default async function MatchPage({
               {/* Match total card */}
               <div
                 style={{
-                  background: 'var(--tbl-ink)',
-                  color: 'var(--tbl-bg)',
+                  background: 'var(--tbl-band)',
+                  color: 'var(--tbl-on-band)',
                   padding: '12px 14px',
                   marginTop: 4,
                 }}

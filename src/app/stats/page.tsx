@@ -97,7 +97,7 @@ export default function StatsPage() {
             {advanced.map((t) => (
               <div
                 key={t.name}
-                style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)', padding: '11px 0' }}
+                style={{ borderBottom: '1px dotted rgba(255, 255, 255,0.3)', padding: '11px 0' }}
               >
                 <dt
                   className="tbl-display"

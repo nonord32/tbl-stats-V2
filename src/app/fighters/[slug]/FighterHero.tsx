@@ -24,7 +24,7 @@ const PHASE_LABELS: Record<Phase, string> = {
 // Toggle order: Regular Season first (default), then Playoffs, then Full Season.
 const PHASE_ORDER: Phase[] = ['regular', 'playoffs', 'all'];
 
-const HAIRLINE = 'rgba(20,17,11,0.18)';
+const HAIRLINE = 'rgba(255, 255, 255,0.18)';
 
 function teamSlugOf(name: string): string {
   return name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');

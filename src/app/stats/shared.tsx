@@ -26,7 +26,7 @@ export const monoTh: React.CSSProperties = {
   color: 'var(--tbl-ink-soft)',
   fontWeight: 700,
   padding: '6px 10px',
-  borderBottom: '1.5px solid var(--tbl-ink)',
+  borderBottom: '1.5px solid var(--tbl-rule)',
   textAlign: 'right',
 };
 
@@ -34,7 +34,7 @@ export const monoTd: React.CSSProperties = {
   fontFamily: 'var(--tbl-font-mono)',
   fontSize: 12,
   padding: '7px 10px',
-  borderBottom: '1px dotted rgba(20,17,11,0.3)',
+  borderBottom: '1px dotted rgba(255, 255, 255,0.3)',
   textAlign: 'right',
 };
 
@@ -98,8 +98,8 @@ export function TechDetails({ children }: { children: React.ReactNode }) {
           fontWeight: 700,
           color: 'var(--tbl-accent)',
           padding: '10px 0',
-          borderTop: '1.5px solid var(--tbl-ink)',
-          borderBottom: '1.5px solid var(--tbl-ink)',
+          borderTop: '1.5px solid var(--tbl-rule)',
+          borderBottom: '1.5px solid var(--tbl-rule)',
         }}
       >
         Technical Details — the formal spec

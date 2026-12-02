@@ -59,7 +59,7 @@ function AwardSection({
     <section style={{ marginBottom: 32 }}>
       <div
         style={{
-          borderTop: '1.5px solid var(--tbl-ink)',
+          borderTop: '1.5px solid var(--tbl-rule)',
           display: 'flex',
           alignItems: 'baseline',
           justifyContent: 'space-between',
@@ -109,8 +109,8 @@ function AwardSection({
                 alignItems: 'center',
                 gap: 16,
                 padding: '14px 12px',
-                background: isLatest ? 'rgba(20,17,11,0.04)' : 'transparent',
-                borderBottom: '1px dotted rgba(20,17,11,0.18)',
+                background: isLatest ? 'rgba(255, 255, 255,0.04)' : 'transparent',
+                borderBottom: '1px dotted rgba(255, 255, 255,0.18)',
               }}
             >
               {/* Season year */}

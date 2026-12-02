@@ -93,7 +93,7 @@ function NextMatchInline({ entry, teamName }: NextMatchInlineProps) {
     <div
       style={{
         background: 'var(--tbl-paper)',
-        border: '1.5px solid var(--tbl-ink)',
+        border: '1.5px solid var(--tbl-rule)',
         padding: '10px 14px',
         display: 'flex',
         gap: 14,
@@ -209,8 +209,8 @@ export default async function TeamPage({
       <div
         className="gz-team-hero"
         style={{
-          background: 'var(--tbl-ink)',
-          color: 'var(--tbl-bg)',
+          background: 'var(--tbl-band)',
+          color: 'var(--tbl-on-band)',
           padding: '40px 40px 36px',
           display: 'grid',
           gridTemplateColumns: 'auto 1fr auto',
@@ -335,7 +335,7 @@ export default async function TeamPage({
           className="gz-team-body__left"
           style={{
             padding: '26px 32px',
-            borderRight: '1px solid rgba(20,17,11,0.2)',
+            borderRight: '1px solid rgba(255, 255, 255,0.2)',
           }}
         >
           <SectionRule left="Roster · 2026 Season" right="Click any column to sort" />
@@ -363,7 +363,7 @@ export default async function TeamPage({
                 style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
-                  border: '1px solid rgba(20,17,11,0.18)',
+                  border: '1px solid rgba(255, 255, 255,0.18)',
                   marginBottom: 20,
                 }}
               >
@@ -389,7 +389,7 @@ export default async function TeamPage({
                 ].map((c, i) => (
                   <div
                     key={c.l}
-                    style={{ padding: '12px 14px', borderLeft: i > 0 ? '1px solid rgba(20,17,11,0.18)' : 'none' }}
+                    style={{ padding: '12px 14px', borderLeft: i > 0 ? '1px solid rgba(255, 255, 255,0.18)' : 'none' }}
                   >
                     <div
                       style={{

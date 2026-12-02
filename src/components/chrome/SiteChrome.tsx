@@ -5,6 +5,7 @@
 // branding around it.
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import type { ScoreBug } from '@/lib/broadcast';
 import { TopStrip } from './TopStrip';
 import { TopNav } from './TopNav';
 import { MobileTabBar } from './MobileTabBar';
@@ -19,13 +20,13 @@ function hideChromeFor(pathname: string | null): boolean {
   return pathname === '/fantasy' || pathname.startsWith('/fantasy/');
 }
 
-export function SiteChrome({ children }: { children: ReactNode }) {
+export function SiteChrome({ children, bug = null }: { children: ReactNode; bug?: ScoreBug | null }) {
   const pathname = usePathname();
   const hide = hideChromeFor(pathname);
   return (
     <>
-      {!hide && <TopStrip />}
       {!hide && <TopNav />}
+      {!hide && <TopStrip bug={bug} />}
       {!hide && fxEnabled(pathname ?? '') && <StickyMasthead />}
       <main>{children}</main>
       {!hide && <GazetteFooter />}

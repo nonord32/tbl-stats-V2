@@ -363,7 +363,7 @@ export function ResultsClient({ matches, lastUpdated, highlights = [] }: Props) 
             <div className="subtitle">
               {PHASE_LABELS[phase]} · 2026 TBL Season
               {formattedUpdate && (
-                <span style={{ marginLeft: 10, fontFamily: 'IBM Plex Mono, monospace', fontSize: 11, color: 'var(--text-muted)', fontWeight: 400 }}>
+                <span style={{ marginLeft: 10, fontFamily: 'var(--tbl-font-mono)', fontSize: 11, color: 'var(--text-muted)', fontWeight: 400 }}>
                   · Updated {formattedUpdate}
                 </span>
               )}

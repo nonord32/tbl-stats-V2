@@ -51,7 +51,7 @@ export function MatchesView({
                 letterSpacing: '0.12em',
                 padding: '1px 5px',
                 background: 'var(--tbl-accent)',
-                color: 'var(--tbl-paper)',
+                color: 'var(--tbl-on-band)',
                 fontWeight: 700,
               }}
             >

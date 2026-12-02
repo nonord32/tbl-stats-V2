@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="container">
         <div
           style={{
-            fontFamily: 'IBM Plex Mono, monospace',
+            fontFamily: 'var(--tbl-font-mono)',
             fontSize: 72,
             fontWeight: 700,
             color: 'var(--accent)',
@@ -18,7 +18,7 @@ export default function NotFound() {
         </div>
         <h1
           style={{
-            fontFamily: 'IBM Plex Mono, monospace',
+            fontFamily: 'var(--tbl-font-mono)',
             fontSize: 20,
             fontWeight: 600,
             marginTop: 12,
@@ -34,7 +34,7 @@ export default function NotFound() {
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link href="/fighters" className="btn btn-primary">Fighter Stats</Link>
           <Link href="/teams" className="btn btn-outline" style={{ color: 'var(--text)', borderColor: 'var(--border)' }}>Team Standings</Link>
-          <Link href="/" style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 12, alignSelf: 'center', color: 'var(--text-muted)' }}>← Home</Link>
+          <Link href="/" style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 12, alignSelf: 'center', color: 'var(--text-muted)' }}>← Home</Link>
         </div>
       </div>
     </div>

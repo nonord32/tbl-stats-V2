@@ -322,7 +322,7 @@ export function WpaSection() {
             <strong>Win probability grid</strong> — the team&apos;s chance of winning at score
             differential d (rows) with r rounds remaining (columns):
           </p>
-          <div style={{ overflowX: 'auto', maxHeight: 480, overflowY: 'auto', border: '1px solid rgba(20,17,11,0.25)' }}>
+          <div style={{ overflowX: 'auto', maxHeight: 480, overflowY: 'auto', border: '1px solid rgba(255, 255, 255,0.25)' }}>
             <table style={{ borderCollapse: 'collapse' }}>
               <thead>
                 <tr>

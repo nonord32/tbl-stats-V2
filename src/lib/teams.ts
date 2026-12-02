@@ -88,3 +88,17 @@ export function getCityName(name: string): string {
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 }
+
+const ABBR: Record<string, string> = {
+  atlanta: 'ATL', boston: 'BOS', dallas: 'DAL', houston: 'HOU', 'las-vegas': 'LV',
+  'los-angeles': 'LA', miami: 'MIA', nashville: 'NSH', nyc: 'NYC',
+  philadelphia: 'PHI', phoenix: 'PHX', 'san-antonio': 'SA',
+};
+
+/** Scoreboard abbreviation, e.g. "Philadelphia Smoke" → "PHI". Falls back to
+ *  the first three letters of the name. */
+export function getTeamAbbr(name: string): string {
+  const key = nameKey(name);
+  if (key) return ABBR[key];
+  return name.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+}

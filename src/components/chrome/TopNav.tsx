@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export const NAV_LINKS: { label: string; href: string }[] = [
-  { label: 'Home', href: '/' },
+  { label: 'Scores', href: '/' },
   { label: 'Fighters', href: '/fighters' },
+  { label: 'Compare', href: '/compare' },
   { label: 'Standings', href: '/teams' },
   { label: 'Playoffs', href: '/playoffs' },
   { label: 'Schedule', href: '/schedule' },
+  { label: 'Champions', href: '/awards' },
   { label: 'Bracket', href: '/bracket' },
   { label: 'Leaderboard', href: '/leaderboard' },
 ];
@@ -24,13 +26,12 @@ export function TopNav() {
   const pathname = usePathname() || '/';
   return (
     <div className="tbl-top-nav">
-      <Link href="/" className="tbl-top-nav__brand" aria-label="TBL Stats — home">
+      <Link href="/" className="tbl-top-nav__brand" aria-label="TBL Stats home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/tbl-logo.png" alt="" className="tbl-top-nav__logo" />
-        <div>
-          <div className="tbl-top-nav__wordmark">TBL Stats</div>
-          <div className="tbl-top-nav__tagline">The Official Record · 2026</div>
-        </div>
+        <span className="tbl-top-nav__wordmark">
+          TBL<em>STATS</em>
+        </span>
       </Link>
       <nav className="tbl-top-nav__links" aria-label="Primary">
         {NAV_LINKS.map((l) => (

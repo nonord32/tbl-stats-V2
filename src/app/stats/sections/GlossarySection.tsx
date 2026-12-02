@@ -200,7 +200,7 @@ export function GlossarySection() {
               {group.terms.map((t) => (
                 <div
                   key={t.name}
-                  style={{ padding: '10px 0', borderBottom: '1px dotted rgba(20,17,11,0.3)' }}
+                  style={{ padding: '10px 0', borderBottom: '1px dotted rgba(255, 255, 255,0.3)' }}
                 >
                   <dt
                     className="tbl-display"

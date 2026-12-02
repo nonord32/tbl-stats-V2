@@ -161,7 +161,7 @@ export async function WarSection() {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              border: '1px solid rgba(20,17,11,0.25)',
+              border: '1px solid rgba(255, 255, 255,0.25)',
               margin: '4px 0 14px',
             }}
           >

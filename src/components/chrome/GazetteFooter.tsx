@@ -10,11 +10,12 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
     heading: 'The League',
     links: [
       { label: 'Fighters', href: '/fighters' },
+      { label: 'Compare Fighters', href: '/compare' },
       { label: 'Standings', href: '/teams' },
       { label: 'Schedule', href: '/schedule' },
       { label: 'Results', href: '/results' },
       { label: 'Playoffs', href: '/playoffs' },
-      { label: 'Awards', href: '/awards' },
+      { label: 'Champions & Awards', href: '/awards' },
     ],
   },
   {
@@ -31,6 +32,8 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
       { label: 'How the Stats Work', href: '/stats' },
       { label: 'Every Stat Defined', href: '/stats#glossary' },
       { label: 'Free Stats API', href: '/developers' },
+      { label: 'Bracket Challenge', href: '/bracket' },
+      { label: 'Leaderboard', href: '/leaderboard' },
     ],
   },
 ];
@@ -55,7 +58,7 @@ export function GazetteFooter() {
         ))}
       </div>
       <div className="tbl-footer">
-        <span>© 2026 TBL Stats · teamboxingleague.com · @teamboxingleague</span>
+        <span><b className="tbl-footer__mark">TBL<em>STATS</em></b> Independent stats for Team Boxing League · teamboxingleague.com · @teamboxingleague</span>
         <span>Data refreshes every 5 minutes</span>
       </div>
     </footer>

@@ -41,7 +41,7 @@ function ClinchMark({ mark }: { mark?: 'x' | 'z' }) {
       title={label}
       aria-label={label}
       style={{
-        fontFamily: 'IBM Plex Mono, monospace',
+        fontFamily: 'var(--tbl-font-mono)',
         fontSize: 11,
         fontWeight: 700,
         color: 'var(--accent)',
@@ -100,7 +100,7 @@ function MatchScorecardRow({
           {teamName} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>vs</span> {opponentFullName}
         </span>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className={`result-${match.result.toLowerCase()}`} style={{ fontSize: 13, fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' }}>
+          <span className={`result-${match.result.toLowerCase()}`} style={{ fontSize: 13, fontWeight: 700, fontFamily: 'var(--tbl-font-mono)' }}>
             {match.result === 'W' ? 'WIN' : match.result === 'L' ? 'LOSS' : 'DRAW'}
           </span>
           <span className="badge" style={{ fontSize: 11 }}>
@@ -156,7 +156,7 @@ function MatchScorecardRow({
         <div style={{ padding: '6px 14px', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
           <Link
             href={`/matches/${match.matchIndex}`}
-            style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 11, color: 'var(--accent)' }}
+            style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 11, color: 'var(--accent)' }}
           >
             Full match →
           </Link>
@@ -208,7 +208,7 @@ function BoxScoreModal({
           <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border)', textAlign: 'right' }}>
             <Link
               href={`/teams/${team.slug}`}
-              style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 12, color: 'var(--accent)' }}
+              style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 12, color: 'var(--accent)' }}
               onClick={onClose}
             >
               View full team page →
@@ -606,7 +606,7 @@ export function TeamsClient({
           </p>
         )}
 
-        <div style={{ border: '1.5px solid var(--tbl-ink)', background: 'var(--tbl-paper)' }}>
+        <div style={{ border: '1.5px solid var(--tbl-rule)', background: 'var(--tbl-paper)' }}>
           {/* Stat key */}
           <div
             style={{
@@ -614,8 +614,8 @@ export function TeamsClient({
               display: 'flex',
               gap: 16,
               flexWrap: 'wrap',
-              borderBottom: '1px solid var(--tbl-ink)',
-              background: 'rgba(20,17,11,0.025)',
+              borderBottom: '1px solid var(--tbl-rule)',
+              background: 'rgba(255, 255, 255,0.025)',
             }}
           >
             {[
@@ -673,14 +673,14 @@ export function TeamsClient({
           {teams.length} teams · Click a team name to view box scores
         </div>
         {anyClinch && (
-          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'IBM Plex Mono, monospace' }}>
+          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--tbl-font-mono)' }}>
             <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span> — Clinched playoff berth
             {'  ·  '}
             <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span> — Clinched #1 seed
           </div>
         )}
         {h2hWinners.size > 0 && sortKey === 'record' && (
-          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'IBM Plex Mono, monospace' }}>
+          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--tbl-font-mono)' }}>
             {Array.from(h2hWinners.entries()).map(([slug, beaten]) => {
               const winnerTeam = teams.find((t) => t.slug === slug)?.team ?? slug;
               return (

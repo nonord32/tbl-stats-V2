@@ -128,7 +128,7 @@ function GameCard({ entry, score }: GameCardProps) {
       style={{
         background: bg,
         color: fg,
-        border: '1.5px solid var(--tbl-ink)',
+        border: '1.5px solid var(--tbl-rule)',
         padding: '14px 18px',
         display: 'grid',
         gridTemplateColumns: '1fr auto 1fr',
@@ -355,7 +355,7 @@ export function ScheduleClient({ schedule, currentWeek, scores, playoffRounds = 
           <div
             style={{
               padding: 24,
-              border: '1.5px solid var(--tbl-ink)',
+              border: '1.5px solid var(--tbl-rule)',
               background: 'var(--tbl-paper)',
               fontFamily: 'var(--tbl-font-mono)',
               fontSize: 12,
@@ -391,7 +391,7 @@ export function ScheduleClient({ schedule, currentWeek, scores, playoffRounds = 
                     alignItems: 'baseline',
                     gap: 14,
                     marginBottom: 10,
-                    borderBottom: '1.5px solid var(--tbl-ink)',
+                    borderBottom: '1.5px solid var(--tbl-rule)',
                     paddingBottom: 6,
                     flexWrap: 'wrap',
                   }}

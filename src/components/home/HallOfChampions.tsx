@@ -53,7 +53,7 @@ export function HallOfChampions({ awards, fighterSlugs, limit = 5 }: Props) {
         <Link
           href="/awards"
           style={{
-            fontFamily: 'IBM Plex Mono, monospace',
+            fontFamily: 'var(--tbl-font-mono)',
             fontSize: 11,
             color: 'var(--accent)',
             letterSpacing: '0.04em',
