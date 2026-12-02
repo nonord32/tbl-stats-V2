@@ -100,7 +100,7 @@ export function ReelPlayer(props: {
         <header style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'end', justifyContent: 'space-between', margin: '16px 0 20px', borderLeft: `6px solid ${color}`, paddingLeft: 14 }}>
           <div>
             <h1 style={{ margin: 0, fontSize: 'clamp(32px,6vw,52px)', lineHeight: 1.05, letterSpacing: '-.02em' }}>{name}</h1>
-            <p style={{ margin: '6px 0 0', color: '#c9c9d4' }}>{team} · {weightClass} · Season 4 highlights</p>
+            <p style={{ margin: '6px 0 0', color: '#c9c9d4' }}>{team} · {weightClass} · Season 4 regular season highlights</p>
           </div>
           <dl style={{ display: 'flex', flexWrap: 'wrap', gap: 20, margin: 0 }}>
             {stats.map((s) => (

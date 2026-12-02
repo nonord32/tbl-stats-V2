@@ -3,7 +3,7 @@
 // Hidden (noindex, not linked anywhere) until TBL approves clip use.
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllData, getFighterBySlug } from '@/lib/data';
+import { calcFighterStreak, getAllData, getFighterBySlug } from '@/lib/data';
 import { getReel } from '@/lib/reels';
 import { getTeamColorByName } from '@/lib/teams';
 import { ReelPlayer } from './ReelPlayer';
@@ -18,7 +18,10 @@ export const metadata: Metadata = {
 export default async function ReelPage({ params }: { params: { slug: string } }) {
   const result = await getFighterBySlug(params.slug);
   if (!result) notFound();
-  const { fighter, history, streak } = result;
+  const { fighter, regular, history } = result;
+  // Regular season only, like the standings and the public API.
+  const s = regular ?? fighter;
+  const streak = calcFighterStreak(history.filter((h) => h.phase !== 'playoffs'));
   const fighterId = (await getAllData()).fighterIds?.[fighter.slug] ?? null;
   const clips = getReel(fighterId, history);
   if (clips.length === 0) notFound();
@@ -30,9 +33,9 @@ export default async function ReelPage({ params }: { params: { slug: string } })
       color={getTeamColorByName(fighter.team)}
       weightClass={fighter.weightClass}
       stats={[
-        { label: 'Record', value: fighter.record },
-        { label: 'Net points', value: `${fighter.netPts >= 0 ? '+' : ''}${fighter.netPts}` },
-        { label: 'KO/TKO', value: String(fighter.koTko) },
+        { label: 'Record', value: s.record },
+        { label: 'Net points', value: `${s.netPts >= 0 ? '+' : ''}${s.netPts}` },
+        { label: 'KO/TKO', value: String(s.koTko) },
         { label: 'Streak', value: streak || '-' },
       ]}
       clips={clips}
