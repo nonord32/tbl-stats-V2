@@ -15,6 +15,7 @@ import { getGameStartUTC } from '@/lib/gameTime';
 import { getFullTeamName, getTeamColorByName, getTeamSlugByName, getTeamAbbr } from '@/lib/teams';
 import { getChampions, pickFeaturedMatchup } from '@/lib/broadcast';
 import { normalizeAwardName, awardOrderIndex } from '@/lib/awards';
+import { TeamLogo } from '@/components/broadcast/TeamLogo';
 import { Jumbotron, toJumboFighter } from '@/components/broadcast/Jumbotron';
 import { TabbedPanel, type PanelTab } from '@/components/broadcast/TabbedPanel';
 import { GoldChampions } from '@/components/broadcast/GoldChampions';
@@ -51,18 +52,6 @@ const SITE_URL = SEO_SITE_URL;
 const sign = (n: number) => (n > 0 ? `+${n}` : String(n));
 const fmtScore = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
-function TeamCell({ team }: { team: string }) {
-  const slug = getTeamSlugByName(team);
-  return (
-    <>
-      <td className="c" style={{ background: getTeamColorByName(team) || 'var(--tbl-rule)' }} />
-      <td className="l name">
-        {slug ? <Link href={`/teams/${slug}`}>{getFullTeamName(slug)}</Link> : team}
-      </td>
-    </>
-  );
-}
-
 function StandingsHalf({ teams, offset }: { teams: TeamStanding[]; offset: number }) {
   return (
     <table className="bc-table">
@@ -70,6 +59,7 @@ function StandingsHalf({ teams, offset }: { teams: TeamStanding[]; offset: numbe
         <tr>
           <th className="l" />
           <th className="l">#</th>
+          <th className="lg" />
           <th className="l">Team</th>
           <th>Record</th>
           <th className="hide-sm">PF</th>
@@ -85,6 +75,7 @@ function StandingsHalf({ teams, offset }: { teams: TeamStanding[]; offset: numbe
             <tr key={t.slug} className={rank === 8 ? 'cut' : undefined}>
               <td className="c" style={{ background: getTeamColorByName(t.team) || 'var(--tbl-rule)' }} />
               <td className="l k">{rank}</td>
+              <td className="lg"><TeamLogo team={t.team} /></td>
               <td className="l name">
                 <Link href={`/teams/${t.slug}`}>{getFullTeamName(t.slug)}</Link>
               </td>
@@ -118,6 +109,7 @@ function LeaderTable({
         <tr>
           <th className="l" />
           <th className="l">#</th>
+          <th className="lg" />
           <th className="l">Fighter</th>
           <th className="hide-sm">Record</th>
           <th>{label}</th>
@@ -128,6 +120,7 @@ function LeaderTable({
           <tr key={f.slug}>
             <td className="c" style={{ background: getTeamColorByName(f.team) || 'var(--tbl-rule)' }} />
             <td className="l k">{offset + i + 1}</td>
+            <td className="lg"><TeamLogo team={f.team} /></td>
             <td className="l name">
               <Link href={`/fighters/${f.slug}`}>{f.name}</Link>
               <small>
@@ -169,6 +162,7 @@ function ResultsTable({ rows }: { rows: ResultRow[] }) {
       <thead>
         <tr>
           <th className="l">When</th>
+          <th className="lg2" />
           <th className="l">Matchup</th>
           <th>Score</th>
           <th className="hide-sm" />
@@ -184,6 +178,7 @@ function ResultsTable({ rows }: { rows: ResultRow[] }) {
                 {r.label}
                 <small>{r.date}</small>
               </td>
+              <td className="lg2"><TeamLogo team={r.team1} /><TeamLogo team={r.team2} /></td>
               <td className="l name">
                 <span style={{ color: w1 ? '#fff' : 'var(--tbl-ink-soft)' }}>{getFullTeamName(getTeamSlugByName(r.team1)) || r.team1}</span>
                 <small>vs {getFullTeamName(getTeamSlugByName(r.team2)) || r.team2}</small>
@@ -240,6 +235,7 @@ function UpNextTable({ games }: { games: ScheduleEntry[] }) {
       <thead>
         <tr>
           <th className="l">When</th>
+          <th className="lg2" />
           <th className="l">Matchup</th>
           <th className="l hide-sm">Venue</th>
         </tr>
@@ -253,6 +249,7 @@ function UpNextTable({ games }: { games: ScheduleEntry[] }) {
                 {g.date} {g.time}
               </small>
             </td>
+            <td className="lg2"><TeamLogo team={g.team1} /><TeamLogo team={g.team2} /></td>
             <td className="l name">
               {getFullTeamName(getTeamSlugByName(g.team1)) || g.team1}
               <small>vs {getFullTeamName(getTeamSlugByName(g.team2)) || g.team2}</small>

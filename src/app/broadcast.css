@@ -467,3 +467,18 @@ table th { color: var(--tbl-ink-soft); }
 }
 .page-header .subtitle { font-family: var(--tbl-font-body); font-size: 13px; color: var(--tbl-ink-soft); }
 .page-intro { color: var(--tbl-ink-soft); }
+
+/* ─── Team logos ─────────────────────────────────────────────────────────── */
+.bc-logo { display: inline-block; object-fit: contain; vertical-align: middle; flex: none; }
+.bc-table td.lg, .bc-table th.lg { width: 34px; padding-left: 2px; padding-right: 2px; text-align: center; }
+.bc-table td.lg2, .bc-table th.lg2 { width: 62px; padding-left: 2px; padding-right: 4px; white-space: nowrap; }
+.bc-table td.lg2 .bc-logo + .bc-logo { margin-left: 4px; }
+.bc-jumbo__logo { width: 120px; height: 120px; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45)); }
+.bc-jumbo__side--b .bc-jumbo__logo { align-self: flex-end; }
+.bc-gold__cell b .bc-logo { margin-right: 8px; vertical-align: -3px; }
+@media (max-width: 720px) {
+  .bc-jumbo__logo { width: 64px; height: 64px; }
+  .bc-table td.lg2, .bc-table th.lg2 { width: 30px; }
+  .bc-table td.lg2 .bc-logo { width: 20px; height: 20px; display: block; }
+  .bc-table td.lg2 .bc-logo + .bc-logo { margin: 4px 0 0; }
+}

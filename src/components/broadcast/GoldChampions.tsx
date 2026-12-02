@@ -1,6 +1,7 @@
 // The gold "every champion" bar: one cell per season with the MegaBrawl
 // champion and that season's MVP. Closes the home page; links to /awards.
 import Link from 'next/link';
+import { TeamLogo } from './TeamLogo';
 import type { Champion } from '@/lib/broadcast';
 
 export function GoldChampions({ champions }: { champions: Champion[] }) {
@@ -15,7 +16,7 @@ export function GoldChampions({ champions }: { champions: Champion[] }) {
           <small>
             Season {c.season}, {c.final}
           </small>
-          <b>{c.team}</b>
+          <b><TeamLogo team={c.team} size={22} />{c.team}</b>
           <span>{c.mvp ? `MVP ${c.mvp}` : c.awardsPending ? 'Awards to be announced' : `${c.year}`}</span>
         </span>
       ))}

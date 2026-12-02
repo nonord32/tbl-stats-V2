@@ -3,6 +3,7 @@
 // scoreboard numbers and a few smaller rows underneath. Used on the home page
 // and the Compare page. Win rate is deliberately not shown.
 import Link from 'next/link';
+import { TeamLogo } from './TeamLogo';
 import type { ReactNode } from 'react';
 import type { FighterStat } from '@/types';
 import { getFullTeamName, getTeamColorByName, getTeamSlugByName } from '@/lib/teams';
@@ -71,6 +72,7 @@ function Side({ f, side }: { f: JumboFighter; side: 'a' | 'b' }) {
           {last}
         </div>
       </div>
+      <TeamLogo team={f.team} size={120} className="bc-jumbo__logo" />
     </Link>
   );
 }
