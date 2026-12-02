@@ -23,9 +23,9 @@ export async function generateMetadata({
   params: { matchIndex: string };
 }): Promise<Metadata> {
   const mi = parseInt(params.matchIndex, 10);
-  if (isNaN(mi)) return { title: 'Match Not Found' };
+  if (isNaN(mi)) return { title: 'Match not found' };
   const result = await getMatchByIndex(mi);
-  if (!result) return { title: 'Match Not Found' };
+  if (!result) return { title: 'Match not found' };
   const { match } = result;
   const t1 = getFullTeamName(toSlug(match.team1));
   const t2 = getFullTeamName(toSlug(match.team2));
@@ -89,7 +89,7 @@ export default async function MatchPage({
   // Full-match video on TBL's YouTube channel (src/data/match-videos-*.json).
   const video = getMatchVideo(mi);
 
-  // Win Probability Added for this match (team-1 perspective, same orientation
+  // Win probability added for this match (team-1 perspective, same orientation
   // as `match`). Keyed by roundId for the per-round column.
   const matchWpa = (await getWpaData()).byMatch.get(mi) ?? null;
   const wpaRounds = new Map(
@@ -325,8 +325,8 @@ export default async function MatchPage({
               }}
             >
               {getFullTeamName(toSlug(comeback.winnerTeam))} fell to{' '}
-              {(comeback.comebackLow * 100).toFixed(1)}%, down{' '}
-              {Math.abs(comeback.deficitAtLow)} after round {comeback.lowRound}, and won by{' '}
+              {(comeback.comebackLow * 100).toFixed(1)}%. They were down{' '}
+              {Math.abs(comeback.deficitAtLow)} after round {comeback.lowRound} and won by{' '}
               {comeback.finalMargin}
             </div>
           </div>
@@ -922,7 +922,7 @@ export default async function MatchPage({
                               ) : w.isDq ? (
                                 <span
                                   style={{ color: 'var(--tbl-ink-mute)', fontSize: 11 }}
-                                  title="Disqualification, the swing counts on the scoreboard but is credited to neither fighter"
+                                  title="Disqualification: the swing counts on the scoreboard but is credited to neither fighter"
                                 >
                                   {`${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(3)}`}
                                   <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
@@ -958,7 +958,7 @@ export default async function MatchPage({
                               title={
                                 w == null
                                   ? undefined
-                                  : `Leverage Index, how much was at stake before this round (1.00 = average)`
+                                  : `Leverage Index: how much was at stake before this round (1.00 = average)`
                               }
                             >
                               {w == null ? '—' : w.li.toFixed(2)}
@@ -1128,7 +1128,7 @@ export default async function MatchPage({
                           fontFamily: 'var(--tbl-font-serif)',
                         }}
                       >
-                       ,
+                       -
                       </span>
                       <span style={win2 ? winBox : win1 ? loseBox : neutralBox}>
                         {row.score2.toFixed(1)}
@@ -1224,7 +1224,7 @@ export default async function MatchPage({
                       fontSize: 18,
                     }}
                   >
-                   ,
+                   -
                   </div>
                   <div
                     style={{
@@ -1263,7 +1263,7 @@ export default async function MatchPage({
       {/* Highlights */}
       {highlights.length > 0 && (
         <div style={{ padding: '0 32px 36px' }}>
-          <HighlightsSection highlights={highlights} title="Match Highlights" />
+          <HighlightsSection highlights={highlights} title="Match highlights" />
         </div>
       )}
 

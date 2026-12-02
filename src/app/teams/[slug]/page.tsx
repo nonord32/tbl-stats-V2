@@ -36,7 +36,7 @@ export async function generateMetadata({
   // getAllData is React-cached, so this shares the fetch with the page render.
   const data = await getAllData();
   const team = data.teams.find((t) => t.slug === params.slug);
-  if (!team) return { title: 'Team Not Found' };
+  if (!team) return { title: 'Team not found' };
   // "Standing" = the team's 1-based rank in the resolved league standings.
   const ordered = sortStandings(data.teams, data.teamMatches);
   const rank = ordered.findIndex((t) => t.slug === params.slug) + 1;
@@ -176,7 +176,7 @@ export default async function TeamPage({
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'TBL Stats', item: BASE },
-          { '@type': 'ListItem', position: 2, name: 'Team Standings', item: `${BASE}/teams` },
+          { '@type': 'ListItem', position: 2, name: 'Team standings', item: `${BASE}/teams` },
           { '@type': 'ListItem', position: 3, name: team.team, item: `${BASE}/teams/${team.slug}` },
         ],
       },
@@ -446,7 +446,7 @@ export default async function TeamPage({
         }}
       >
         <Link href="/teams" style={{ color: 'var(--tbl-ink-soft)', textDecoration: 'none' }}>
-          ← Back to Team Standings
+          ← Back to Team standings
         </Link>
       </div>
     </>

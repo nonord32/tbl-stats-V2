@@ -24,23 +24,23 @@ import { GlossarySection, TERMS } from './sections/GlossarySection';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'How the Stats Work: Every TBL Stat Explained',
+  title: 'How the stats work: every TBL stat explained',
   description:
-    'Plain-English definitions of every stat on TBL Stats, then how each one actually works: Win Probability Added, Stakes and Timing, Comebacks, Adjusted NPPR, Strength of Schedule and WAR.',
+    'Plain-English definitions of every stat on TBL Stats, then how each one actually works: Win probability added, Stakes and Timing, Comebacks, Adjusted NPPR, Strength of Schedule and WAR.',
   openGraph: {
     url: 'https://www.tblstats.com/stats',
-    title: 'How the Stats Work | TBL Stats',
+    title: 'How the stats work | TBL Stats',
     description: 'Every TBL stat, defined in plain English, then explained properly.',
   },
 };
 
 const JUMP: { id: string; label: string }[] = [
-  { id: 'wpa', label: 'Win Probability' },
-  { id: 'leverage', label: 'Stakes & Timing' },
+  { id: 'wpa', label: 'Win probability' },
+  { id: 'leverage', label: 'Stakes and timing' },
   { id: 'comebacks', label: 'Comebacks' },
-  { id: 'ratings', label: 'Adjusted Ratings' },
+  { id: 'ratings', label: 'Adjusted ratings' },
   { id: 'war', label: 'WAR' },
-  { id: 'glossary', label: 'Full Glossary' },
+  { id: 'glossary', label: 'Full glossary' },
 ];
 
 export default function StatsPage() {

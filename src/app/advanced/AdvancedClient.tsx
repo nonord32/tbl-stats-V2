@@ -26,14 +26,14 @@ const BLURBS: Record<View, React.ReactNode> = {
   rounds: (
     <>
       The rounds where the most was on the line. Every round of the season, ranked by how much was
-      riding on it before the bell, 1.00 is an ordinary round, and 6.63 is as big as it gets: a
+      riding on it before the bell. 1.00 is an ordinary round, and 6.63 is as big as it gets: a
       tied match with one round to go.
     </>
   ),
   fighters: (
     <>
       Every fighter, ranked by whichever stat you pick. Some of these split by phase and some are
-      whole-season only, the filters change to match.
+      whole-season only; the filters change to match.
     </>
   ),
   matches: (

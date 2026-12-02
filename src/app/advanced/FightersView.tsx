@@ -24,11 +24,11 @@ import type { AdvancedMeta, FighterRow, Phase, PhaseStats, StatSet } from './typ
 const ALL = '__all__';
 
 const STAT_LABELS: Record<StatSet, string> = {
-  wpa: 'Win Probability Added',
-  leverage: 'Stakes & Timing',
+  wpa: 'Win probability added',
+  leverage: 'Stakes and timing',
   ratings: 'Adjusted NPPR',
   schedule: 'Schedule',
-  war: 'Wins Above Replacement',
+  war: 'Wins above replacement',
 };
 const STAT_ORDER: StatSet[] = ['wpa', 'leverage', 'ratings', 'schedule', 'war'];
 
@@ -173,7 +173,7 @@ export function FightersView({
       {
         key: 'wpa',
         label: 'WPA',
-        title: 'How much their rounds moved the team’s chance of winning, in wins',
+        title: 'How much their rounds moved the team\'s chance of winning, in wins',
         sortable: true,
         value: (r) => p(r).wpa,
         render: (r) => <Num v={signed(p(r).wpa)} color={tone(p(r).wpa)} bold />,
@@ -207,7 +207,7 @@ export function FightersView({
       {
         key: 'avgLi',
         label: 'Stakes',
-        title: 'How big their rounds were, 1.00× is an ordinary round. Usage, not performance.',
+        title: 'How big their rounds were (1.00× is an ordinary round). This measures usage. It says nothing about performance.',
         sortable: true,
         value: (r) => p(r).avgLi,
         render: (r) =>
@@ -286,7 +286,7 @@ export function FightersView({
           <span
             style={{ color: r.uncertain ? 'var(--tbl-accent)' : 'var(--tbl-ink-mute)' }}
             title={
-              r.uncertain ? `Moves more than ${meta.flagBootSd.toFixed(2)}, treat as soft` : undefined
+              r.uncertain ? `Moves more than ${meta.flagBootSd.toFixed(2)}, so treat it as soft` : undefined
             }
           >
             {r.bootSd.toFixed(2)}
@@ -364,7 +364,7 @@ export function FightersView({
             : stat === 'schedule'
             ? 'Click Schedule twice for the easiest schedules'
             : !phaseAware
-            ? 'Whole season, this stat has no phase split'
+            ? 'Whole season (this stat has no phase split)'
             : 'Click any column to sort'
         }
       >
@@ -393,7 +393,7 @@ export function FightersView({
           onChange={setDivision}
           ariaLabel="Filter by weight class"
           options={[
-            { value: ALL, label: 'Pound for Pound' },
+            { value: ALL, label: 'Pound for pound' },
             ...divisionCounts.map(([wc, n]) => ({ value: wc, label: `${wc} (${n})` })),
           ]}
         />

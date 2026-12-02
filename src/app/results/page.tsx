@@ -7,7 +7,7 @@ import { ResultsClient } from './ResultsClient';
 import { tblLeagueLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Match Results',
+  title: 'Match results',
   description:
     'All Team Boxing League match results. Team scores, winners, and round-by-round box scores for every TBL event.',
   openGraph: {
@@ -79,11 +79,11 @@ export default async function ResultsPage() {
         <main>
           <div className="page container" style={{ maxWidth: 560 }}>
             <div className="page-header">
-              <h1>Match Results</h1>
+              <h1>Match results</h1>
             </div>
             <DataUnavailable
               title="Results are temporarily unavailable"
-              description="Match data couldn’t be loaded from the source. Try again in a minute."
+              description="Match data couldn&apos;t be loaded from the source. Try again in a minute."
             />
           </div>
         </main>

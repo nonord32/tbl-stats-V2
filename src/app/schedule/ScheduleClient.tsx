@@ -345,7 +345,7 @@ export function ScheduleClient({ schedule, currentWeek, scores, playoffRounds = 
   return (
     <>
       <PageHeader
-        eyebrow="Fight Card"
+        eyebrow="Fight card"
         title="Schedule"
         subtitle={`${weekFilter === 'All' ? 'All Weeks' : weekHeading(parseInt(weekFilter, 10))} · ${clubFilter === 'All' ? 'All Clubs' : clubFilter}`}
         right={filterSlot}

@@ -10,7 +10,7 @@ interface Props {
 
 export function DataUnavailable({
   title = 'Data temporarily unavailable',
-  description = 'We couldn’t load this from the source. Try refreshing in a minute.',
+  description = 'We couldn\'t load this from the source. Try refreshing in a minute.',
 }: Props) {
   return (
     <div

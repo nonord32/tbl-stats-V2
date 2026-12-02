@@ -474,36 +474,36 @@ export function FighterHero({
             <summary className="gz-sheet-exp__head">What do these mean?</summary>
             <div className="gz-sheet-exp__body">
               <p>
-                <b>Strength of Schedule</b> is how good this fighter&apos;s opponents were, not
-                counting the rounds they fought against them. <b>Adjusted NP/R</b> is net points
-                per round once you account for who they fought
+                Strength of schedule is how good this fighter&apos;s opponents were, not
+                counting the rounds they fought against them. Adjusted NP/R is net points
+                per round once you account for who they fought.
                 {rating ? (
                   <>
-                   , theirs lands between {signed3(rating.lo)} and {signed3(rating.hi)} when we
-                    rebuild the season
-                    {rating.uncertain ? ', a wide range, so treat it as soft' : ''}. Gaps under
-                    0.20 do not mean anything
+                    {' '}When we rebuild the season, theirs lands between {signed3(rating.lo)} and{' '}
+                    {signed3(rating.hi)}
+                    {rating.uncertain ? ', which is a wide range, so treat it as soft' : ''}. Gaps under
+                    0.20 don&apos;t mean anything.
                   </>
                 ) : null}
-                . Both cover the whole season and do not change with the view toggle above.{' '}
+                {' '}Both cover the whole season and do not change with the view toggle above.{' '}
                 <Link href="/stats#ratings">How it works →</Link>
                 {'  ·  '}
                 <Link href="/advanced?view=fighters&stat=ratings">Leaderboard →</Link>
               </p>
               <p>
-                <b>WAR</b> is the wins this fighter added over an easily replaced one.{' '}
-                <b>Win Probability Added</b> is how much their rounds actually moved the team&apos;s chance of
-                winning. <b>Stakes Faced</b> is how big the moments were that they were put in,
-                not how they did in them; 1.00× is an ordinary round.{' '}
-                <b>Timing</b> is the part of their WPA that came from <i>when</i> those
+                WAR is the wins this fighter added over an easily replaced one.{' '}
+                Win probability added is how much their rounds actually moved the team&apos;s chance of
+                winning. Stakes Faced is how big the moments were that they were put in
+                (it says nothing about how they did); 1.00× is an ordinary round.{' '}
+                Timing is the part of their WPA that came from <i>when</i> those
                 results landed.
                 {activeWpa && activeWpa.liRounds > 0 ? (
                   <>
                     {' '}
                     Here: their rounds moved {fullTeamName}&apos;s chances by{' '}
-                    <b>{signed2(activeWpa.total)} wins</b>; the same wins and losses at average
-                    stakes would have been worth <b>{signed2(activeWpa.cnWpa)}</b>; timing added{' '}
-                    <b>{signed2(activeWpa.clutch)}</b>.
+                    {signed2(activeWpa.total)} wins; the same wins and losses at average
+                    stakes would have been worth {signed2(activeWpa.cnWpa)}; timing added{' '}
+                    {signed2(activeWpa.clutch)}.
                   </>
                 ) : null}{' '}
                 Disqualifications count toward neither Stakes Faced nor Timing.{' '}
@@ -511,7 +511,7 @@ export function FighterHero({
                 {'  ·  '}
                 <Link href="/stats#wpa">WPA →</Link>
                 {'  ·  '}
-                <Link href="/stats#leverage">Stakes &amp; Timing →</Link>
+                <Link href="/stats#leverage">Stakes and timing →</Link>
               </p>
             </div>
           </details>

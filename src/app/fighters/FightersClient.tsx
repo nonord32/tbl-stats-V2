@@ -353,8 +353,8 @@ export function FightersClient({ fighters, fightersByPhase, fighterHistory, sche
   return (
     <>
       <PageHeader
-        eyebrow="Individual Rankings · 2026 TBL Season"
-        title="Fighter Stats"
+        eyebrow="Individual rankings · 2026 TBL season"
+        title="Fighter stats"
         subtitle={formattedUpdate ? `Updated ${formattedUpdate}` : undefined}
       />
 

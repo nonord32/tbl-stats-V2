@@ -36,10 +36,10 @@ export async function RatingsSection() {
   const largest = [...divisionsWithField].sort((a, b) => b.qualified - a.qualified)[0];
 
   return (
-    <StatSection id="ratings" title="Adjusted NPPR &amp; Schedule" standfirst="Beating the best fighter in the league is harder than beating the worst. These two stats are the only ones here that know the difference.">
+    <StatSection id="ratings" title="Adjusted NPPR and schedule strength" standfirst="Beating the best fighter in the league is harder than beating the worst. These two stats are the only ones here that know the difference.">
 
       <div style={{ maxWidth: 720 }}>
-        <Block title="The Problem">
+        <Block title="The problem">
           <p style={prose}>
             Beating the best fighter in the league is harder than beating the worst. Every other
             stat on this site scores them the same.
@@ -51,8 +51,8 @@ export async function RatingsSection() {
           </p>
           <p style={prose}>
             These two stats fix that from opposite ends.{' '}
-            <strong>Strength of Schedule</strong> tells you who a fighter had to face.{' '}
-            <strong>Adjusted NPPR</strong> re-scores the fighter with that already taken into
+            Strength of Schedule tells you who a fighter had to face.{' '}
+            Adjusted NPPR re-scores the fighter with that already taken into
             account.
           </p>
           <p style={proseSmall}>
@@ -64,7 +64,7 @@ export async function RatingsSection() {
           </p>
         </Block>
 
-        <Block title="Strength of Schedule: Who You Fought">
+        <Block title="Strength of schedule: who you fought">
           <p style={prose}>
             Take everyone a fighter faced. Average how good they were, using their net points per
             round. That is the fighter&apos;s Strength of Schedule.
@@ -75,16 +75,16 @@ export async function RatingsSection() {
           </p>
           {summary.toughest && summary.easiest && (
             <p style={prose}>
-              This season the hardest schedule went to <strong>{summary.toughest.name}</strong> at{' '}
+              This season the hardest schedule went to {summary.toughest.name} at{' '}
               {signed(summary.toughest.sos)}. The easiest went to{' '}
-              <strong>{summary.easiest.name}</strong> at {signed(summary.easiest.sos)}. That is a
+              {summary.easiest.name} at {signed(summary.easiest.sos)}. That is a
               gap of {(summary.toughest.sos - summary.easiest.sos).toFixed(2)} points a round
               between two fighters in the same league.
             </p>
           )}
         </Block>
 
-        <Block title="Why We Throw Out Your Own Rounds">
+        <Block title="Why we throw out your own rounds">
           <p style={prose}>
             This is the part that makes the number trustworthy, so it is worth spelling out.
           </p>
@@ -96,11 +96,11 @@ export async function RatingsSection() {
           </p>
           <p style={prose}>
             So before we measure how good your opponent was, we throw out{' '}
-            <strong>every round they fought against you</strong>. We only look at how they did
+            every round they fought against you. We only look at how they did
             against everybody else.
           </p>
           <p style={prose}>
-            This matters more in TBL than in most leagues. About half of all match-ups repeat inside
+            This is a bigger deal in TBL than in most leagues. About half of all match-ups repeat inside
             the same match, so a big chunk of your opponent&apos;s season is rounds against you.
           </p>
           <p style={prose}>
@@ -126,7 +126,7 @@ export async function RatingsSection() {
                 </tr>
                 <tr>
                   <td style={{ ...monoTd, textAlign: 'left' }}>
-                    <strong>Throw out every shared round</strong>
+                    Throw out every shared round
                   </td>
                   <td style={{ ...monoTd, fontWeight: 700, color: 'var(--tbl-green)' }}>
                     {summary.corrNpprSos >= 0 ? '+' : '−'}
@@ -142,7 +142,7 @@ export async function RatingsSection() {
           </p>
         </Block>
 
-        <Block title="Adjusted NPPR: Rating Everyone At Once">
+        <Block title="Adjusted NPPR: rating everyone at once">
           <p style={prose}>
             Adjusted NPPR takes a different route. Instead of scoring fighters and then patching the
             result, it works out everybody&apos;s rating together.
@@ -160,7 +160,7 @@ export async function RatingsSection() {
           </p>
           {mover && (
             <p style={prose}>
-              <strong>{mover.name}</strong> is the clearest example. His raw net points per round is{' '}
+              {mover.name} is the clearest example. His raw net points per round is{' '}
               {signed(mover.nppr)}, which reads like a losing fighter. Account for who he was in
               there with and he sits at {signed(mover.anppr)}, right around league average. The box
               score was describing his schedule, not him.
@@ -168,7 +168,7 @@ export async function RatingsSection() {
           )}
         </Block>
 
-        <Block title="How Sure Are We?">
+        <Block title="How sure are we?">
           <p style={prose}>
             Most sites give you a rating and let you assume it is exact. Here is how solid ours
             actually is.
@@ -181,30 +181,30 @@ export async function RatingsSection() {
           </p>
           <p style={prose}>
             So there is roughly {summary.signalToNoise.toFixed(1)} times as much real signal as
-            wobble. That is genuinely useful, but it is not precise, and we would rather say so.
+            wobble. That is useful. It is not precise, though, and we would rather say so.
           </p>
           <p style={prose}>
             The rule that follows:{' '}
-            <strong>
+            
               gaps smaller than about {RATINGS_MODEL.meaningfulDiff.toFixed(2)} do not mean anything
-            </strong>
+            
             . A fighter three spots up the leaderboard is often not actually better. Every rating on
             the site comes with a range; where two fighters&apos; ranges overlap, treat them as tied.
           </p>
           <p style={proseSmall}>
             On the leaderboard, a ⚠ marks any fighter whose rating wobbles more than{' '}
-            {RATINGS_MODEL.flagBootSd.toFixed(2)}, those are the softest numbers on the page.
+            {RATINGS_MODEL.flagBootSd.toFixed(2)}. Those are the softest numbers on the page.
           </p>
         </Block>
 
-        <Block title="Comparing Across Weight Classes">
+        <Block title="Comparing across weight classes">
           <p style={prose}>
             We publish a pound-for-pound list as well as one per division. That sounds like the
             shakier of the two, and we expected it to be. It is not.
           </p>
           <p style={prose}>
             Comparing across weight classes leans on the fighters who changed class during the
-            season, they are what ties the divisions to a common scale. When we rebuilt the ratings
+            season; they are what ties the divisions to a common scale. When we rebuilt the ratings
             over and over, though, the pound-for-pound order held up{' '}
             <em>better</em> than the within-division order: {summary.rankStabilityCross.toFixed(2)}{' '}
             against {summary.rankStabilityWithin.toFixed(2)}, where 1.00 means it never moved.
@@ -214,14 +214,14 @@ export async function RatingsSection() {
             less to flip two of them.
           </p>
           <p style={prose}>
-            <strong>One warning we are not going to bury.</strong> Rebuilding the season over and
+            One warning we are not going to bury. Rebuilding the season over and
             over catches random luck. It does not catch a whole division being mis-set. If fighters
             who move up in weight tend to be the better ones, an entire division could sit too high
             or too low and none of our checks would notice. One season of data cannot settle that.
           </p>
           {smallest && largest && smallest.weightClass !== largest.weightClass && (
             <p style={prose}>
-              Field size matters too, which is why the division menu shows how many fighters
+              Field size counts too, which is why the division menu shows how many fighters
               qualified. {largest.weightClass} has {largest.qualified}. {smallest.weightClass} has{' '}
               {smallest.qualified}. Leading a field of {smallest.qualified} should be read as
               exactly that.
@@ -229,10 +229,10 @@ export async function RatingsSection() {
           )}
         </Block>
 
-        <Block title="What These Stats Do Not Do">
+        <Block title="What these stats can't tell you">
           <ul style={{ ...prose, paddingLeft: 22 }}>
             <li style={{ marginBottom: 8 }}>
-              <strong>They ignore when a round happened.</strong> A round won with the match on the
+              They ignore when a round happened. A round won with the match on the
               line counts the same as one won in a blowout. That is what{' '}
               <Link href="/stats#leverage" style={{ color: 'var(--tbl-accent)' }}>
                 Stakes and Timing
@@ -240,17 +240,17 @@ export async function RatingsSection() {
               are for.
             </li>
             <li style={{ marginBottom: 8 }}>
-              <strong>They pull thin records toward the middle on purpose.</strong> A fighter with
+              They pull thin records toward the middle on purpose. A fighter with
               11 rounds will read closer to average than their raw numbers suggest. With that little
               evidence, we would rather under-claim than over-claim.
             </li>
             <li style={{ marginBottom: 8 }}>
-              <strong>A hard schedule is not an achievement.</strong> Strength of Schedule describes
+              A hard schedule is not an achievement. Strength of Schedule describes
               what happened to a fighter, not how good they are. Mostly it is just who the fixture
               list put in front of them.
             </li>
             <li style={{ marginBottom: 8 }}>
-              <strong>This season only.</strong> Nothing carries over from any other year.
+              This season only. Nothing carries over from any other year.
             </li>
           </ul>
         </Block>
@@ -258,7 +258,7 @@ export async function RatingsSection() {
 
       <TechDetails>
           <p style={proseSmall}>
-            <strong>Strength of Schedule.</strong> For fighter A, over each opponent X faced k
+            Strength of Schedule. For fighter A, over each opponent X faced k
             times:
             <br />
             <code>
@@ -273,52 +273,52 @@ export async function RatingsSection() {
             so the stat is defined against the NPPR readers actually see.
           </p>
           <p style={proseSmall}>
-            <strong>Adjusted NPPR.</strong> Ridge regression over every round with both fighters
+            Adjusted NPPR. Ridge regression over every round with both fighters
             identified:
             <br />
             <code>net points in the round = (fighter&apos;s rating) − (opponent&apos;s rating) + error</code>
             <br />
-            <code>theta = solve(XᵀX + λI, Xᵀy)</code> with <strong>λ = {RATINGS_MODEL.lambda}</strong>.
-            X carries one row per round, not one per fighter-round; duplicating each round from
+            <code>theta = solve(XᵀX + λI, Xᵀy)</code> with λ = {RATINGS_MODEL.lambda}.
+            X carries one row per round (one per fighter-round would be wrong); duplicating each round from
             both perspectives would double-count every observation and push the penalty tuning to a
-            degenerate value, with +1 in the fighter&apos;s column, −1 in the opponent&apos;s, and
+            degenerate value: +1 in the fighter&apos;s column, −1 in the opponent&apos;s, and
             y the margin from the first fighter&apos;s side. Row orientation is irrelevant: flipping
             a row negates both the ±1 pattern and y, leaving XᵀX and Xᵀy unchanged.
           </p>
           <p style={proseSmall}>
-            <strong>On λ = {RATINGS_MODEL.lambda}.</strong> {RATINGS_MODEL.lambdaNote}
+            On λ = {RATINGS_MODEL.lambda}. {RATINGS_MODEL.lambdaNote}
           </p>
           <p style={proseSmall}>
-            <strong>Solver.</strong> XᵀX + λI is a graph Laplacian plus λI, sparse, and strictly
+            Solver. XᵀX + λI is a graph Laplacian plus λI. It is sparse and strictly
             positive definite for λ &gt; 0. It is solved by conjugate gradient without ever forming
             the matrix: each product costs one pass over the round list. The point solve converged
             in {season.validation.solveIterations} iterations this season. A dense Cholesky
             factorization is kept as an independent cross-check in the unit tests.
           </p>
           <p style={proseSmall}>
-            <strong>Uncertainty.</strong> {RATINGS_MODEL.bootstrapSamples} refits, resampling rounds
+            Uncertainty. {RATINGS_MODEL.bootstrapSamples} refits, resampling rounds
             with replacement, reported as a standard deviation and a{' '}
             {Math.round((RATINGS_MODEL.intervalHigh - RATINGS_MODEL.intervalLow) * 100)}% interval.
-            The resampler is seeded ({RATINGS_MODEL.bootstrapSeed}), ratings are recomputed on
+            The resampler is seeded ({RATINGS_MODEL.bootstrapSeed}), so ratings are recomputed on
             every cache revalidation, and an unseeded bootstrap would make every published interval
             flicker between page loads. Rank stability is the mean Spearman correlation between the
             point-estimate ranking and each refit&apos;s ranking; the within-division figure averages
             over divisions with at least five qualified fighters.
           </p>
           <p style={proseSmall}>
-            <strong>Round universe.</strong> {RATINGS_MODEL.roundUniverseNote} This season:{' '}
+            Round universe. {RATINGS_MODEL.roundUniverseNote} This season:{' '}
             {summary.pairedRounds.toLocaleString()} paired rounds across {summary.fighters} fighters,{' '}
             {summary.qualifiedFighters} of them qualified at {RATINGS_MODEL.minRounds}+ rounds.
           </p>
           <p style={proseSmall}>
-            <strong>Why SOS is not aNPPR − NPPR.</strong> {RATINGS_MODEL.sosIndependenceNote}
+            Why SOS is not aNPPR − NPPR. {RATINGS_MODEL.sosIndependenceNote}
           </p>
           <p style={proseSmall}>
-            <strong>Validation.</strong> The pure functions are unit-tested against synthetic
+            Validation. The pure functions are unit-tested against synthetic
             leagues (CG against Cholesky, orientation invariance, shrinkage ordering, the
-            head-to-head exclusion firing, bootstrap determinism). The season figures, every
+            head-to-head exclusion firing, bootstrap determinism). The season figures (every
             reference fighter&apos;s SOS and aNPPR, the correlation bound above, the paired-round
-            count, are asserted against live data by the admin validation route. Point estimates
+            count) are asserted against live data by the admin validation route. Point estimates
             are exactly reproducible; bootstrap spreads are stochastic and checked as ranges.
           </p>
       </TechDetails>

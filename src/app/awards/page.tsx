@@ -15,12 +15,12 @@ import { getChampions } from '@/lib/broadcast';
 import { PageHeader } from '@/components/chrome/PageHeader';
 
 export const metadata: Metadata = {
-  title: 'Champions and Awards',
+  title: 'Champions and awards',
   description:
     'Every Team Boxing League champion and season award winner (MVP, Rookie of the Year, Most Entertaining, Fight of the Year) across TBL history.',
   openGraph: {
     url: 'https://www.tblstats.com/awards',
-    title: 'TBL Awards: Season MVPs & Champions',
+    title: 'TBL champions and season awards',
     description:
       'TBL season awards and historical winners, including MVP and category honors.',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],

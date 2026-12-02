@@ -1,38 +1,43 @@
 // src/components/chrome/GazetteFooter.tsx
 // The footer is the site index. It carries the pages the top nav has no room
-// for — every advanced stat and its explainer — so they are one click from
+// for (every advanced stat and its explainer) so they are one click from
 // anywhere on any device. Before this they were reachable only from a single
 // card grid on the homepage.
 import Link from 'next/link';
 
 const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] = [
   {
-    heading: 'The League',
+    heading: 'The league',
     links: [
       { label: 'Fighters', href: '/fighters' },
-      { label: 'Compare Fighters', href: '/compare' },
+      { label: 'Compare fighters', href: '/compare' },
       { label: 'Standings', href: '/teams' },
       { label: 'Schedule', href: '/schedule' },
       { label: 'Results', href: '/results' },
       { label: 'Playoffs', href: '/playoffs' },
-      { label: 'Champions & Awards', href: '/awards' },
+      { label: 'Champions', href: '/awards' },
     ],
   },
   {
-    heading: 'Advanced Stats',
+    heading: 'Advanced stats',
     links: [
-      { label: 'Biggest Rounds', href: '/advanced?view=rounds' },
-      { label: 'Fighter Leaderboard', href: '/advanced?view=fighters' },
-      { label: 'Biggest Comebacks', href: '/advanced?view=matches' },
+      { label: 'Biggest rounds', href: '/advanced?view=rounds' },
+      { label: 'Fighter rankings', href: '/advanced?view=fighters' },
+      { label: 'Biggest comebacks', href: '/advanced?view=matches' },
     ],
   },
   {
     heading: 'Reference',
     links: [
-      { label: 'How the Stats Work', href: '/stats' },
-      { label: 'Every Stat Defined', href: '/stats#glossary' },
-      { label: 'Free Stats API', href: '/developers' },
-      { label: 'Bracket Challenge', href: '/bracket' },
+      { label: 'How the stats work', href: '/stats' },
+      { label: 'Every stat defined', href: '/stats#glossary' },
+      { label: 'Free stats API', href: '/developers' },
+    ],
+  },
+  {
+    heading: 'Play',
+    links: [
+      { label: 'Bracket challenge', href: '/bracket' },
       { label: 'Leaderboard', href: '/leaderboard' },
     ],
   },

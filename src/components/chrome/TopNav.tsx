@@ -11,8 +11,6 @@ export const NAV_LINKS: { label: string; href: string }[] = [
   { label: 'Playoffs', href: '/playoffs' },
   { label: 'Schedule', href: '/schedule' },
   { label: 'Champions', href: '/awards' },
-  { label: 'Bracket', href: '/bracket' },
-  { label: 'Leaderboard', href: '/leaderboard' },
 ];
 
 // Matches a nav link if the current path equals or starts with the link's href.

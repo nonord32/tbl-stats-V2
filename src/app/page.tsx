@@ -22,18 +22,18 @@ import type { FighterStat, ScheduleEntry, TeamStanding, AwardEntry } from '@/typ
 import { tblLeagueLd, SITE_URL as SEO_SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'TBL Stats | Every Round. Every Fighter. Every Team.' },
+  title: { absolute: 'TBL Stats | Team Boxing League stats, standings and results' },
   description:
     'Independent stats, standings, and fight results for Team Boxing League. Track fighter performance, team trends, and match outcomes all season long.',
   openGraph: {
     url: 'https://www.tblstats.com',
-    title: 'TBL Stats | Every Round. Every Fighter. Every Team.',
+    title: 'TBL Stats | Team Boxing League stats, standings and results',
     description: 'Independent stats, standings, and fight results for Team Boxing League.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'TBL Stats' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TBL Stats | Every Round. Every Fighter. Every Team.',
+    title: 'TBL Stats | Team Boxing League stats, standings and results',
     description: 'Independent stats, standings, and fight results for Team Boxing League.',
     images: ['/og-image.png'],
   },
@@ -420,11 +420,9 @@ export default async function HomePage() {
               <div className="bc-pick">
                 <span>
                   {a.name}
-                  {a.id ? ` #${a.id}` : ''}
                 </span>
                 <span>
                   {b.name}
-                  {b.id ? ` #${b.id}` : ''}
                 </span>
                 <Link className="bc-pick__go" href={`/compare?a=${a.slug}&b=${b.slug}`}>
                   Compare any two

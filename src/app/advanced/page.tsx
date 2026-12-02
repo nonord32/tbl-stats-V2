@@ -32,12 +32,12 @@ const TOP_ROUNDS = 50;
 const FEATURED_MATCHES = 5;
 
 export const metadata: Metadata = {
-  title: 'Advanced Stats: Biggest Rounds, Fighter Ratings & Comebacks',
+  title: 'Advanced stats: biggest rounds, fighter ratings and comebacks',
   description:
     'The biggest rounds of the TBL season by what was at stake, a sortable fighter leaderboard across every advanced stat, and every comeback win ranked by how close the winner came to losing.',
   openGraph: {
     url: 'https://www.tblstats.com/advanced',
-    title: 'Advanced Stats | TBL Stats',
+    title: 'Advanced stats | TBL Stats',
     description:
       'The rounds where the most was on the line, the fighters who swung the season, and the biggest comebacks.',
   },

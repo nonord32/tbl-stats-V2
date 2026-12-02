@@ -35,7 +35,7 @@ interface Props {
 // Small superscript-style clinch marker shown before a team name.
 function ClinchMark({ mark }: { mark?: 'x' | 'z' }) {
   if (!mark) return null;
-  const label = mark === 'z' ? 'Clinched #1 seed' : 'Clinched playoff berth';
+  const label = mark === 'z' ? 'Clinched the #1 seed' : 'Clinched a playoff spot';
   return (
     <span
       title={label}
@@ -476,7 +476,7 @@ export function TeamsClient({
       {/* Mobile-only Gazette header + card list */}
       <div className="teams-mobile-header">
         <PageHeader
-          eyebrow="The League"
+          eyebrow="The league"
           title="Standings"
           subtitle={`${teams.length} Clubs · Sorted by Wins`}
           right={
@@ -561,7 +561,7 @@ export function TeamsClient({
         })}
         {anyClinch && (
           <div className="teams-mobile-h2h-note">
-            <div><span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched playoff berth · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched #1 seed</div>
+            <div><span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched a playoff spot · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched the #1 seed</div>
           </div>
         )}
         {h2hWinners.size > 0 && (
@@ -580,8 +580,8 @@ export function TeamsClient({
 
       <div className="teams-desktop-only">
         <PageHeader
-          eyebrow="Team Rankings · 2026 TBL Season"
-          title="Team Standings"
+          eyebrow="Team rankings · 2026 TBL season"
+          title="Team standings"
           subtitle={formattedUpdate ? `Updated ${formattedUpdate}` : undefined}
           right={
             <Link href="/playoffs" className="teams-playoffs-link">
@@ -674,9 +674,9 @@ export function TeamsClient({
         </div>
         {anyClinch && (
           <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--tbl-font-mono)' }}>
-            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched playoff berth
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched a playoff spot
             {'  ·  '}
-            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched #1 seed
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched the #1 seed
           </div>
         )}
         {h2hWinners.size > 0 && sortKey === 'record' && (

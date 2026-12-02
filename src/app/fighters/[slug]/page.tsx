@@ -22,7 +22,7 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const result = await getFighterBySlug(params.slug);
-  if (!result) return { title: 'Fighter Not Found' };
+  if (!result) return { title: 'Fighter not found' };
   const { fighter, warRank } = result;
   const tSlug = fighter.team
     .toLowerCase()
@@ -178,7 +178,7 @@ export default async function FighterPage({
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'TBL Stats', item: BASE },
-          { '@type': 'ListItem', position: 2, name: 'Fighter Stats', item: `${BASE}/fighters` },
+          { '@type': 'ListItem', position: 2, name: 'Fighter stats', item: `${BASE}/fighters` },
           { '@type': 'ListItem', position: 3, name: fighter.name, item: `${BASE}/fighters/${fighter.slug}` },
         ],
       },

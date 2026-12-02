@@ -361,9 +361,9 @@ export function BracketClient({ seeds, bracket, entry, open, lockISO, ownerName 
               ? `Viewing @${ownerName}'s locked bracket`
               : open
               ? complete
-                ? 'Bracket complete, you can still edit until it locks'
+                ? 'Bracket complete. You can still edit it until it locks.'
                 : 'Pick every matchup, a champion, and the tiebreaker before it locks'
-              : 'Entries are locked, grading live results'}
+              : 'Entries are locked. Grading live results.'}
           </span>
           <span
             style={{

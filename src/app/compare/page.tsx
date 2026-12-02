@@ -18,7 +18,7 @@ import type { FighterStat, FightHistory } from '@/types';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Compare Fighters',
+  title: 'Compare fighters',
   description:
     'Put any two Team Boxing League fighters side by side: total net points, WAR, record, net points per round and every time they met.',
   alternates: { canonical: '/compare' },
@@ -79,7 +79,7 @@ export default async function ComparePage({
     .map((f) => ({
       slug: f.slug,
       group: wcOf(f),
-      label: `${f.name}${ids[f.slug] ? ` #${ids[f.slug]}` : ''}, ${getFullTeamName(getTeamSlugByName(f.team)) || f.team}`,
+      label: `${f.name}, ${getFullTeamName(getTeamSlugByName(f.team)) || f.team}`,
     }));
 
   if (!fa || !fb) {

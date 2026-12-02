@@ -71,7 +71,6 @@ function Side({ f, side }: { f: JumboFighter; side: 'a' | 'b' }) {
           {last}
         </div>
       </div>
-      {f.id && <div className="bc-jumbo__id">#{f.id}</div>}
     </Link>
   );
 }

@@ -6,7 +6,7 @@ import Link from 'next/link';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'TBL Stats API Terms of Use',
+  title: 'TBL Stats API terms of use',
   description: 'The simple rules for using the free TBL Stats API.',
   alternates: { canonical: 'https://www.tblstats.com/developers/terms' },
 };
@@ -17,7 +17,7 @@ export default function ApiTermsPage() {
       <div className="tbl-eyebrow">Developers</div>
       <div>
         <div>
-          <h1 className="tbl-display" style={{ fontSize: 48, lineHeight: 0.95, margin: '4px 0 8px' }}>API Terms of Use</h1>
+          <h1 className="tbl-display" style={{ fontSize: 48, lineHeight: 0.95, margin: '4px 0 8px' }}>API terms of use</h1>
           <p className="dev-docs-sub">Last updated December 2, 2026</p>
         </div>
       </div>

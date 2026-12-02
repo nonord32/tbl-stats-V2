@@ -102,7 +102,7 @@ export function TechDetails({ children }: { children: React.ReactNode }) {
           borderBottom: '1.5px solid var(--tbl-rule)',
         }}
       >
-        Technical Details: the formal spec
+        Technical details: the formal spec
       </summary>
       <div style={{ paddingTop: 16 }}>{children}</div>
     </details>

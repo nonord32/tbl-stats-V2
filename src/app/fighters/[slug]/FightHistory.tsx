@@ -47,7 +47,7 @@ export function FightHistory({
     playoffBouts.length > 0
       ? [
           { label: 'Postseason', accent: true, bouts: playoffBouts },
-          { label: 'Regular Season', accent: false, bouts: regularBouts },
+          { label: 'Regular season', accent: false, bouts: regularBouts },
         ].filter((g) => g.bouts.length > 0)
       : [{ label: null, accent: false, bouts: history }];
   const summaryText = (bouts: FightHistoryEntry[]): string => {
