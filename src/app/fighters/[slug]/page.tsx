@@ -2,7 +2,7 @@
 // Gazette profile: identity hero (name, team, form, record) over a compact
 // stat sheet, then the fight history.
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getFighterBySlug, getAllData } from '@/lib/data';
 import { getBracketContext } from '@/lib/bracketData';
 import { getWpaData } from '@/lib/wpa';
@@ -54,7 +54,13 @@ export default async function FighterPage({
   params: { slug: string };
 }) {
   const result = await getFighterBySlug(params.slug);
-  if (!result) notFound();
+  if (!result) {
+    // Another spelling of a fighter's name that was seen with their Fighter ID:
+    // send it to the official page so old links keep working.
+    const official = (await getAllData()).fighterAliases?.[params.slug];
+    if (official) redirect(`/fighters/${official}`);
+    notFound();
+  }
 
   const { fighter, regular, playoffs, history, streak, warRank } = result;
 

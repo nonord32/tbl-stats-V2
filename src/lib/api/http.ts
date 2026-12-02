@@ -5,45 +5,15 @@
 import { NextResponse } from 'next/server';
 
 // ─── CORS ──────────────────────────────────────────────────────────────────────
-// Allowed browser origins:
-//   • https://teamboxingleague.com (and www.)
-//   • https://<anything>.myshopify.com  (Shopify storefront / theme previews)
-//   • https://<anything>.shopifypreview.com (Shopify's shareable theme preview links)
-//   • http://127.0.0.1:9292             (Shopify CLI `shopify theme dev`)
-const EXACT_ORIGINS = new Set([
-  'https://teamboxingleague.com',
-  'https://www.teamboxingleague.com',
-  'http://127.0.0.1:9292',
-]);
-
-export function isAllowedOrigin(origin: string | null): boolean {
-  if (!origin) return false;
-  if (EXACT_ORIGINS.has(origin)) return true;
-  try {
-    const url = new URL(origin);
-    return (
-      url.protocol === 'https:' &&
-      url.port === '' &&
-      (url.hostname.endsWith('.myshopify.com') || url.hostname.endsWith('.shopifypreview.com'))
-    );
-  } catch {
-    return false;
-  }
-}
-
-function corsHeaders(request: Request): Record<string, string> {
-  const origin = request.headers.get('origin');
-  const headers: Record<string, string> = {
-    // Responses differ by Origin, so caches must key on it.
-    Vary: 'Origin',
+// The API is public and read-only, with no cookies or keys, so any website may
+// call it from a browser. (It used to be limited to the TBL Shopify site.)
+function corsHeaders(_request: Request): Record<string, string> {
+  return {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
   };
-  if (isAllowedOrigin(origin)) {
-    headers['Access-Control-Allow-Origin'] = origin!;
-    headers['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
-    headers['Access-Control-Allow-Headers'] = 'Content-Type';
-    headers['Access-Control-Max-Age'] = '86400';
-  }
-  return headers;
 }
 
 // ─── Caching ───────────────────────────────────────────────────────────────────

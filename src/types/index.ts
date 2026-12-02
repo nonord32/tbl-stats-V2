@@ -1,3 +1,4 @@
+import type { FighterIdReport } from '@/lib/fighterIds/core';
 // src/types/index.ts
 
 // Season phase a game belongs to. Blank/unknown in the source sheet is
@@ -31,6 +32,19 @@ export interface FighterStat {
   doubleKnockdowns: number;
   koTko: number;
   koPct: number;            // koTko / total wins (0 when winless)
+  // Every team the fighter fought for in this scope, most rounds first.
+  // Fighters are sometimes moved between teams, so this can hold several.
+  teams?: FighterTeamSplit[];
+}
+
+// A fighter's record for one team (from the Team column on each Data row).
+export interface FighterTeamSplit {
+  team: string;
+  rounds: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  netPts: number;
 }
 
 // Fighter identity (name/team/gender) derived from the Data tab, used to
@@ -59,6 +73,7 @@ export interface MatchRow {
 
 export interface FightHistory {
   date: string;
+  team?: string;          // the team this fighter fought for in this bout
   opponent: string;
   opponentTeam: string;
   weightClass: string;
@@ -177,6 +192,11 @@ export interface ParsedSheetData {
   // Stable fighter ID (Data tab "Fighter ID" column) keyed by fighter slug.
   // Empty until that column is populated. Used by the public /api/v1 API.
   fighterIds: Record<string, string>;
+  // Other spellings seen with a Fighter ID: alias slug -> official slug.
+  // Lets old links and name-keyed extras (Instagram, bio) find the fighter.
+  fighterAliases?: Record<string, string>;
+  // Fighter ID data check for the Data tab (missing IDs, conflicts). Admin only.
+  fighterIdReport?: FighterIdReport | null;
   // Optional bio and photo per fighter slug, from the "Bio" and "Photo URL"
   // columns of the Fighter Stats tab. Only the public /api/v1 API uses them.
   fighterProfiles?: Record<string, FighterProfileExtras>;

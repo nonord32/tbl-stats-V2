@@ -334,7 +334,7 @@ export default async function TeamPage({
         >
           <SectionRule left="Roster · 2026 Season" right="Click any column to sort" />
           {roster.length > 0 ? (
-            <RosterTable fighters={roster} />
+            <RosterTable fighters={roster} teamName={team.team} />
           ) : (
             <p style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 12, color: 'var(--tbl-ink-soft)' }}>
               No roster data yet.

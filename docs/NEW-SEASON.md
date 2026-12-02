@@ -21,19 +21,21 @@ falls back to the fighter's name. That works until a name is spelled
 differently, for example "Chris" one season and "Christopher" the next.
 Then one person shows up as two.
 
-1. Open the **2026** sheet, **Data** tab.
-2. Make sure there is a column headed exactly **`Fighter ID`** (any position;
-   the site finds it by its header, not its column letter).
-3. Give every fighter an ID:
-   - Use the format `TBL001`, `TBL002`, … One ID per **person**, not per row.
-   - Type the same ID on **every** row for that fighter.
-   - Never reuse an ID, even for someone who has retired.
-   - Never change an ID once it's set. Fix name spellings in the name column instead.
-4. Check it:
-   - Open `https://www.tblstats.com/api/v1/fighters/TBL001`. It should show that fighter, with `"id_is_stable": true`.
-   - Spot-check two or three others.
-5. In the 2027 sheet, returning fighters **keep their 2026 ID**. New fighters
-   get the next unused number.
+**Status:** done for 2026 (December 2026). Every Data-tab row has an ID in
+column B: plain numbers, 1 to 335 (225 is unused). The master list is
+`fighter-ids/2026-fighter-ids-draft.csv` in the project files.
+
+Rules for keeping it right:
+
+- One ID per **person**, not per row. Type the same ID on **every** row for
+  that fighter, including rows where they fought for a different team.
+- Never reuse an ID, even for someone who has retired.
+- Never change an ID once it's set. Fix name spellings in the name column instead.
+- New fighters get the next unused number.
+- After each fight night, open **`/admin/fighter-ids`** on tblstats.com (same
+  admin secret as `/admin`). It lists rows with no ID, IDs typed with two
+  names, names with two IDs, and Opponent Name typos. "All good" means done.
+- In the 2027 sheet, returning fighters **keep their 2026 ID**.
 
 Tip: keep a small "Fighter IDs" tab (ID, name) in each sheet so whoever enters
 results can look IDs up quickly.

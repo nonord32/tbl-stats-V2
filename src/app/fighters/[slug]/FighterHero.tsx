@@ -381,6 +381,29 @@ export function FighterHero({
               </a>
             )}
           </div>
+          {(active.teams?.length ?? 0) > 1 && (
+            <div
+              style={{
+                marginTop: 6,
+                fontFamily: 'var(--tbl-font-mono)',
+                fontSize: 11,
+                letterSpacing: '0.08em',
+                color: 'var(--tbl-ink-soft)',
+              }}
+            >
+              Fought for:{' '}
+              {active.teams!.map((t, k) => (
+                <span key={t.team}>
+                  {k > 0 ? ' · ' : ''}
+                  <Link href={`/teams/${teamSlugOf(t.team)}`} style={{ color: 'inherit' }}>
+                    {getFullTeamName(teamSlugOf(t.team))}
+                  </Link>{' '}
+                  {t.wins}-{t.losses}
+                  {t.draws ? `-${t.draws}` : ''}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         <div

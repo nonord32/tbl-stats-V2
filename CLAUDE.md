@@ -92,8 +92,11 @@ Clinch logic in the same file enumerates the remaining games.
 
 ### Identity and naming
 
-- **Fighters are keyed by `toSlug(name)`** everywhere on the site.
-- **`data.fighterIds`** maps slug → stable ID from an optional `Fighter ID` column on the Data tab. Only the public API uses it.
+- **Fighters are keyed by `toSlug(official name)`** everywhere on the site, where the official name comes from the Fighter ID (below).
+- **Fighter ID decides identity.** The Data tab's `Fighter ID` column (filled for every 2026 row) is resolved in `src/lib/fighterIds/core.ts` (no runtime imports, tested by `scripts/fighter-ids.test.mjs`): every row with an ID is shown under that ID's one official name, so the slug comes from the ID, not from what was typed. Two IDs never share a slug (the second gets "(#id)"). Only rows without an ID fall back to the typed name.
+  - `data.fighterIds` maps slug → ID, `data.fighterAliases` maps other spellings → official slug (used for old links and name-keyed extras like Instagram), `data.fighterIdReport` is the data check shown at `/admin/fighter-ids` (`/api/admin/fighter-ids`).
+  - Never add new code that matches fighters by typed name. Go through these.
+- **Fighters can fight for several teams in a season.** The Team column is on every Data row; `FightHistory.team` keeps it and `FighterStat.teams` holds per-team splits (most rounds first). `FighterStat.team` is the most frequent one. Team rosters (site and API) include anyone who fought at least one round for the team.
 - **Team names vary between tabs** ("Las Vegas" vs "Las Vegas Hustle"). Resolve them through `src/lib/teams.ts`: city-key, prefix-matching helpers that also supply full names, colors and `/logos/{city}.png`. Some older code uses ad-hoc `startsWith` matching.
 
 ### Advanced models
@@ -120,8 +123,10 @@ Both are versioned per season via `*-2026.json` model files, so past figures sta
 
 ## Public API (`/api/v1`)
 
-- **What it is:** read-only JSON for teamboxingleague.com (Shopify).
-- **Files:** routes in `src/app/api/v1/`, response shapes in `src/lib/api/v1.ts`, CORS allow-list, caching and JSON errors in `src/lib/api/http.ts`.
+- **What it is:** free, public, read-only JSON. teamboxingleague.com (Shopify) is the main user, but CORS is open (`*`) so any site can call it.
+- **Public docs:** `/developers` renders `API.md` at build time, `/developers/terms` holds the terms of use, `/api/v1/openapi.json` is the OpenAPI 3.1 description. Keep the spec in step when adding an endpoint or parameter.
+- **MCP server:** `POST /api/mcp`, stateless JSON-RPC, read-only. Logic in `src/lib/mcp/core.ts` (no runtime imports, tested by `scripts/mcp.test.mjs`); every tool calls `/api/v1` on the same deployment, so it never disagrees with the API. Add a tool there when adding an endpoint people will ask about.
+- **Files:** routes in `src/app/api/v1/`, response shapes in `src/lib/api/v1.ts`, CORS, caching and JSON errors in `src/lib/api/http.ts`.
 - **Contract:** documented in `API.md`, and it's versioned.
   - Team slugs are the Shopify page handles (`SHOPIFY_TEAM_HANDLES`), not site slugs.
   - Team objects carry `short_name`, TBL's official display names (`OFFICIAL_SHORT_NAMES`). `name` is kept for compatibility.

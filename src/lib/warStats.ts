@@ -10,6 +10,7 @@
 
 import type {
   FighterStat,
+  FighterTeamSplit,
   FighterIdentity,
   FightHistory,
   MatchResult,
@@ -121,6 +122,23 @@ export function computeFinishing(bouts: FightHistory[]): FinishingStats {
 // fighters with at least one in-scope bout are returned. Identity (name, team,
 // gender) comes from `fighterIdentity`; the primary weight class is derived from
 // the fighter's full history so it stays stable across scopes.
+/** Record per team the fighter fought for, most rounds first. */
+export function teamSplits(bouts: readonly FightHistory[], fallbackTeam: string): FighterTeamSplit[] {
+  const byTeam = new Map<string, FighterTeamSplit>();
+  for (const b of bouts) {
+    const team = (b.team || fallbackTeam || '').trim();
+    if (!team) continue;
+    const t = byTeam.get(team) ?? { team, rounds: 0, wins: 0, losses: 0, draws: 0, netPts: 0 };
+    t.rounds += 1;
+    if (b.result === 'W') t.wins += 1;
+    else if (b.result === 'L') t.losses += 1;
+    else t.draws += 1;
+    t.netPts += b.netPts;
+    byTeam.set(team, t);
+  }
+  return [...byTeam.values()].sort((a, b) => b.rounds - a.rounds || a.team.localeCompare(b.team));
+}
+
 export function buildFighters(
   fighterIdentity: Record<string, FighterIdentity>,
   fighterHistory: Record<string, FightHistory[]>,
@@ -179,6 +197,7 @@ export function buildFighters(
       doubleKnockdowns: finishing.doubleKnockdowns,
       koTko: finishing.koTko,
       koPct: finishing.koPct,
+      teams: teamSplits(bouts, team),
     };
     // Stable across scopes: rank the fighter under the class they've fought most
     // across their whole career, not just this phase.
