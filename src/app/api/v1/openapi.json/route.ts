@@ -59,7 +59,7 @@ const SPEC = {
     ),
     '/results/latest': get('Every match from the most recent fight date', [season, phase], 'Latest results'),
     '/matches/{id}': get(
-      'One match: box score, rounds, win probability, comeback, highlights',
+      'One match: box score, rounds, win probability, comeback, highlights, YouTube video',
       [pathParam('id', 'Match ID. Match IDs restart each season, so pass ?season= too.'), season],
       'One match',
     ),

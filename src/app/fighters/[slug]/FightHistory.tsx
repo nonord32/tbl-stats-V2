@@ -14,6 +14,7 @@ export function FightHistory({
   roundLabels = {},
   wpaByRound = {},
   liByRound = {},
+  videoByBout = {},
   wpaBestKey,
   wpaWorstKey,
 }: {
@@ -24,6 +25,8 @@ export function FightHistory({
   wpaByRound?: Record<string, number>;
   // matchIndex:roundId → Leverage Index for that bout (DQ rounds omitted)
   liByRound?: Record<string, number>;
+  // matchIndex:roundId → YouTube link for the bout (full match, or the round's start)
+  videoByBout?: Record<string, string>;
   wpaBestKey?: string; // key of the fighter's single biggest positive round
   wpaWorstKey?: string; // ... and biggest negative round
 }) {
@@ -59,6 +62,21 @@ export function FightHistory({
   const wpaKey = (h: FightHistoryEntry) => `${h.matchIndex}:${h.roundId}`;
   const hasWpa = Object.keys(wpaByRound).length > 0;
   const hasLi = Object.keys(liByRound).length > 0;
+  const watchLink = (h: FightHistoryEntry) => {
+    const url = videoByBout[wpaKey(h)];
+    if (!url) return null;
+    return (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Watch on YouTube: vs ${h.opponent}, ${h.date}`}
+        style={{ color: 'var(--tbl-accent)', textDecoration: 'none', fontWeight: 700, whiteSpace: 'nowrap' }}
+      >
+        ▶ Watch
+      </a>
+    );
+  };
   const fmtWpa = (v: number) => `${v >= 0 ? '+' : ''}${v.toFixed(3)}`;
   const wpaMarker = (key: string): { label: string; color: string } | null => {
     if (key === wpaBestKey) return { label: '▲ best', color: 'var(--tbl-green)' };
@@ -119,6 +137,7 @@ export function FightHistory({
             {hasLi && liByRound[wpaKey(h)] != null && (
               <> · LI {liByRound[wpaKey(h)].toFixed(2)}</>
             )}
+            {watchLink(h) && <> · {watchLink(h)}</>}
           </div>
         </div>
         <div
@@ -140,6 +159,7 @@ export function FightHistory({
       <tr key={boutKey(h)} style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)' }}>
         <td style={{ padding: '10px 6px', color: 'var(--tbl-ink-soft)' }}>
           {h.date}
+          {watchLink(h) && <div style={{ fontSize: 10, marginTop: 2 }}>{watchLink(h)}</div>}
         </td>
         <td style={{ padding: '10px 6px', color: 'var(--tbl-ink-soft)' }}>
           {h.phase === 'playoffs'

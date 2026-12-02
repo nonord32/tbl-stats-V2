@@ -1,0 +1,335 @@
+{
+  "_note": "Full-match YouTube videos (TBL's official channel, Live tab), keyed by Match ID. Review list: /mnt/project-files/youtube/season4-match-videos.csv. Round start times go in `rounds` (Round ID -> seconds into the video) once mapped.",
+  "matches": {
+    "1": {
+      "youtube_id": "Elta-mzgc4k",
+      "title": "PHI Smoke vs NYC Attitude | March 20th | Season 4",
+      "duration_seconds": 9268,
+      "rounds": {}
+    },
+    "2": {
+      "youtube_id": "cPPfeFbA6Zg",
+      "title": "LA Elite vs LV Hustle | March 21st | Season 4",
+      "duration_seconds": 8396,
+      "rounds": {}
+    },
+    "3": {
+      "youtube_id": "7pmR4gSZZg0",
+      "title": "HOU Hitmen vs SA Snipers | March 22nd | Season 4",
+      "duration_seconds": 9700,
+      "rounds": {}
+    },
+    "4": {
+      "youtube_id": "TpHu0P_wFQA",
+      "title": "NASH Smash vs ATL Attack | March 27th | Season 4",
+      "duration_seconds": 8974,
+      "rounds": {}
+    },
+    "5": {
+      "youtube_id": "YKSsGnfbzRw",
+      "title": "MIA Assassins vs DAL Enforcers | March 28th | Season 4",
+      "duration_seconds": 9054,
+      "rounds": {}
+    },
+    "6": {
+      "youtube_id": "no_RGBhGWYM",
+      "title": "BOS Butchers vs PHX Fury | March 29th | Season 4",
+      "duration_seconds": 13040,
+      "rounds": {}
+    },
+    "7": {
+      "youtube_id": "_UWaCSoWXeY",
+      "title": "NYC Attitude vs HOU Hitmen | April 10th | Season 4",
+      "duration_seconds": 8825,
+      "rounds": {}
+    },
+    "8": {
+      "youtube_id": "lNgq_0kafPY",
+      "title": "PHI Smoke vs LV Hustle | April 11th | Season 4",
+      "duration_seconds": 8905,
+      "rounds": {}
+    },
+    "9": {
+      "youtube_id": "CwYktRufIxQ",
+      "title": "LA Elite vs SAX Snipers | April 12th | Season 4",
+      "duration_seconds": 9767,
+      "rounds": {}
+    },
+    "10": {
+      "youtube_id": "oewjEzncOhQ",
+      "title": "NASH Smash vs PHX Fury | April 17th | Season 4",
+      "duration_seconds": 9081,
+      "rounds": {}
+    },
+    "11": {
+      "youtube_id": "3qhUHwXiUjA",
+      "title": "DAL Enforcers vs HOU Hitmen | April 18th | Season 4",
+      "duration_seconds": 9809,
+      "rounds": {}
+    },
+    "12": {
+      "youtube_id": "YK5nXb7a8fo",
+      "title": "ATL Attack vs MIA Assassins | April 19th | Season 4",
+      "duration_seconds": 8769,
+      "rounds": {}
+    },
+    "13": {
+      "youtube_id": "4ZhZE7extM8",
+      "title": "BOS Butchers vs NYC Attitude | April 24th | Season 4",
+      "duration_seconds": 9444,
+      "rounds": {}
+    },
+    "14": {
+      "youtube_id": "rLfXecY_C7o",
+      "title": "SAX Snipers vs LV Hustle | April 25th | Season 4",
+      "duration_seconds": 9844,
+      "rounds": {}
+    },
+    "15": {
+      "youtube_id": "tLNh-IVmQPg",
+      "title": "LA Elite vs NASH Smash | April 26th | Season 4",
+      "duration_seconds": 7744,
+      "rounds": {}
+    },
+    "16": {
+      "youtube_id": "nfwcUnIbYtY",
+      "title": "MIA Assassins vs ATL Attack | May 1st | Season 4",
+      "duration_seconds": 8878,
+      "rounds": {}
+    },
+    "17": {
+      "youtube_id": "Im7miptrs-c",
+      "title": "PHI Smoke vs  NYC Attitude | May 2nd | Season 4",
+      "duration_seconds": 8943,
+      "rounds": {}
+    },
+    "18": {
+      "youtube_id": "qow0J7dt4BI",
+      "title": "HOU Hitmen vs DAL Enforcers | May 3rd | Season 4",
+      "duration_seconds": 9265,
+      "rounds": {}
+    },
+    "19": {
+      "youtube_id": "570IN3Th4OQ",
+      "title": "PHX Fury vs LV Hustle | May 8th | Season 4",
+      "duration_seconds": 9043,
+      "rounds": {}
+    },
+    "20": {
+      "youtube_id": "rLLiDBA7t4c",
+      "title": "MIA Assassins vs BOS Butchers | May 9th | Season 4",
+      "duration_seconds": 9003,
+      "rounds": {}
+    },
+    "21": {
+      "youtube_id": "NxRDqdQXLgI",
+      "title": "ATL Attack vs PHI Smoke | May 10th | Season 4",
+      "duration_seconds": 8670,
+      "rounds": {}
+    },
+    "22": {
+      "youtube_id": "-MwSnKgyu4Q",
+      "title": "DAL Enforcers vs SAN Snipers | May 15th | Season 4",
+      "duration_seconds": 8824,
+      "rounds": {}
+    },
+    "23": {
+      "youtube_id": "QSBPKkF6dDE",
+      "title": "NYC Attitude vs LV Hustle | May 16th | Season 4",
+      "duration_seconds": 9291,
+      "rounds": {}
+    },
+    "24": {
+      "youtube_id": "QaSDc4SFR2Y",
+      "title": "PHI Smoke vs MIA Assassins | May 17th | Season 4",
+      "duration_seconds": 8996,
+      "rounds": {}
+    },
+    "25": {
+      "youtube_id": "YnMNUH9kuiw",
+      "title": "HOU Hitmen vs SAN Snipers | May 22nd | Season 4",
+      "duration_seconds": 9075,
+      "rounds": {}
+    },
+    "26": {
+      "youtube_id": "74CJu6SmLvQ",
+      "title": "NASH Smash vs BOS Butchers | May 23rd | Season 4",
+      "duration_seconds": 8920,
+      "rounds": {}
+    },
+    "27": {
+      "youtube_id": "GHfQYDmTyzg",
+      "title": "LA Elite vs PHX Fury | May 24th | Season 4",
+      "duration_seconds": 9605,
+      "rounds": {}
+    },
+    "28": {
+      "youtube_id": "Getq2w_znr0",
+      "title": "LV Hustle  vs ATL Attack | May 29th | Season 4",
+      "duration_seconds": 9115,
+      "rounds": {}
+    },
+    "29": {
+      "youtube_id": "s3tkz-V57xw",
+      "title": "PHI Smoke vs BOS Butchers | May 30th | Season 4",
+      "duration_seconds": 9160,
+      "rounds": {}
+    },
+    "30": {
+      "youtube_id": "rPbCUVwSl90",
+      "title": "NASH Smash vs MIA Assassins | May 31th | Season 4",
+      "duration_seconds": 8905,
+      "rounds": {}
+    },
+    "31": {
+      "youtube_id": "HdIqHi6QzAQ",
+      "title": "NYC Attitude vs SAN Snipers | June 5th | Season 4",
+      "duration_seconds": 9150,
+      "rounds": {}
+    },
+    "32": {
+      "youtube_id": "Yo8Q2k9wg2g",
+      "title": "DAL Enforcers vs LA Elite | June 6th | Season 4",
+      "duration_seconds": 9280,
+      "rounds": {}
+    },
+    "33": {
+      "youtube_id": "Wt5DRqjGXqo",
+      "title": "PHX Fury vs HOU Hitmen | June 7th | Season 4",
+      "duration_seconds": 8130,
+      "rounds": {}
+    },
+    "34": {
+      "youtube_id": "CnrSxw6pJ6Y",
+      "title": "NASH Smash vs ATL Attack | June 12th | Season 4",
+      "duration_seconds": 8650,
+      "rounds": {}
+    },
+    "35": {
+      "youtube_id": "IPKg5fBDuYQ",
+      "title": "BOS Butchers vs PHI Smoke | June 13th | Season 4",
+      "duration_seconds": 9385,
+      "rounds": {}
+    },
+    "36": {
+      "youtube_id": "oJReTqZDhzY",
+      "title": "MIA Assassins vs NYC Attitude | June 14th | Season 4",
+      "duration_seconds": 9110,
+      "rounds": {}
+    },
+    "37": {
+      "youtube_id": "ESUA-EXCqjk",
+      "title": "LV Hustle vs LA Elite | June 19th | Season 4",
+      "duration_seconds": 9270,
+      "rounds": {}
+    },
+    "38": {
+      "youtube_id": "Y091Svu3Abs",
+      "title": "PHX Fury vs ATL Attack | June 20th | Season 4",
+      "duration_seconds": 9266,
+      "rounds": {}
+    },
+    "39": {
+      "youtube_id": "J0chlmd0v7Q",
+      "title": "SAN Snipers vs DAL Enforcers | June 21st | Season 4",
+      "duration_seconds": 8765,
+      "rounds": {}
+    },
+    "40": {
+      "youtube_id": "twJs3EbA7ts",
+      "title": "MIA Assassins vs NASH Smash | June 26th | Season 4",
+      "duration_seconds": 9660,
+      "rounds": {}
+    },
+    "41": {
+      "youtube_id": "LgsFTeCJreI",
+      "title": "HOU Hitmen vs LA Elite | June 27TH | Season 4",
+      "duration_seconds": 9105,
+      "rounds": {}
+    },
+    "42": {
+      "youtube_id": "yJkIOYLcWBs",
+      "title": "LV Hustle vs PHX Fury | June 28th | Season 4",
+      "duration_seconds": 9145,
+      "rounds": {}
+    },
+    "43": {
+      "youtube_id": "G_zxieLAMhw",
+      "title": "NYC Attitude vs BOS Butchers | July 10th | Season 4",
+      "duration_seconds": 9110,
+      "rounds": {}
+    },
+    "44": {
+      "youtube_id": "ZXQWHjPBJ2E",
+      "title": "ATL Attack vs DAL Enforcers | July 11th | Season 4",
+      "duration_seconds": 8755,
+      "rounds": {}
+    },
+    "45": {
+      "youtube_id": "9niVbUQAPog",
+      "title": "PHI Smoke vs SAN Snipers | July 12th | Season 4",
+      "duration_seconds": 9035,
+      "rounds": {}
+    },
+    "46": {
+      "youtube_id": "4Z9KFxl7T_A",
+      "title": "HOU Hitmen vs NASH Smash  | July 17th | Season 4",
+      "duration_seconds": 9260,
+      "rounds": {}
+    },
+    "47": {
+      "youtube_id": "WQMGRC_DdxU",
+      "title": "PHX Fury vs LA Elite | July 18th | Season 4",
+      "duration_seconds": 8885,
+      "rounds": {}
+    },
+    "48": {
+      "youtube_id": "xyoOQmV6usU",
+      "title": "DAL Enforcers vs BOS Butchers | July 19th | Season 4",
+      "duration_seconds": 8775,
+      "rounds": {}
+    },
+    "49": {
+      "youtube_id": "O95KRV3t4hY",
+      "title": "PLAYOFFS:  NYC Attitude vs PHI Smoke | July 26th | Quarterfinal",
+      "duration_seconds": 9505,
+      "rounds": {}
+    },
+    "50": {
+      "youtube_id": "3SlzzFQWMnI",
+      "title": "PLAYOFFS:  ATL Attack vs MIA Assassins | July 31st | Quarterfinal",
+      "duration_seconds": 8185,
+      "rounds": {}
+    },
+    "51": {
+      "youtube_id": "X-aVLxFJ1-c",
+      "title": "PLAYOFFS:  PHX Fury vs SAN Snipers | August 1st | Quarterfinal",
+      "duration_seconds": 9035,
+      "rounds": {}
+    },
+    "52": {
+      "youtube_id": "Ddr3Ivx_4Qc",
+      "title": "PLAYOFFS:  LA Elite vs LV Hustle | August 2nd | Quarterfinal",
+      "duration_seconds": 9865,
+      "rounds": {}
+    },
+    "53": {
+      "youtube_id": "xqs7X5XyqX8",
+      "title": "SEMIFINALS: SAX Snipers vs PHI Smoke | August 21st | SEMIFINALS",
+      "duration_seconds": 10240,
+      "rounds": {}
+    },
+    "54": {
+      "youtube_id": "XProbnrGGKk",
+      "title": "SEMIFINALS: MIA Assassins vs LV Hustle | August 22nd | SEMIFINALS",
+      "duration_seconds": 9205,
+      "rounds": {}
+    },
+    "55": {
+      "youtube_id": "G9eiW7GN0_c",
+      "title": "MEGABRAWL: MIA Assassins vs PHI Smoke | August 30th | THE BIGGEST BOXING EVENT IN HISTORY",
+      "duration_seconds": 10115,
+      "rounds": {}
+    }
+  }
+}
