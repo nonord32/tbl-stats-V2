@@ -7,9 +7,9 @@ import { DataUnavailable } from '@/components/DataUnavailable';
 import { TeamsClient } from './TeamsClient';
 
 export const metadata: Metadata = {
-  title: 'Team standings',
+  title: 'Team Boxing League standings',
   description:
-    'TBL team standings: records, Points For, Points Against, point differential, and streaks.',
+    'Team Boxing League standings: records, Points For, Points Against, point differential, and streaks.',
   openGraph: {
     url: 'https://www.tblstats.com/teams',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],

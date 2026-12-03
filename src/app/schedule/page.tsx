@@ -9,7 +9,7 @@ import { ScheduleClient } from './ScheduleClient';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Schedule',
+  title: 'Team Boxing League schedule',
   description:
     'Full 2026 Team Boxing League schedule. Upcoming matches, venues, dates, and results.',
   openGraph: {

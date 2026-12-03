@@ -42,20 +42,20 @@ export async function generateMetadata({
   const rank = ordered.findIndex((t) => t.slug === params.slug) + 1;
   const netPts = `${team.diff >= 0 ? '+' : ''}${team.diff.toFixed(1)}`;
   const standing =
-    rank > 0 ? `sit ${ordinal(rank)} in the TBL standings` : 'compete in the TBL';
+    rank > 0 ? `sit ${ordinal(rank)} in the Team Boxing League standings` : 'compete in the Team Boxing League';
   return {
-    title: `${getFullTeamName(team.slug) || team.team}: TBL Roster, Standings & Team Stats`,
-    description: `${getFullTeamName(team.slug) || team.team} ${standing} at ${team.record} with ${netPts} net points (${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA). Full roster, results, and round-by-round team stats from the 2026 Team Boxing League season.`,
+    title: `${getFullTeamName(team.slug) || team.team}: Team Boxing League Roster, Record & Stats`,
+    description: `${getFullTeamName(team.slug) || team.team} ${standing} at ${team.record} with ${netPts} net points (${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA). Full roster, results, and round-by-round team stats from the 2026 season.`,
     alternates: { canonical: `https://www.tblstats.com/teams/${team.slug}` },
     openGraph: {
       // og:image / twitter:image are supplied by the sibling opengraph-image.tsx.
       url: `https://www.tblstats.com/teams/${team.slug}`,
-      title: `${team.team} | TBL Stats`,
+      title: `${team.team} | Team Boxing League Stats`,
       description: `${team.record} · ${netPts} net pts · ${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA`,
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${team.team} | TBL Stats`,
+      title: `${team.team} | Team Boxing League Stats`,
       description: `${team.record} · ${netPts} net pts · ${team.pf.toFixed(1)} PF / ${team.pa.toFixed(1)} PA`,
     },
   };

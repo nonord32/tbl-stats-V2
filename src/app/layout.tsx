@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.tblstats.com'),
   title: {
     default: 'Team Boxing League | Rankings, Leaders, & Results',
-    template: '%s | TBL Stats',
+    template: '%s | TBL Boxing Stats',
   },
   description:
     'Independent stats, standings, and fight results for Team Boxing League. Track fighter performance, team trends, and match outcomes all season long.',
@@ -42,6 +42,17 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     images: ['/og-image.png'],
+  },
+  // Ownership checks for Google Search Console and Bing Webmaster Tools.
+  // Paste each tool's code into the matching Vercel environment variable;
+  // nothing is added to the page while a variable is empty.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } }
+      : {}),
   },
 };
 

@@ -5,9 +5,9 @@ import { DataUnavailable } from '@/components/DataUnavailable';
 import { FightersClient } from './FightersClient';
 
 export const metadata: Metadata = {
-  title: 'Fighter stats',
+  title: 'Team Boxing League fighter stats and rankings',
   description:
-    'TBL fighter rankings by WAR, NPPR, Net Points, Win%, Record, and Rounds. Filter by weight class, team, or gender.',
+    'Team Boxing League fighter rankings by WAR, NPPR, Net Points, Win%, Record, and Rounds. Filter by weight class, team, or gender.',
   openGraph: {
     url: 'https://www.tblstats.com/fighters',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
