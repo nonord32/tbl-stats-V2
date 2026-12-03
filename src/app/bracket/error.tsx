@@ -14,7 +14,7 @@ export default function BracketError({
 }) {
   return (
     <ErrorFallback
-      title="The Bracket Challenge is temporarily unavailable"
+      title="The Bracket Challenge is down for now"
       description="We couldn't load your bracket right now. Try again in a moment."
       error={error}
       reset={reset}

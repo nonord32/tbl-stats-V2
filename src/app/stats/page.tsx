@@ -12,9 +12,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SectionRule } from '@/components/chrome/SectionRule';
 import { WpaSection } from './sections/WpaSection';
-import { LeverageSection } from './sections/LeverageSection';
 import { ComebacksSection } from './sections/ComebacksSection';
-import { RatingsSection } from './sections/RatingsSection';
 import { WarSection } from './sections/WarSection';
 import { GlossarySection, TERMS } from './sections/GlossarySection';
 
@@ -24,23 +22,21 @@ import { GlossarySection, TERMS } from './sections/GlossarySection';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'How the Stats Work: Every TBL Stat Explained',
+  title: 'How the stats work: every TBL stat explained',
   description:
-    'Plain-English definitions of every stat on TBL Stats, then how each one actually works: Win Probability Added, Stakes and Timing, Comebacks, Adjusted NPPR, Strength of Schedule and WAR.',
+    'Plain-English definitions of every stat on TBL Stats, then how WAR, win probability added and comebacks work.',
   openGraph: {
     url: 'https://www.tblstats.com/stats',
-    title: 'How the Stats Work | TBL Stats',
+    title: 'How the stats work | TBL Stats',
     description: 'Every TBL stat, defined in plain English, then explained properly.',
   },
 };
 
 const JUMP: { id: string; label: string }[] = [
-  { id: 'wpa', label: 'Win Probability' },
-  { id: 'leverage', label: 'Stakes & Timing' },
-  { id: 'comebacks', label: 'Comebacks' },
-  { id: 'ratings', label: 'Adjusted Ratings' },
   { id: 'war', label: 'WAR' },
-  { id: 'glossary', label: 'Full Glossary' },
+  { id: 'wpa', label: 'Win probability' },
+  { id: 'comebacks', label: 'Comebacks' },
+  { id: 'glossary', label: 'Full glossary' },
 ];
 
 export default function StatsPage() {
@@ -52,7 +48,7 @@ export default function StatsPage() {
     <div style={{ padding: '22px 32px 48px' }}>
       <div className="tbl-eyebrow">Reference</div>
       <h1 className="tbl-display" style={{ fontSize: 54, lineHeight: 0.95, margin: '4px 0 0' }}>
-        How the Stats Work
+        How the stats work
       </h1>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '16px 0 0' }}>
@@ -80,7 +76,7 @@ export default function StatsPage() {
       <div style={{ maxWidth: 720 }}>
         {/* ── The bit most people came for ── */}
         <section style={{ marginTop: 30 }}>
-          <SectionRule left="Quick Definitions" right="Start here" />
+          <SectionRule left="Quick definitions" right="Start here" />
           <p
             style={{
               fontFamily: 'var(--tbl-font-body)',
@@ -97,7 +93,7 @@ export default function StatsPage() {
             {advanced.map((t) => (
               <div
                 key={t.name}
-                style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)', padding: '11px 0' }}
+                style={{ borderBottom: '1px dotted rgba(255, 255, 255,0.3)', padding: '11px 0' }}
               >
                 <dt
                   className="tbl-display"
@@ -139,11 +135,9 @@ export default function StatsPage() {
 
       {/* ── Then the real explanations, one section per stat ── */}
       <div style={{ maxWidth: 720 }}>
-        <WpaSection />
-        <LeverageSection />
-        <ComebacksSection />
-        <RatingsSection />
         <WarSection />
+        <WpaSection />
+        <ComebacksSection />
         <GlossarySection />
       </div>
     </div>

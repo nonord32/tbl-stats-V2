@@ -23,9 +23,9 @@ export async function generateMetadata({
   params: { matchIndex: string };
 }): Promise<Metadata> {
   const mi = parseInt(params.matchIndex, 10);
-  if (isNaN(mi)) return { title: 'Match Not Found' };
+  if (isNaN(mi)) return { title: 'Match not found' };
   const result = await getMatchByIndex(mi);
-  if (!result) return { title: 'Match Not Found' };
+  if (!result) return { title: 'Match not found' };
   const { match } = result;
   const t1 = getFullTeamName(toSlug(match.team1));
   const t2 = getFullTeamName(toSlug(match.team2));
@@ -89,7 +89,7 @@ export default async function MatchPage({
   // Full-match video on TBL's YouTube channel (src/data/match-videos-*.json).
   const video = getMatchVideo(mi);
 
-  // Win Probability Added for this match (team-1 perspective, same orientation
+  // Win probability added for this match (team-1 perspective, same orientation
   // as `match`). Keyed by roundId for the per-round column.
   const matchWpa = (await getWpaData()).byMatch.get(mi) ?? null;
   const wpaRounds = new Map(
@@ -102,10 +102,10 @@ export default async function MatchPage({
   const drivers =
     matchWpa && comeback?.isComeback ? comebackDrivers(matchWpa, comeback.lowRound, 3) : [];
 
-  // The single highest-leverage round of the match — marked in the table.
+  // The round that swung the match the most, marked in the table.
   const peakLiRound =
     matchWpa && matchWpa.rounds.length > 0
-      ? matchWpa.rounds.reduce((best, r) => (r.li > best.li ? r : best)).round
+      ? matchWpa.rounds.reduce((best, r) => (Math.abs(r.teamWpa) > Math.abs(best.teamWpa) ? r : best)).round
       : null;
 
   // For playoff games, label the round (Quarterfinals / Semifinals / MegaBrawl)
@@ -244,10 +244,10 @@ export default async function MatchPage({
       <div
         className="gz-match-hero-band"
         style={{
-          background: 'var(--tbl-ink)',
-          color: 'var(--tbl-bg)',
+          background: 'var(--tbl-band)',
+          color: 'var(--tbl-on-band)',
           padding: '34px 40px 30px',
-          borderBottom: '3px double var(--tbl-ink)',
+          borderBottom: '3px double var(--tbl-rule)',
           position: 'relative',
         }}
       >
@@ -288,7 +288,7 @@ export default async function MatchPage({
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 fontWeight: 700,
-                color: 'var(--tbl-bg)',
+                color: 'var(--tbl-on-band)',
                 border: '1px solid rgba(244,237,224,0.45)',
                 padding: '6px 14px',
                 textDecoration: 'none',
@@ -325,8 +325,8 @@ export default async function MatchPage({
               }}
             >
               {getFullTeamName(toSlug(comeback.winnerTeam))} fell to{' '}
-              {(comeback.comebackLow * 100).toFixed(1)}% — down{' '}
-              {Math.abs(comeback.deficitAtLow)} after round {comeback.lowRound} — and won by{' '}
+              {(comeback.comebackLow * 100).toFixed(1)}%. They were down{' '}
+              {Math.abs(comeback.deficitAtLow)} after round {comeback.lowRound} and won by{' '}
               {comeback.finalMargin}
             </div>
           </div>
@@ -493,7 +493,7 @@ export default async function MatchPage({
               }}
             >
               <thead>
-                <tr style={{ borderBottom: '2px solid var(--tbl-ink)' }}>
+                <tr style={{ borderBottom: '2px solid var(--tbl-rule)' }}>
                   <th
                     style={{
                       padding: '8px',
@@ -555,7 +555,7 @@ export default async function MatchPage({
                     oppTotal: totalA,
                   },
                 ].map(({ label, scores, opp, total, oppTotal }) => (
-                  <tr key={label} style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)' }}>
+                  <tr key={label} style={{ borderBottom: '1px dotted rgba(255, 255, 255,0.3)' }}>
                     <td
                       style={{
                         padding: '12px 8px',
@@ -621,7 +621,7 @@ export default async function MatchPage({
                   alignItems: 'center',
                   gap: 14,
                   padding: '8px 0',
-                  borderBottom: '1px dotted rgba(20,17,11,0.3)',
+                  borderBottom: '1px dotted rgba(255, 255, 255,0.3)',
                 }}
               >
                 <span
@@ -710,7 +710,7 @@ export default async function MatchPage({
         const winBox = {
           ...scoreBoxBase,
           background: 'var(--tbl-accent)',
-          color: 'var(--tbl-paper)',
+          color: 'var(--tbl-on-accent)',
         };
         const loseBox = {
           ...scoreBoxBase,
@@ -737,7 +737,7 @@ export default async function MatchPage({
               >
                 <thead>
                   {/* Team-banner row — groups the fighter+pts cells under each team */}
-                  <tr style={{ borderBottom: '1px solid rgba(20,17,11,0.18)' }}>
+                  <tr style={{ borderBottom: '1px solid rgba(255, 255, 255,0.18)' }}>
                     <th colSpan={2} />
                     <th colSpan={2} style={{ padding: '8px 4px', textAlign: 'center' }}>
                       <div
@@ -791,7 +791,7 @@ export default async function MatchPage({
                     </th>
                     <th colSpan={matchWpa ? 3 : 1} />
                   </tr>
-                  <tr style={{ borderBottom: '2px solid var(--tbl-ink)' }}>
+                  <tr style={{ borderBottom: '2px solid var(--tbl-rule)' }}>
                     {[
                       { label: 'Rd', align: 'left' as const },
                       { label: 'Wt', align: 'left' as const },
@@ -803,7 +803,6 @@ export default async function MatchPage({
                       ...(matchWpa
                         ? [
                             { label: 'WPA', align: 'right' as const },
-                            { label: 'LI', align: 'right' as const },
                           ]
                         : []),
                     ].map((h, idx) => (
@@ -827,13 +826,13 @@ export default async function MatchPage({
                 </thead>
                 <tbody>
                   {orderedRows.map(({ row, isNoContest, win1, win2 }, i) => {
-                    const stripe = i % 2 === 0 ? 'transparent' : 'rgba(20,17,11,0.025)';
+                    const stripe = i % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255,0.025)';
                     const cellBase = { padding: '10px 8px' };
                     return (
                       <tr
                         key={i}
                         style={{
-                          borderBottom: '1px dotted rgba(20,17,11,0.3)',
+                          borderBottom: '1px dotted rgba(255, 255, 255,0.3)',
                           background: stripe,
                         }}
                       >
@@ -922,11 +921,11 @@ export default async function MatchPage({
                               ) : w.isDq ? (
                                 <span
                                   style={{ color: 'var(--tbl-ink-mute)', fontSize: 11 }}
-                                  title="Disqualification — the swing counts on the scoreboard but is credited to neither fighter"
+                                  title="Disqualification: the swing counts on the scoreboard but is credited to neither fighter"
                                 >
                                   {`${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(3)}`}
                                   <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                                    DQ · uncredited
+                                    DQ · credited to nobody
                                   </div>
                                 </span>
                               ) : (
@@ -938,34 +937,12 @@ export default async function MatchPage({
                                   title={`${team1Abbr} win probability ${(w.wpBefore * 100).toFixed(1)}% → ${(w.wpAfter * 100).toFixed(1)}%`}
                                 >
                                   {`${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(3)}`}
+                                  {peakLiRound === row.round && (
+                                    <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--tbl-accent)' }}>
+                                      biggest swing
+                                    </div>
+                                  )}
                                 </span>
-                              )}
-                            </td>
-                          );
-                        })()}
-                        {matchWpa && (() => {
-                          const w = wpaOf(row);
-                          const isPeak = w != null && peakLiRound === row.round;
-                          return (
-                            <td
-                              style={{
-                                ...cellBase,
-                                textAlign: 'right',
-                                whiteSpace: 'nowrap',
-                                fontWeight: isPeak ? 700 : 400,
-                                color: isPeak ? 'var(--tbl-accent)' : 'var(--tbl-ink-soft)',
-                              }}
-                              title={
-                                w == null
-                                  ? undefined
-                                  : `Leverage Index — how much was at stake before this round (1.00 = average)`
-                              }
-                            >
-                              {w == null ? '—' : w.li.toFixed(2)}
-                              {isPeak && (
-                                <div style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                                  biggest
-                                </div>
                               )}
                             </td>
                           );
@@ -973,7 +950,7 @@ export default async function MatchPage({
                       </tr>
                     );
                   })}
-                  <tr style={{ background: 'var(--tbl-ink)', color: 'var(--tbl-bg)' }}>
+                  <tr style={{ background: 'var(--tbl-band)', color: 'var(--tbl-on-band)' }}>
                     <td
                       colSpan={3}
                       style={{
@@ -1013,7 +990,7 @@ export default async function MatchPage({
                     >
                       {totalB.toFixed(1)}
                     </td>
-                    <td colSpan={matchWpa ? 4 : 2} />
+                    <td colSpan={matchWpa ? 3 : 2} />
                   </tr>
                 </tbody>
               </table>
@@ -1026,7 +1003,7 @@ export default async function MatchPage({
                   key={i}
                   style={{
                     background: 'var(--tbl-paper)',
-                    border: '1.5px solid var(--tbl-ink)',
+                    border: '1.5px solid var(--tbl-rule)',
                     padding: '10px 12px',
                   }}
                 >
@@ -1059,9 +1036,9 @@ export default async function MatchPage({
                             <span style={{ color: w.teamWpa >= 0 ? 'var(--tbl-green)' : 'var(--tbl-red)' }}>
                               {` · WPA ${w.teamWpa >= 0 ? '+' : ''}${w.teamWpa.toFixed(2)}`}
                             </span>
-                            <span style={{ color: peakLiRound === row.round ? 'var(--tbl-accent)' : 'var(--tbl-ink-soft)' }}>
-                              {` · LI ${w.li.toFixed(2)}`}
-                            </span>
+                            {peakLiRound === row.round && (
+                              <span style={{ color: 'var(--tbl-accent)' }}> · biggest swing</span>
+                            )}
                           </>
                         );
                       })()}
@@ -1128,7 +1105,7 @@ export default async function MatchPage({
                           fontFamily: 'var(--tbl-font-serif)',
                         }}
                       >
-                        —
+                       -
                       </span>
                       <span style={win2 ? winBox : win1 ? loseBox : neutralBox}>
                         {row.score2.toFixed(1)}
@@ -1178,8 +1155,8 @@ export default async function MatchPage({
               {/* Match total card */}
               <div
                 style={{
-                  background: 'var(--tbl-ink)',
-                  color: 'var(--tbl-bg)',
+                  background: 'var(--tbl-band)',
+                  color: 'var(--tbl-on-band)',
                   padding: '12px 14px',
                   marginTop: 4,
                 }}
@@ -1224,7 +1201,7 @@ export default async function MatchPage({
                       fontSize: 18,
                     }}
                   >
-                    —
+                   -
                   </div>
                   <div
                     style={{
@@ -1263,7 +1240,7 @@ export default async function MatchPage({
       {/* Highlights */}
       {highlights.length > 0 && (
         <div style={{ padding: '0 32px 36px' }}>
-          <HighlightsSection highlights={highlights} title="Match Highlights" />
+          <HighlightsSection highlights={highlights} title="Match highlights" />
         </div>
       )}
 

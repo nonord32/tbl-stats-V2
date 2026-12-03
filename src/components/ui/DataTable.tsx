@@ -133,7 +133,7 @@ export function DataTable<T>({
           }}
         >
           <thead>
-            <tr style={{ borderBottom: '2px solid var(--tbl-ink)' }}>
+            <tr style={{ borderBottom: '2px solid var(--tbl-rule)' }}>
               {rank && (
                 <th
                   style={{
@@ -178,7 +178,7 @@ export function DataTable<T>({
           <tbody>
             {sorted.map((row, i) => (
               <Fragment key={rowKey(row)}>
-                <tr style={{ borderBottom: '1px dotted rgba(20,17,11,0.3)' }}>
+                <tr style={{ borderBottom: '1px dotted rgba(255, 255, 255,0.3)' }}>
                   {rank && (
                     <td
                       style={{

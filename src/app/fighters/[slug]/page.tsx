@@ -6,7 +6,8 @@ import { notFound, redirect } from 'next/navigation';
 import { getFighterBySlug, getAllData } from '@/lib/data';
 import { getBracketContext } from '@/lib/bracketData';
 import { getWpaData } from '@/lib/wpa';
-import { getFighterRating } from '@/lib/ratings';
+import { getFighterRating, getRatingsData, RATINGS_MODEL } from '@/lib/ratings';
+import { scheduleCutoffs, scheduleTier } from '@/lib/scheduleTier';
 import { playoffRoundLabelsByMatch } from '@/lib/playoffs';
 import { getFullTeamName } from '@/lib/teams';
 import { FightHistory } from './FightHistory';
@@ -22,7 +23,7 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const result = await getFighterBySlug(params.slug);
-  if (!result) return { title: 'Fighter Not Found' };
+  if (!result) return { title: 'Fighter not found' };
   const { fighter, warRank } = result;
   const tSlug = fighter.team
     .toLowerCase()
@@ -81,9 +82,15 @@ export default async function FighterPage({
   // Opponent-adjusted ratings. Full season only — the ridge fit has no phase
   // split, so this prop does not vary with the hero's view toggle.
   const fighterRating = await getFighterRating(params.slug);
+  const sosCuts = scheduleCutoffs(
+    [...(await getRatingsData()).byFighter.values()]
+      .filter((r) => r.sos !== null && r.rounds >= RATINGS_MODEL.minRounds)
+      .map((r) => r.sos as number),
+  );
   const ratingProp = fighterRating
     ? {
         sos: fighterRating.sos,
+        tier: fighterRating.sos === null ? null : scheduleTier(fighterRating.sos, sosCuts),
         anppr: fighterRating.anppr,
         delta: fighterRating.delta,
         bootSd: fighterRating.bootSd,
@@ -178,7 +185,7 @@ export default async function FighterPage({
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'TBL Stats', item: BASE },
-          { '@type': 'ListItem', position: 2, name: 'Fighter Stats', item: `${BASE}/fighters` },
+          { '@type': 'ListItem', position: 2, name: 'Fighter stats', item: `${BASE}/fighters` },
           { '@type': 'ListItem', position: 3, name: fighter.name, item: `${BASE}/fighters/${fighter.slug}` },
         ],
       },
@@ -227,7 +234,6 @@ export default async function FighterPage({
         history={history}
         roundLabels={roundLabels}
         wpaByRound={wpaByRound}
-        liByRound={liByRound}
         videoByBout={videoByBout}
         wpaBestKey={bestKey}
         wpaWorstKey={worstKey}

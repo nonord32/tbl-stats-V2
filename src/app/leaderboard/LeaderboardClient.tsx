@@ -113,7 +113,7 @@ export function LeaderboardClient({
 
           {rows.length === 0 ? (
             <div className="lb-empty">
-              No brackets submitted yet. Be the first — fill yours out before the playoffs tip off.
+              No brackets submitted yet. Be the first: fill yours out before the playoffs tip off.
             </div>
           ) : (
             <div className="table-wrap">

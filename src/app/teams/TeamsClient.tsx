@@ -35,13 +35,13 @@ interface Props {
 // Small superscript-style clinch marker shown before a team name.
 function ClinchMark({ mark }: { mark?: 'x' | 'z' }) {
   if (!mark) return null;
-  const label = mark === 'z' ? 'Clinched #1 seed' : 'Clinched playoff berth';
+  const label = mark === 'z' ? 'Clinched the #1 seed' : 'Clinched a playoff spot';
   return (
     <span
       title={label}
       aria-label={label}
       style={{
-        fontFamily: 'IBM Plex Mono, monospace',
+        fontFamily: 'var(--tbl-font-mono)',
         fontSize: 11,
         fontWeight: 700,
         color: 'var(--accent)',
@@ -100,7 +100,7 @@ function MatchScorecardRow({
           {teamName} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>vs</span> {opponentFullName}
         </span>
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className={`result-${match.result.toLowerCase()}`} style={{ fontSize: 13, fontWeight: 700, fontFamily: 'IBM Plex Mono, monospace' }}>
+          <span className={`result-${match.result.toLowerCase()}`} style={{ fontSize: 13, fontWeight: 700, fontFamily: 'var(--tbl-font-mono)' }}>
             {match.result === 'W' ? 'WIN' : match.result === 'L' ? 'LOSS' : 'DRAW'}
           </span>
           <span className="badge" style={{ fontSize: 11 }}>
@@ -156,7 +156,7 @@ function MatchScorecardRow({
         <div style={{ padding: '6px 14px', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'flex-end', gap: 16, flexWrap: 'wrap' }}>
           <Link
             href={`/matches/${match.matchIndex}`}
-            style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 11, color: 'var(--accent)' }}
+            style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 11, color: 'var(--accent)' }}
           >
             Full match →
           </Link>
@@ -183,7 +183,7 @@ function BoxScoreModal({
       <div className="modal" style={{ maxWidth: 720 }} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="modal-header">
           <div>
-            <div className="modal-title">{team.team} — Box Scores</div>
+            <div className="modal-title">{team.team}: Box Scores</div>
             <div style={{ display: 'flex', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
               <span className="badge">{team.record}</span>
               <span className="badge">PF {team.pf.toFixed(1)}</span>
@@ -208,7 +208,7 @@ function BoxScoreModal({
           <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid var(--border)', textAlign: 'right' }}>
             <Link
               href={`/teams/${team.slug}`}
-              style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 12, color: 'var(--accent)' }}
+              style={{ fontFamily: 'var(--tbl-font-mono)', fontSize: 12, color: 'var(--accent)' }}
               onClick={onClose}
             >
               View full team page →
@@ -381,7 +381,7 @@ export function TeamsClient({
     {
       key: 'cb',
       label: 'CB',
-      title: 'Comeback wins — once below 25% and still won',
+      title: 'Comeback wins: once below 25% and still won',
       sortable: true,
       hideOnMobile: true,
       value: (t) => comebacks[t.slug]?.comebackWins ?? 0,
@@ -401,7 +401,7 @@ export function TeamsClient({
     {
       key: 'bl',
       label: 'BL',
-      title: 'Blown leads — once above 75% and still lost',
+      title: 'Blown leads: once above 75% and still lost',
       sortable: true,
       hideOnMobile: true,
       value: (t) => comebacks[t.slug]?.blownLeads ?? 0,
@@ -476,7 +476,7 @@ export function TeamsClient({
       {/* Mobile-only Gazette header + card list */}
       <div className="teams-mobile-header">
         <PageHeader
-          eyebrow="The League"
+          eyebrow="The league"
           title="Standings"
           subtitle={`${teams.length} Clubs · Sorted by Wins`}
           right={
@@ -561,7 +561,7 @@ export function TeamsClient({
         })}
         {anyClinch && (
           <div className="teams-mobile-h2h-note">
-            <div><span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span> — Clinched playoff berth · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span> — Clinched #1 seed</div>
+            <div><span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched a playoff spot · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched the #1 seed</div>
           </div>
         )}
         {h2hWinners.size > 0 && (
@@ -580,8 +580,8 @@ export function TeamsClient({
 
       <div className="teams-desktop-only">
         <PageHeader
-          eyebrow="Team Rankings · 2026 TBL Season"
-          title="Team Standings"
+          eyebrow="Team rankings · 2026 TBL season"
+          title="Team standings"
           subtitle={formattedUpdate ? `Updated ${formattedUpdate}` : undefined}
           right={
             <Link href="/playoffs" className="teams-playoffs-link">
@@ -606,7 +606,7 @@ export function TeamsClient({
           </p>
         )}
 
-        <div style={{ border: '1.5px solid var(--tbl-ink)', background: 'var(--tbl-paper)' }}>
+        <div style={{ border: '1.5px solid var(--tbl-rule)', background: 'var(--tbl-paper)' }}>
           {/* Stat key */}
           <div
             style={{
@@ -614,8 +614,8 @@ export function TeamsClient({
               display: 'flex',
               gap: 16,
               flexWrap: 'wrap',
-              borderBottom: '1px solid var(--tbl-ink)',
-              background: 'rgba(20,17,11,0.025)',
+              borderBottom: '1px solid var(--tbl-rule)',
+              background: 'rgba(255, 255, 255,0.025)',
             }}
           >
             {[
@@ -673,14 +673,14 @@ export function TeamsClient({
           {teams.length} teams · Click a team name to view box scores
         </div>
         {anyClinch && (
-          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'IBM Plex Mono, monospace' }}>
-            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span> — Clinched playoff berth
+          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--tbl-font-mono)' }}>
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>x</span>: Clinched a playoff spot
             {'  ·  '}
-            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span> — Clinched #1 seed
+            <span style={{ color: 'var(--accent)', fontWeight: 700 }}>z</span>: Clinched the #1 seed
           </div>
         )}
         {h2hWinners.size > 0 && sortKey === 'record' && (
-          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'IBM Plex Mono, monospace' }}>
+          <div style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)', fontFamily: 'var(--tbl-font-mono)' }}>
             {Array.from(h2hWinners.entries()).map(([slug, beaten]) => {
               const winnerTeam = teams.find((t) => t.slug === slug)?.team ?? slug;
               return (

@@ -5,6 +5,9 @@ import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SiteChrome } from '@/components/chrome/SiteChrome';
+import { getAllData } from '@/lib/data';
+import { getScoreBug } from '@/lib/broadcast';
+import './broadcast.css';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -42,20 +45,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // The score bug under the nav shows the latest real final on every page.
+  // getAllData is request-cached, so pages that load it pay nothing extra.
+  let bug = null;
+  try {
+    bug = getScoreBug(await getAllData());
+  } catch {
+    bug = null;
+  }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=IBM+Plex+Mono:wght@500;700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body>
         <ThemeProvider>
-          <SiteChrome>{children}</SiteChrome>
+          <SiteChrome bug={bug}>{children}</SiteChrome>
         </ThemeProvider>
         <Analytics />
         <Script

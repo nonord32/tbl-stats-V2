@@ -364,7 +364,7 @@ WAR, knockouts…) are added up, and rates (win %, per-round stats) are
 recalculated from the career totals, never averaged. Each fighter shows the
 name, team and photo from their most recent season. `meta.seasons_included`
 lists the seasons that were added. A season whose sheet can't be loaded is
-left out rather than failing the request.
+left out, and the request still succeeds.
 
 **Query parameters**
 

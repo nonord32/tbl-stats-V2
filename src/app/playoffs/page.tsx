@@ -15,7 +15,7 @@ import type { TeamMatch } from '@/types';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Playoff Bracket',
+  title: 'Playoff bracket',
   description:
     'The TBL playoff bracket: MegaBrawl IV. Live single-elimination results as winners advance to the final.',
 };
@@ -87,7 +87,7 @@ export default async function PlayoffsPage() {
     : fieldSet
     ? 'Postseason · The Bracket'
     : 'Postseason · Live Projection';
-  const heading = fieldSet ? 'Playoff Bracket' : 'Playoff Picture';
+  const heading = fieldSet ? 'Playoff bracket' : 'Playoff Picture';
 
   return (
     <main>
@@ -175,7 +175,7 @@ export default async function PlayoffsPage() {
                 <span>{inHunt.length} clubs</span>
               </div>
               {inHunt.length === 0 ? (
-                <div className="po-empty">All clubs are in the field — wait until later in the season.</div>
+                <div className="po-empty">All clubs are still in the hunt. Check back later in the season.</div>
               ) : (
                 <SeedTable
                   seeds={inHunt.map((team, i) => ({

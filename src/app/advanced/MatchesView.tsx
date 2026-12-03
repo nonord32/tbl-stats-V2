@@ -51,7 +51,7 @@ export function MatchesView({
                 letterSpacing: '0.12em',
                 padding: '1px 5px',
                 background: 'var(--tbl-accent)',
-                color: 'var(--tbl-paper)',
+                color: 'var(--tbl-on-accent)',
                 fontWeight: 700,
               }}
             >
@@ -75,8 +75,8 @@ export function MatchesView({
     },
     {
       key: 'comebackLow',
-      label: 'Low Point',
-      title: 'The lowest the winner’s chances ever fell after a round',
+      label: 'Low point',
+      title: 'The lowest the winner\'s chances ever fell after a round',
       sortable: true,
       ascFirst: true, // a lower low is a bigger comeback
       value: (r) => r.comebackLow,
@@ -90,7 +90,7 @@ export function MatchesView({
     },
     {
       key: 'lowRound',
-      label: 'At Round',
+      label: 'At round',
       sortable: true,
       hideOnMobile: true,
       value: (r) => r.lowRound,
@@ -98,8 +98,8 @@ export function MatchesView({
     },
     {
       key: 'deficitAtLow',
-      label: 'Behind By',
-      title: 'The winner’s score differential at their low point',
+      label: 'Behind by',
+      title: 'The winner\'s score differential at their low point',
       sortable: true,
       hideOnMobile: true,
       value: (r) => r.deficitAtLow,
@@ -112,7 +112,7 @@ export function MatchesView({
     },
     {
       key: 'finalMargin',
-      label: 'Won By',
+      label: 'Won by',
       sortable: true,
       value: (r) => r.finalMargin,
       render: (r) => (

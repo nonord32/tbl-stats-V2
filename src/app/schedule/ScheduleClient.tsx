@@ -91,8 +91,8 @@ function GameCard({ entry, score }: GameCardProps) {
   const isCancelled = entry.status.toLowerCase() === 'cancelled';
   const live = false; // Supabase/schedule doesn't expose live state; preview treats all non-final as upcoming.
 
-  const bg = live ? 'var(--tbl-ink)' : 'var(--tbl-paper)';
-  const fg = live ? 'var(--tbl-bg)' : 'var(--tbl-ink)';
+  const bg = live ? 'var(--tbl-band)' : 'var(--tbl-paper)';
+  const fg = live ? 'var(--tbl-on-band)' : 'var(--tbl-ink)';
   const accent = live ? 'var(--tbl-accent-bright)' : 'var(--tbl-accent)';
   const mutedFg = live ? 'rgba(244,237,224,0.55)' : 'var(--tbl-ink-soft)';
 
@@ -128,7 +128,7 @@ function GameCard({ entry, score }: GameCardProps) {
       style={{
         background: bg,
         color: fg,
-        border: '1.5px solid var(--tbl-ink)',
+        border: '1.5px solid var(--tbl-rule)',
         padding: '14px 18px',
         display: 'grid',
         gridTemplateColumns: '1fr auto 1fr',
@@ -345,7 +345,7 @@ export function ScheduleClient({ schedule, currentWeek, scores, playoffRounds = 
   return (
     <>
       <PageHeader
-        eyebrow="Fight Card"
+        eyebrow="Fight card"
         title="Schedule"
         subtitle={`${weekFilter === 'All' ? 'All Weeks' : weekHeading(parseInt(weekFilter, 10))} · ${clubFilter === 'All' ? 'All Clubs' : clubFilter}`}
         right={filterSlot}
@@ -355,7 +355,7 @@ export function ScheduleClient({ schedule, currentWeek, scores, playoffRounds = 
           <div
             style={{
               padding: 24,
-              border: '1.5px solid var(--tbl-ink)',
+              border: '1.5px solid var(--tbl-rule)',
               background: 'var(--tbl-paper)',
               fontFamily: 'var(--tbl-font-mono)',
               fontSize: 12,
@@ -391,7 +391,7 @@ export function ScheduleClient({ schedule, currentWeek, scores, playoffRounds = 
                     alignItems: 'baseline',
                     gap: 14,
                     marginBottom: 10,
-                    borderBottom: '1.5px solid var(--tbl-ink)',
+                    borderBottom: '1.5px solid var(--tbl-rule)',
                     paddingBottom: 6,
                     flexWrap: 'wrap',
                   }}
